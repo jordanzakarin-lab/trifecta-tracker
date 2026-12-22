@@ -4,9 +4,11 @@ Legislatures file thousands of bills and most go nowhere, so a bill is added onl
 (out of committee or past a chamber), a legislative leader is its lead sponsor, the governor asked
 for it, or an outlet we follow mentions it by number. update_bills.py runs this once a day for each state.
 """
+import html
 import re
 
 SESSION_START = "2027-01-01"
+PREFILING = "2026-07-01"  # nothing done before this belongs to a 2027 session
 PER_TOPIC = 3   # bills added automatically for each state and topic
 ENOUGH = 2      # points a bill needs to be added; see points()
 SPONSOR_CHECKS = 8  # bills a day in each state whose lead sponsor we look up
@@ -44,7 +46,7 @@ TOPICS = {
     "housing": rx(r"housing", r"landlords?", r"tenants?", r"tenanc\w+", r"rent(?:s|ers?|al)?", r"evict\w*", r"zoning", r"land use", r"mortgages?", r"foreclosures?", r"homeless\w*", r"accessory dwelling\w*", r"(?:manufactured|mobile) homes?", r"home ?(?:buyers?|owners?|ownership)", r"residential (?:propert\w+|development|building)"),
 }
 JUNK = re.compile(r"(?i)\b(?:commemorat\w*|memoriali[sz]\w*|in memory|congratulat\w*|honoring|recogni[sz]ing|designat\w+ (?:the|a|an|as|\w+ (?:day|week|month))|awareness (?:day|week|month)|special license plates?|specialty (?:license )?plates?|renam\w+|naming|technical (?:corrections?|changes?|amendments?)|"
-                  r"nonsubstantive|proclaim\w*|urging congress|conveyance of|state (?:song|bird|dessert|holiday)|revisor|rental (?:cars?|vehicles?|equipment)|vehicle rentals?|sunset (?:review|date)|(?:city|town|village|county|township) of)\b")
+                  r"nonsubstantive|proclaim\w*|urging congress|conveyance of|state (?:song|bird|dessert|holiday)|revisor|rental (?:cars?|vehicles?|equipment)|vehicle rentals?|sunset (?:review|date)|restorative housing|isolated confinement|electric personal|bicycles?|commending|celebrating the life|(?:city|town|village|county|township) of)\b")
 KIND = re.compile(r"^(?:[HSA]|[HSA]B|LD|[HS]F|HP|SP|[HSA]JR|[HS]CA|[AS]CA|HD|SD)\d")  # bills and constitutional amendments, not resolutions
 GOVERNOR = re.compile(r"(?i)\b(?:by|at|on) (?:the )?(?:request|behalf) (?:of|-) ?(?:the )?(?:office of the )?(?:governor|administration)|governor['’]s (?:bill|budget|proposal|recommend\w+)|executive budget")
 MOVING = re.compile(r"(?i)\breport(?:ed)? (?:out|favorabl\w*|from|with|do pass|and)|\bdo pass|favorabl[ey] report|ought to pass|(?:second|third|2nd|3rd) read(?:ing)?(?! referred)|(?:placed|put) on (?:the )?(?:calendar|consent)|recommended (?:for )?(?:passage|to pass)|passed (?:out of )?committee")
@@ -65,12 +67,16 @@ def topic(title, description=""):
 
 def tidy(title, limit=110):
     """A readable headline from a bill's official title."""
-    t = re.sub(r"\s+", " ", title).strip(" .;")
+    t = re.sub(r"\s+", " ", html.unescape(title)).strip(" .;")
+    t = re.sub(r"\s*\(BDR [\w-]+\)\W*$", "", t)
     if t.upper() == t:
         t = t.lower()
     t = re.sub(r"(?i)^(?:a bill to be entitled )?(?:an? (?:act|bill|joint resolution)[,:]? ?)(?:to amend .{0,200}?,? (?:in relation to|so as to|by|relating to) |(?:relating|relative) to |concerning |regarding |in relation to |providing (?=for))?", "", t)
     t = re.sub(r"(?i)^(?:relat(?:ing|es|ed) to|relative to|concerning|regarding|in relation to) (?:the )?", "", t)
-    t = re.split(r"; (?=and |to |amend|provid|repeal|mak|declar|prescrib|creat|establish|requir|authoriz)|(?i:;? amending (?:section|chapter|rcw|title))|; ", t)[0].strip(" .;,")
+    t = re.sub(r"(?i)^(?:proposing|concurring in|to propose) (?:an? )?(?:proposed )?(?:constitutional )?amendments? to (?:.{0,60}?)constitution(?: of .{0,30}?)?,? (?:relating to|concerning|regarding) ", "Constitutional amendment on ", t)
+    t = re.sub(r"(?i)^(?:revis\w+|mak\w+ various changes|amend\w+) (?:provisions |the law )?(?:relating to|governing|concerning) (?:the )?", "", t)
+    t = re.split(r"(?i); (?=amend|repeal|to amend|and (?:amend|repeal|declar|provid)|provid\w+ (?:for )?(?:an effective|penalt)|declar|prescrib|creating (?:new )?(?:sections?|a new)|adding (?:new )?sections?|making an appropriation)", t)[0]
+    t = re.sub(r"^([^:;]{3,60}); ", r"\1: ", t).strip(" .;,")  # "Data centers; site assessments"
     if len(t) > limit:
         t = t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     t = re.sub(r"\b(ai|snap|medicaid|medicare|dna|lgbtq)\b", lambda m: m[1].capitalize() if m[1].startswith("medic") else m[1].upper(), t)
@@ -94,7 +100,7 @@ def mentioned(stories, state, bill_key):
 
 def points(bill, key, news):
     """How much a bill in LegiScan's list has going for it. Leaders are checked separately because that takes more requests."""
-    p = {2: 3, 3: 5}.get(int(bill.get("status") or 0), 0)
+    p = {2: 3, 3: 5}.get(int(bill.get("status") or 0), 0) if (bill.get("status_date") or "") >= PREFILING else 0  # Virginia carries over bills that passed a chamber in 2026
     if not p and MOVING.search(bill.get("last_action") or ""):
         p = 2
     if GOVERNOR.search(f"{bill['title']} {bill.get('description') or ''}"):
@@ -124,7 +130,7 @@ def find(state, entry, bills, session, news, api, bill_key):
         number = b["number"].replace(" ", "")
         if key in have or int(b.get("status") or 0) > 3 or not KIND.match(number) or same(b["title"]) in titles:
             continue
-        if session["year_start"] < 2027 and (b.get("last_action_date") or "") < SESSION_START:
+        if (b.get("last_action_date") or b.get("status_date") or "") < (SESSION_START if session["year_start"] < 2027 else PREFILING):
             continue  # carried over from 2026 and not touched since
         t = topic(b["title"], b.get("description") or "")
         if t:
@@ -137,7 +143,7 @@ def find(state, entry, bills, session, news, api, bill_key):
             if lead_sponsor(state, api("getBill", id=ok[k][2]["bill_id"])["bill"]):
                 ok[k][0] += 2
     except (KeyError, TypeError, RuntimeError, OSError) as e:
-        print(f"  ! {state} leaders: {type(e).__name__}")
+        print(f"  ! {state} leaders: {type(e).__name__} {e if isinstance(e, KeyError) else str()}")
     notes = []
     for score, t, b in sorted(ok.values(), key=lambda x: (x[0], x[2].get("last_action_date") or ""), reverse=True):
         if score < ENOUGH:

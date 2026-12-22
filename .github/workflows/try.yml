@@ -17,4 +17,25 @@ jobs:
               for b in e["inProgress"] + e.get("stopped", []) + e["completed"]:
                   if b.get("auto"): print("BILL", c, b["issue"], b["auto"], b["status"], b["date"], b["bill"], "|", b["title"], "|", b["full"][:200], "|", b["summary"][:80], "|", b.get("official"))
           X
+      - env: {LEGISCAN_KEY: "${{ secrets.LEGISCAN_KEY }}"}
+        run: |
+          cd scripts && python3 - <<'X'
+          import update_bills as U, find_bills as F, collections
+          api = U.legiscan_api
+          for c in ["RI","CO","AZ","TX","WA","NV","VA","NY","CA","ME"]:
+              try:
+                  s, b = U.master_list(c, 2027, api, {})
+              except Exception as e: print("DBG", c, type(e).__name__); continue
+              r = api("getSessionPeople", id=s["session_id"]).get("sessionpeople", {})
+              ppl = r.get("people") or []
+              lead = [p for p in ppl if F.is_leader(c, p)]
+              print("DBG", c, s["session_name"], s["year_start"], s["year_end"], "bills", len(b), "people", list(r), len(ppl), "leaders", [p["name"] for p in lead])
+              for p in lead[:1]:
+                  q = api("getSponsoredList", id=p["people_id"]).get("sponsoredbills", {})
+                  print("DBG   keys", list(q), type(q.get("bills")).__name__, str(q.get("bills"))[:160], collections.Counter(x.get("session_id") for x in q["bills"]).most_common(3) if isinstance(q.get("bills"), list) else "", str(q.get("sessions"))[:200])
+              T = [(F.topic(x["title"], x.get("description") or ""), x) for x in b.values()]
+              print("DBG   topics", collections.Counter(t for t, _ in T))
+              for t, x in [y for y in T if y[0]][::max(1, len(T)//14)][:9]: print("DBG   ex", t, x["number"], F.points(x, "", set()), "|", F.tidy(x["title"]), "|", (x.get("last_action") or "")[:70])
+          x = U.master_list("NV", 2027, api, {})[1].get("S36"); print("DBG NV", x)
+          X
       - run: python3 scripts/test_rules.py
