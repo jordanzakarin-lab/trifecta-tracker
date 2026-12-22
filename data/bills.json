@@ -43,7 +43,8 @@
      "url": "https://www.kjzz.org/politics/2026-11-29/arizona-democrats-single-out-affordability-data-center-regulation-as-top-priorities"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "CA": {
    "inProgress": [
@@ -86,9 +87,100 @@
      "date": "2026-12-09",
      "source": "CalMatters",
      "url": "https://calmatters.org/newsletter/artificial-intelligence-catastrophic-risk/"
+    },
+    {
+     "issue": "housing",
+     "title": "Housing: the California Housing Security Act",
+     "full": "Housing: the California Housing Security Act.",
+     "bill": "AB 6",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-07",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/CA/bill/AB6/2027",
+     "track": [
+      "legiscan:2027/AB6"
+     ],
+     "auto": 0,
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB6",
+     "checked": "2026-12-22",
+     "mark": "fd74983663933b07522da9680dc3f762"
+    },
+    {
+     "issue": "democracy",
+     "title": "Civil Rights Council: membership",
+     "full": "Civil Rights Council: membership.",
+     "bill": "SB 33",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-07",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/CA/bill/SB33/2027",
+     "track": [
+      "legiscan:2027/SB33"
+     ],
+     "auto": 0,
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB33",
+     "checked": "2026-12-22",
+     "mark": "5402ea031189bd5c9fb1934c6de38074"
+    },
+    {
+     "issue": "affordability",
+     "title": "Water: affordability and system stabilization",
+     "full": "Water: affordability and system stabilization.",
+     "bill": "SB 39",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-08",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/CA/bill/SB39/2027",
+     "track": [
+      "legiscan:2027/SB39"
+     ],
+     "auto": 0,
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB39",
+     "checked": "2026-12-22",
+     "mark": "f70ca60874de8b282e6c721334de4167"
+    },
+    {
+     "issue": "housing",
+     "title": "The Social Housing Act",
+     "full": "The Social Housing Act.",
+     "bill": "AB 3",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-07",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/CA/bill/AB3/2027",
+     "track": [
+      "legiscan:2027/AB3"
+     ],
+     "auto": 0,
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB3",
+     "checked": "2026-12-22",
+     "mark": "3b483725016934bcdc8de9ffa71bce9e"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Affordable health care coverage",
+     "full": "Affordable health care coverage.",
+     "bill": "AB 28",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-07",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/CA/bill/AB28/2027",
+     "track": [
+      "legiscan:2027/AB28"
+     ],
+     "auto": 0,
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB28",
+     "checked": "2026-12-22",
+     "mark": "a169e6207c2db071a90326698732ca6e"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "CO": {
    "inProgress": [
@@ -111,7 +203,8 @@
      "url": "https://coloradosun.com/2026/12/03/colorado-lawmakers-will-try-again-to-regulate-data-centers/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "CT": {
    "inProgress": [
@@ -125,7 +218,8 @@
      "url": "https://hartfordbusiness.com/article/lamont-administration-signals-universal-free-school-lunch-is-still-on-the-menu/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "DE": {
    "inProgress": [
@@ -175,7 +269,8 @@
      "checked": "2026-12-22"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "HI": {
    "inProgress": [
@@ -189,7 +284,8 @@
      "url": "https://www.civilbeat.org/2026/12/silver-lining-of-inflation-hawaii-staves-off-budget-crisis/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "IL": {
    "inProgress": [
@@ -203,7 +299,8 @@
      "url": "https://capitolnewsillinois.com/news/illinois-power-act-stalls-again-whats-next-for-data-center-regulations/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "ME": {
    "inProgress": [
@@ -241,7 +338,8 @@
      "url": "https://mainemorningstar.com/2026/12/16/maine-lawmakers-healthcare-leaders-to-propose-bills-to-prevent-birthing-unit-closures/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "MD": {
    "inProgress": [
@@ -255,7 +353,8 @@
      "url": "https://baltimorefishbowl.com/stories/maryland-advocates-lawmakers-expect-debates-over-data-centers-during-the-2027-legislative-session/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "MA": {
    "inProgress": [
@@ -269,7 +368,8 @@
      "url": "https://www.wbur.org/news/2026/11/17/healey-legislature-should-pass-housing-policy-question-7-rejected-by-voters"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "MI": {
    "inProgress": [
@@ -283,7 +383,8 @@
      "url": "https://michiganadvance.com/2026/11/19/the-michigan-voting-rights-act-could-finally-become-law-in-2027-heres-everything-you-need-to-know/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "MN": {
    "inProgress": [
@@ -306,7 +407,8 @@
      "url": "https://www.minnpost.com/energy/2026/11/affordability-utility-profits-and-data-centers-on-clean-energy-agenda-for-2027-minnesota-legislature/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "NV": {
    "inProgress": [
@@ -431,7 +533,8 @@
      "checked": "2026-12-22"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "TX": {
    "inProgress": [
@@ -556,7 +659,8 @@
      "checked": "2026-12-22"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "NJ": {
    "inProgress": [
@@ -630,7 +734,8 @@
      "url": "https://www.njspotlightnews.org/2026/12/lawmakers-pitch-transformative-fund-for-nj-childcare/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "NM": {
    "inProgress": [
@@ -653,10 +758,130 @@
      "url": "https://www.kunm.org/public-health-new-mexico/2026-12-17/lawmakers-consider-tax-rules-aimed-at-increasing-nms-health-care-workforce"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "NY": {
    "inProgress": [
+    {
+     "issue": "housing",
+     "title": "Prohibits the imposition of any surcharge for the installation or use of a tenant-installed appliance where…",
+     "full": "Prohibits the imposition of any surcharge for the installation or use of a tenant-installed appliance where the tenant pays for electric utility service, under rent control, and rent stabilization laws.",
+     "bill": "A 48",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/A00048/2027",
+     "track": [
+      "legiscan:2027/A00048"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/A48",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "democracy",
+     "title": "Enacts the Voices of Immigrant Communities Empowering Survivors (VOICES) Act which provides certification to…",
+     "full": "Enacts the Voices of Immigrant Communities Empowering Survivors (VOICES) Act which provides certification to certain immigrant victims of qualifying criminal activity.",
+     "bill": "S 81",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/S00081/2027",
+     "track": [
+      "legiscan:2027/S00081"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/S81",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Requires investigating of critical prescription drug pricing: provides for civil penalties and private…",
+     "full": "Requires investigating of critical prescription drug pricing; provides for civil penalties and private actions for certain critical prescription drug pricing.",
+     "bill": "S 98",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/S00098/2027",
+     "track": [
+      "legiscan:2027/S00098"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/S98",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "tech",
+     "title": "Regulates the development and use of certain artificial intelligence systems to prevent algorithmic…",
+     "full": "Regulates the development and use of certain artificial intelligence systems to prevent algorithmic discrimination; requires independent audits of high risk AI systems; provides for enforcement by the attorney general.",
+     "bill": "A 22",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/A00022/2027",
+     "track": [
+      "legiscan:2027/A00022"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/A22",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "affordability",
+     "title": "Exempts aid derived from funding from childcare stabilization grants, childcare desert funding, or other…",
+     "full": "Exempts aid derived from funding from childcare stabilization grants, childcare desert funding, or other non-recurring funding, issued by the office of children and family services to childcare providers from income for the purpose of determining aid provided pursuant to public assistance programs.",
+     "bill": "S 32",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/S00032/2027",
+     "track": [
+      "legiscan:2027/S00032"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/S32",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Assaults on medical providers and employees and volunteers of hospitals",
+     "full": "Relates to assaults on medical providers and employees and volunteers of hospitals.",
+     "bill": "S 20",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/S00020/2027",
+     "track": [
+      "legiscan:2027/S00020"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/S20",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "tech",
+     "title": "Prohibits the use of electronic shelving labels, digital shelf display technology, and surveillance pricing…",
+     "full": "Prohibits the use of electronic shelving labels, digital shelf display technology, and surveillance pricing in food retail establishments and drug retail establishments; provides injunctive relief and civil penalties.",
+     "bill": "A 28",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-22",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/NY/bill/A00028/2027",
+     "track": [
+      "legiscan:2027/A00028"
+     ],
+     "auto": 0,
+     "official": "https://www.nysenate.gov/legislation/bills/2027/A28",
+     "checked": "2026-12-22"
+    },
     {
      "issue": "affordability",
      "title": "Tax the wealthy to fund child care",
@@ -667,7 +892,8 @@
      "url": "https://nystateofpolitics.com/state-of-politics/new-york/news/2026/12/17/incoming-senate-majority-leader-shelley-mayer-talks-taxes--childcare-and-utility-bills-"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "NC": {
    "inProgress": [
@@ -681,7 +907,8 @@
      "url": "https://abc11.com/post/nc-governor-josh-stein-marks-2-years-office-heres-candid-thoughts-data-centers-education-helene-aid/20108126/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "OR": {
    "inProgress": [
@@ -695,7 +922,8 @@
      "url": "https://katu.com/news/local/kotek-wants-data-center-rules-in-60-days-county-chair-says-decisions-should-stay-local"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "PA": {
    "inProgress": [
@@ -709,7 +937,8 @@
      "url": "https://www.yahoo.com/news/politics/articles/pennsylvania-democrats-now-power-push-200408457.html"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "RI": {
    "inProgress": [
@@ -723,7 +952,8 @@
      "url": "https://www.bostonglobe.com/2026/12/21/metro/ri-house-leaders-priorities-kratom-ban-millionaires-tax/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "VA": {
    "inProgress": [
@@ -827,7 +1057,8 @@
      "url": "https://virginiamercury.com/2026/12/10/spanberger-boosts-legislative-proposal-to-alleviate-virginians-medical-debt/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "WA": {
    "inProgress": [
@@ -939,9 +1170,28 @@
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027",
      "checked": "2026-12-22"
+    },
+    {
+     "issue": "housing",
+     "title": "A sales and use tax remittance program for affordable housing",
+     "full": "Concerning a sales and use tax remittance program for affordable housing.",
+     "bill": "HB 1042",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-11",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/WA/bill/HB1042/2027",
+     "track": [
+      "legiscan:2027/HB1042"
+     ],
+     "auto": 0,
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=1042&Year=2027&Initiative=false",
+     "checked": "2026-12-22",
+     "mark": "1c747377479d14f981cb44ae95a86879"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "WI": {
    "inProgress": [
@@ -973,7 +1223,8 @@
      "url": "https://wisconsinexaminer.com/2026/12/21/incoming-assembly-speaker-greta-neubauer-says-dems-are-ironing-out-the-kinks-in-priority-bills/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   },
   "GA": {
    "inProgress": [
@@ -987,7 +1238,8 @@
      "url": "https://georgiarecorder.com/2026/12/08/on-the-agenda-for-2027-a-full-debate-on-medicaid-expansion/"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-22"
   }
  }
 }
