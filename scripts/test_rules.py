@@ -129,6 +129,21 @@ class Bills(unittest.TestCase):
             ("CT", "Every Baby Born In A CT Hospital To Go Home With New Original Book", "If state officials have their way, every child in Connecticut can read.")]:
             self.assertEqual(sort(state, title, summary), [], title)
 
+    def test_housing_policy(self):
+        def sort(state, title, summary=""):
+            return sort_story(dict(title=title, summary=summary, tags="", url="https://x.org/a"), dict(STATES[state], code=state), None) or \
+                sort_story(dict(title=title, summary=summary, tags="", url="https://x.org/a"), dict(STATES[state], code=state), None, loose=True)
+        for state, title, summary in [
+            ("CT", "Hartford’s “problem landlord” list calls out 9 property owners", "Hartford officials said the landlords owe almost $6 million in total unpaid taxes."),
+            ("CT", "DataHaven survey: Rent and housing insecurity still rising in CT", "Housing insecurity has worsened for many in Connecticut."),
+            ("MD", "Jawando announces plan to end homelessness by 2034", "County Executive Will Jawando announced a plan.")]:
+            self.assertEqual(sort(state, title, summary)[:1], ["housing"], title)
+        for state, title, summary in [
+            ("CT", "Man Who Found Family’s Bodies Finalizes Purchase of Burlington Home", ""),
+            ("MD", "High interest blamed for historic home sales slide in November", "In a new sign of stress in the housing market, sales dropped."),
+            ("MD", "20 people, 6 pets displaced by blaze at Germantown mobile home park", "Montgomery County officials said.")]:
+            self.assertEqual(sort(state, title, summary), [], title)
+
     def test_refusals(self):
         no, n = "HTTPError: HTTP Error 403: Forbidden", {}
         for _ in range(3):

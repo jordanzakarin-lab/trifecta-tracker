@@ -52,7 +52,7 @@ CATEGORIES = {
         r"equal (?:rights|pay|protection)", r"(?:human|disability|immigrants?|tribal|parental|women[’']s|constitutional|workers?[’']?|tenant) rights", r"immigrants?", r"immigration", r"deport\w+", r"detention (?:centers?|facilit\w+)", r"detainees?", r"asylum", r"diversity", r"dei", r"reparations", r"religious (?:freedom|liberty)", r"book bans?", r"banned books",
         r"police (?:oversight|reform|accountability|misconduct)", r"use of force", r"solitary confinement", r"wrongful\w* convict\w+", r"clemency", r"pardons?", r"executions?", r"death penalty", r"tribal sovereignty", r"accessib\w+", r"disabilit(?:y|ies)", r"title ix", r"title vi", r"attorney general.s office sues", r"elections?", r"legislative session", r"special session"),
     "housing": rx(
-        r"housing(?! (?:ice|immigra\w+|migrants?|inmates?|detainees?|communit\w+)\b)", r"rents?", r"rental (?:assistance|fees?|registry|units?|homes?|propert\w+)", r"renters?", r"tenants?", r"landlords?", r"evict\w*",
+        r"housing(?! (?:ice|immigra\w+|migrants?|inmates?|detainees?|communit\w+)\b)", r"rents?", r"rental (?:assistance|fees?|registry|units?|homes?|townhomes?|propert\w+)", r"renters?", r"tenants?", r"landlords?", r"evict\w*",
         r"(?<!center )zoning", r"home ?buyers?", r"home ?owners?", r"homeownership", r"home ?build\w+", r"(?:new|starter|affordable|manufactured|mobile|vacant|single-family|modular|tiny) homes?", r"home (?:prices?|sales?|repairs?|insurance)",
         r"mortgages?", r"foreclosures?", r"apartments?", r"accessory dwelling\w*", r"property insurance", r"developer fees", r"homeless\w*", r"unhoused", r"encampments?", r"shelters?", r"short-term rentals?"),
 }

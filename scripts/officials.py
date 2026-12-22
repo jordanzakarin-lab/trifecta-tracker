@@ -16,7 +16,7 @@ NAMES = {
     "AZ": "Hobbs|Mayes|Fontes|Sundareshan", "CA": "Newsom|Becerra|Bonta|Weber|Bass|Lurie|Mahan",
     "CO": "Polis|Weiser|Griswold|Johnston", "CT": "Lamont|Tong|Bysiewicz|Scanlon", "DE": "Meyer|Gov. Meyer|Jennings|Gay",
     "HI": "Gov\\. Green|Josh Green|Green|Blangiardi|Anne Lopez", "IL": "Pritzker|Raoul|Giannoulias|Brandon Johnson|Mayor Johnson",
-    "ME": "Mills|Pingree|Frey|Bellows|Carney", "MD": "Moore|Anthony Brown|Lierman|Mayor Scott", "MA": "Healey|Campbell|Galvin|DiZoglio|Wu",
+    "ME": "Mills|Pingree|Frey|Bellows|Carney", "MD": "Moore|Jawando|Anthony Brown|Lierman|Mayor Scott", "MA": "Healey|Campbell|Galvin|DiZoglio|Wu",
     "MI": "Whitmer|Nessel|Benson|Gilchrist|Sheffield", "MN": "Walz|Klobuchar|Ellison|Flanagan|Frey", "NV": "Lombardo|Ford|Aguilar",
     "NJ": "Sherrill|Davenport", "NM": "Lujan Grisham|Haaland|Torrez|Toulouse Oliver|Keller", "NY": "Hochul|Letitia James|AG James|Mamdani|DiNapoli",
     "OR": "Kotek|Rayfield|Keith Wilson", "PA": "Shapiro|Sunday|Davis|Parker", "RI": "McKee|Foulkes|Neronha|Smiley",
@@ -117,6 +117,22 @@ def health_policy(title, summary, state, local):
     if re.search(r"\(\w+\.? \d+, 20\d\d\)", title):  # a radio show's episode
         return False
     if not HEALTH_TOPIC.search(title) or not HEALTH_POLICY.search(text) or NOT_POLICY.search(title) or FEDERAL.search(title) or RACE.search(title):
+        return False
+    return bool(re.search(rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", text))
+
+
+# Housing works the same way: rents, evictions, homelessness and what gets built count when public policy is part of the story.
+HOUSING_TOPIC = re.compile(r"(?i)\b(?:housing(?! (?:ice|immigra\w+|migrants?|inmates?|detainees?|market))|rents?|renters?|rental (?:assistance|units?|homes?|townhomes?|registry)|tenants?|landlords?|evict\w*|zoning|homebuyers?|homeownership|homeless\w*|unhoused|encampments?|accessory dwelling\w*|adus?|foreclosures?|mobile home parks?|affordable (?:homes|apartments|units))\b")
+HOUSING_POLICY = re.compile(r"(?i)\b(?:laws?|legislat\w+|lawmakers?|bills?|gov|governor|mayor|county executive|council\w*|commission\w*|(?:city|county|town|state|housing|public) (?:officials|leaders|board|funding|funds|program|agency|authority|department|staff|planners?|land)|city of|officials|ordinance|zoning|"
+                            r"affordable[- ]housing|(?:public|subsidized|supportive) housing|section 8|vouchers?|tax credits?|eviction (?:filings?|rates?|cases|moratorium)|rent (?:control|stabili[sz]ation|increases?|caps?)|(?:housing|rent) (?:insecurity|crisis|shortage|costs)|homeless(?:ness)? (?:count|rises?|services|plan)|survey|report|data)\b")
+NOT_HOUSING = re.compile(r"(?i)\b(?:commentary|opinion|op-ed|sponsored|for sale|lists|sells?|sold|bought|buys|purchase|holidays?|tour|inside|fires?|blaze|police|shot|killed|charged|arrest\w*|sentenced|white house|house (?:passes|passed|floor)|trump\S*|u\.s\.|us|nation(?:al|wide|['’]s)?|americans|states|"
+                         r"home sales|office|animals?|pets?|dogs?|how to|what to (?:know|do)|tips|podcast|video|photos|roundup|quiz|awards?|names? new|donat\w+|gifts?|fundrais\w+|museum|dorms?|ai points|financed|jr)\b")
+
+
+def housing_policy(title, summary, state, local):
+    """True for a story about this state's rents, homelessness or housing supply with public policy in it."""
+    text = f"{title}. {summary}"
+    if not HOUSING_TOPIC.search(title) or not HOUSING_POLICY.search(text) or NOT_HOUSING.search(title) or FEDERAL.search(title) or RACE.search(re.sub(r"(?i)survey", "", title)):
         return False
     return bool(re.search(rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", text))
 

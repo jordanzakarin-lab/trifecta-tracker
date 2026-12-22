@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import NAMES, acted, by_official, health_policy, involved, leads, money, same_subject, weights, words
+from officials import NAMES, acted, by_official, health_policy, housing_policy, involved, leads, money, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -98,6 +98,7 @@ def parse(raw):
 
 def sort_story(it, st, must, loose=False):
     """Return the sections a story belongs in, or [] to drop it. `loose` is for filling thin sections."""
+    it["title"] = it["title"].lstrip("🔒 ")  # some outlets mark subscriber stories
     title, summary, tags = it["title"], it["summary"], it["tags"]
     if not title or JUNK.search(title):
         return []
@@ -119,8 +120,10 @@ def sort_story(it, st, must, loose=False):
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
     if not (opinion or money(title, summary, st["code"], st["local"]) or (involved if loose else acted)(title, summary, st["code"], st["local"])):
-        cats = classify(title, summary, tags) if loose and health_policy(title, summary, st["code"], st["local"]) else []
-        return ["healthcare"] if "healthcare" in cats else []
+        for cat, about in (("healthcare", health_policy), ("housing", housing_policy)):
+            if loose and about(title, summary, st["code"], st["local"]) and cat in classify(title, summary, tags):
+                return [cat]
+        return []
     return classify(title, summary, tags)
 
 

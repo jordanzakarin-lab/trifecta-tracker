@@ -2,7 +2,7 @@
  "AZ": {
   "name": "Arizona",
   "since": 2027,
-  "local": "Arizona|Phoenix|Tucson|Hobbs|Maricopa|Mesa|Scottsdale|Pima|Flagstaff",
+  "local": "Arizona|Phoenix|Tucson|Hobbs|Maricopa|Mesa|Scottsdale|Pima|Flagstaff|Chandler|Tempe|Glendale|Gilbert|Pima County|Maricopa County",
   "also": [
    {
     "name": "The Arizona Republic",
@@ -185,7 +185,7 @@
  "CT": {
   "name": "Connecticut",
   "since": 2011,
-  "local": "Connecticut|Lamont|Hartford|New Haven|Bridgeport|Stamford|Waterbury|Eversource",
+  "local": "Connecticut|Lamont|Hartford|New Haven|Bridgeport|Stamford|Waterbury|Eversource|Norwalk|Danbury|New Britain|Milford|East Lyme|New London|Norwich|Greenwich|Fairfield|Middletown|Meriden|West Haven|Hamden|Manchester|Windsor",
   "also": [
    {
     "name": "Hartford Courant",
@@ -488,7 +488,7 @@
  "MD": {
   "name": "Maryland",
   "since": 2023,
-  "local": "Maryland|Baltimore|Annapolis|Montgomery County|Prince George|BGE|Howard County|Anne Arundel|Frederick County|Calvert|Charles County|Harford|Rockville|Hyattsville|College Park|MCPS|Moore",
+  "local": "Maryland|Baltimore|Annapolis|Montgomery County|Prince George|BGE|Howard County|Anne Arundel|Frederick County|Calvert|Charles County|Harford|Rockville|Hyattsville|College Park|MCPS|Moore|Laurel|Bethesda|Gaithersburg|Silver Spring|Frederick|Greenbelt|Bowie|Columbia",
   "also": [
    {
     "name": "The Baltimore Sun",
