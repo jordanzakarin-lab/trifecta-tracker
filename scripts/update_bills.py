@@ -228,14 +228,20 @@ def legiscan_api(op, **args):
     return answer
 
 
+def bill_key(number):
+    """SB00196, SB 196 and North Carolina's S196 are all the same bill."""
+    letters, digits = re.match(r"([A-Z]+) ?0*(\d+)", number).groups()
+    return re.sub(r"^([HS])B$", r"\1", letters) + digits
+
+
 def legiscan(state, ref, api=legiscan_api, lists={}):
     """(status, date, link) for one bill."""
     year, number = int(ref.split("/")[0]), ref.split("/")[1]
     if (state, year) not in lists:
         session = next(s for s in api("getSessionList", state=state)["sessions"] if s["year_start"] <= year <= s["year_end"] and not s["special"])
         bills = api("getMasterList", id=session["session_id"])["masterlist"]
-        lists[state, year] = {b["number"].replace(" ", ""): b["bill_id"] for k, b in bills.items() if k != "session"}
-    bill = api("getBill", id=lists[state, year][number])["bill"]
+        lists[state, year] = {bill_key(b["number"]): b["bill_id"] for k, b in bills.items() if k != "session"}
+    bill = api("getBill", id=lists[state, year][bill_key(number)])["bill"]
     history = [(h["date"], h["action"]) for h in bill["history"]]
     now, since = status(history, state) if history else (FILED, bill["status_date"])
     if now in FINAL:  # only LegiScan's own milestones may end a bill
@@ -243,7 +249,7 @@ def legiscan(state, ref, api=legiscan_api, lists={}):
     for p in bill["progress"]:
         step = EVENTS.get(int(p["event"]))
         if step and now not in FINAL and RANK[step] > RANK[now]:
-            now, since = step, p["date"]
+            now, since = step, p["date"] if p["date"] > "2000" else (history or [(bill["status_date"],)])[-1][0]  # some vetoes come undated
     return now, since, bill.get("state_link") or bill["url"]
 
 
