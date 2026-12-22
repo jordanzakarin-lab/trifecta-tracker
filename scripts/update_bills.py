@@ -5,7 +5,7 @@ Only bills with a "track" list in data/bills.json are checked. Titles and summar
 are never changed. Signed bills move to "completed"; vetoed and dead ones to "stopped".
 If a site can't be read, its bills keep the last status we confirmed.
 """
-import csv, datetime as dt, html, io, json, re, sys, time, urllib.parse, urllib.request, zipfile
+import csv, datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -213,6 +213,54 @@ def california(ref, cache={}):  # 202720280SB4
     return [(d, t) for d, _, t in sorted(cache[ref].values())]
 
 
+# States without a reader above go through LegiScan (free key, in the LEGISCAN_KEY secret). Track is "2027/SB1001":
+# a year the session covers, then the number. Until its answers are checked, they are only printed, never saved.
+LEGISCAN_LIVE = False
+# LegiScan's own milestones for a bill. Its history text fills in the steps it doesn't mark.
+EVENTS = {1: FILED, 2: ONE, 3: BOTH, 4: SIGNED, 5: VETOED, 6: DIED, 7: SIGNED, 8: SIGNED, 9: COMMITTEE, 10: COMMITTEE}
+
+
+def legiscan_api(op, **args):
+    query = urllib.parse.urlencode({"key": os.environ["LEGISCAN_KEY"], "op": op, **args})
+    answer = json.loads(read("https://api.legiscan.com/?" + query))
+    if answer.get("status") != "OK":
+        raise RuntimeError(f"LegiScan refused {op}")  # its message can repeat the key
+    return answer
+
+
+def legiscan(state, ref, api=legiscan_api, lists={}):
+    """(status, date, link) for one bill."""
+    year, number = int(ref.split("/")[0]), ref.split("/")[1]
+    if (state, year) not in lists:
+        session = next(s for s in api("getSessionList", state=state)["sessions"] if s["year_start"] <= year <= s["year_end"] and not s["special"])
+        bills = api("getMasterList", id=session["session_id"])["masterlist"]
+        lists[state, year] = {b["number"].replace(" ", ""): b["bill_id"] for k, b in bills.items() if k != "session"}
+    bill = api("getBill", id=lists[state, year][number])["bill"]
+    history = [(h["date"], h["action"]) for h in bill["history"]]
+    now, since = status(history, state) if history else (FILED, bill["status_date"])
+    if now in FINAL:  # only LegiScan's own milestones may end a bill
+        now, since = FILED, history[0][0]
+    for p in bill["progress"]:
+        step = EVENTS.get(int(p["event"]))
+        if step and now not in FINAL and RANK[step] > RANK[now]:
+            now, since = step, p["date"]
+    return now, since, bill.get("state_link") or bill["url"]
+
+
+def report_legiscan(data):
+    """Print what LegiScan says next to what we show."""
+    if not os.environ.get("LEGISCAN_KEY"):
+        return print("LegiScan: no key saved yet")
+    for state, entry in data["states"].items():
+        for b in entry["inProgress"]:
+            for ref in b.get("legiscan", []):
+                try:
+                    now, since, link = legiscan(state, ref)
+                    print(f"LegiScan {state} {ref}: {now} ({since}) | we show {b['status']} ({b['date']}) | {link}")
+                except Exception as e:
+                    print(f"LegiScan {state} {ref}: {type(e).__name__}")
+
+
 STATES = {
     "CA": (california, "California Legislature", lambda r: f"https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id={r}"),
     "DE": (delaware, "Delaware General Assembly", lambda r: f"https://legis.delaware.gov/BillDetail?legislationId={r}"),
@@ -293,6 +341,8 @@ def main():
     FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     tracked = [b for s in data["states"].values() for b in s["inProgress"] if b.get("track")]
     print(f"{sum(b.get('checked') == today for b in tracked)} of {len(tracked)} tracked bills confirmed today")
+    if not LEGISCAN_LIVE:
+        report_legiscan(data)
 
 
 if __name__ == "__main__":

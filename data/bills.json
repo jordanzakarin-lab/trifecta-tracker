@@ -11,7 +11,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-23",
      "source": "Arizona Mirror",
-     "url": "https://azmirror.com/2026/11/23/democratic-senate-majority-looks-to-restore-permanent-early-voter-list-nix-school-funding-cap/"
+     "url": "https://azmirror.com/2026/11/23/democratic-senate-majority-looks-to-restore-permanent-early-voter-list-nix-school-funding-cap/",
+     "legiscan": [
+      "2027/SB1001"
+     ]
     },
     {
      "issue": "social-services",
@@ -21,7 +24,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-23",
      "source": "KTAR",
-     "url": "https://ktar.com/arizona-politics-news/arizona-senate-democrats-file-2027"
+     "url": "https://ktar.com/arizona-politics-news/arizona-senate-democrats-file-2027",
+     "legiscan": [
+      "2027/SCM1001"
+     ]
     },
     {
      "issue": "ai",
@@ -546,7 +552,10 @@
      "status": "Awaiting governor",
      "date": "2026-12-02",
      "source": "Capitol News Illinois",
-     "url": "https://capitolnewsillinois.com/news/bill-expanding-retiree-healthcare-options-awaiting-governors-signature/"
+     "url": "https://capitolnewsillinois.com/news/bill-expanding-retiree-healthcare-options-awaiting-governors-signature/",
+     "legiscan": [
+      "2026/HB5472"
+     ]
     },
     {
      "issue": "ai",
@@ -624,7 +633,10 @@
      "status": "In committee",
      "date": "2026-12-02",
      "source": "Maine Morning Star",
-     "url": "https://mainemorningstar.com/2026/12/02/in-first-bill-of-new-legislative-session-maine-lawmakers-look-to-ease-heating-costs/"
+     "url": "https://mainemorningstar.com/2026/12/02/in-first-bill-of-new-legislative-session-maine-lawmakers-look-to-ease-heating-costs/",
+     "legiscan": [
+      "2027/LD1"
+     ]
     },
     {
      "issue": "ai",
@@ -1190,7 +1202,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
+     "legiscan": [
+      "2027/HB101"
+     ]
     },
     {
      "issue": "voting-rights",
@@ -1200,7 +1215,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150",
+     "legiscan": [
+      "2027/HB150"
+     ]
     },
     {
      "issue": "affordability",
@@ -1210,7 +1228,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Houston Public Media",
-     "url": "https://www.houstonpublicmedia.org/articles/economy/affordability/2026/12/02/568278/multiple-democrat-authored-bills-would-more-than-double-texas-minimum-wage/"
+     "url": "https://www.houstonpublicmedia.org/articles/economy/affordability/2026/12/02/568278/multiple-democrat-authored-bills-would-more-than-double-texas-minimum-wage/",
+     "legiscan": [
+      "2027/HB132"
+     ]
     },
     {
      "issue": "ai",
@@ -1220,7 +1241,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
+     "legiscan": [
+      "2027/HB167"
+     ]
     },
     {
      "issue": "social-services",
@@ -1230,7 +1254,10 @@
      "status": "Filed for 2027",
      "date": "2026-12-10",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436",
+     "legiscan": [
+      "2027/HB1436"
+     ]
     },
     {
      "issue": "housing",
@@ -1240,7 +1267,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396",
+     "legiscan": [
+      "2027/HB396"
+     ]
     },
     {
      "issue": "affordability",
@@ -1250,7 +1280,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489",
+     "legiscan": [
+      "2027/HB489"
+     ]
     },
     {
      "issue": "ai",
@@ -1260,7 +1293,10 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Texas Legislature",
-     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510"
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
+     "legiscan": [
+      "2027/HB510"
+     ]
     }
    ],
    "completed": [],
