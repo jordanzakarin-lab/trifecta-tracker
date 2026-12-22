@@ -475,7 +475,7 @@
  "MD": {
   "name": "Maryland",
   "since": 2023,
-  "local": "Maryland|Baltimore|Annapolis|Montgomery County|Prince George|BGE",
+  "local": "Maryland|Baltimore|Annapolis|Montgomery County|Prince George|BGE|Howard County|Anne Arundel|Frederick County|Calvert|Charles County|Harford|Rockville|Hyattsville|College Park|MCPS|Moore",
   "also": [
    {
     "name": "The Baltimore Sun",
@@ -509,6 +509,36 @@
     "name": "Maryland Reporter",
     "url": "https://marylandreporter.com/",
     "feed": "https://marylandreporter.com/feed/"
+   },
+   {
+    "name": "Baltimore Beat",
+    "url": "https://baltimorebeat.com/",
+    "feed": "https://baltimorebeat.com/feed/"
+   },
+   {
+    "name": "Baltimore Fishbowl",
+    "url": "https://baltimorefishbowl.com/",
+    "feed": "https://baltimorefishbowl.com/feed/"
+   },
+   {
+    "name": "WMAR 2 News",
+    "url": "https://www.wmar2news.com/",
+    "feed": "https://www.wmar2news.com/news/local-news.rss"
+   },
+   {
+    "name": "Montgomery Community Media",
+    "url": "https://www.mymcmedia.org/",
+    "feed": "https://www.mymcmedia.org/feed/"
+   },
+   {
+    "name": "Southern Maryland Chronicle",
+    "url": "https://southernmarylandchronicle.com/",
+    "feed": "https://southernmarylandchronicle.com/feed/"
+   },
+   {
+    "name": "Streetcar Suburbs",
+    "url": "https://streetcarsuburbs.news/",
+    "feed": "https://streetcarsuburbs.news/feed/"
    }
   ]
  },
@@ -1229,7 +1259,7 @@
  "WI": {
   "name": "Wisconsin",
   "since": 2027,
-  "local": "Wisconsin|Milwaukee|Madison|Evers|Crowley|Racine|Kenosha|Green Bay|Port Washington|We Energies",
+  "local": "Wisconsin|Milwaukee|Madison|Evers|Crowley|Racine|Kenosha|Green Bay|Port Washington|We Energies|Dane County|Marathon County|Wausau|Eau Claire|La Crosse|Brown County|Waukesha|Appleton|Oshkosh",
   "also": [
    {
     "name": "Milwaukee Journal Sentinel",
@@ -1268,6 +1298,41 @@
     "name": "The Badger Project",
     "url": "https://thebadgerproject.org/",
     "feed": "https://thebadgerproject.org/feed/"
+   },
+   {
+    "name": "Isthmus",
+    "url": "https://isthmus.com/",
+    "feed": "https://isthmus.com/news/index.rss"
+   },
+   {
+    "name": "Shepherd Express",
+    "url": "https://shepherdexpress.com/",
+    "feed": "https://shepherdexpress.com/news/index.rss"
+   },
+   {
+    "name": "Milwaukee Neighborhood News Service",
+    "url": "https://milwaukeenns.org/",
+    "feed": "https://milwaukeenns.org/feed/"
+   },
+   {
+    "name": "Wausau Pilot & Review",
+    "url": "https://wausaupilotandreview.com/",
+    "feed": "https://wausaupilotandreview.com/feed/"
+   },
+   {
+    "name": "Racine County Eye",
+    "url": "https://racinecountyeye.com/",
+    "feed": "https://racinecountyeye.com/feed/"
+   },
+   {
+    "name": "Channel 3000",
+    "url": "https://www.channel3000.com/",
+    "feed": "https://www.channel3000.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+   },
+   {
+    "name": "FOX 11 Green Bay",
+    "url": "https://fox11online.com/",
+    "feed": "https://fox11online.com/news/state.rss"
    }
   ]
  },
