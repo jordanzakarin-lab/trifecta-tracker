@@ -1275,7 +1275,7 @@
   "name": "Georgia",
   "since": 2027,
   "twoThirds": true,
-  "local": "Georgia\\w*|Ga\\.|Atlanta|Kemp|Lance Bottoms|Savannah|Augusta|Macon|Fulton|DeKalb|Cobb|Gwinnett|Brunswick",
+  "local": "Georgia\\w*|Ga\\.|Atlanta|Kemp|Lance Bottoms|Savannah|Augusta|Macon|Fulton|DeKalb|Cobb|Gwinnett|Brunswick|Marietta|Clayton County|Bibb|Chatham|Athens|College Park",
   "also": [
    {
     "name": "The Atlanta Journal-Constitution",
@@ -1314,6 +1314,36 @@
     "name": "Inside Climate News",
     "url": "https://insideclimatenews.org/tags/georgia/",
     "feed": "https://insideclimatenews.org/tags/georgia/feed/"
+   },
+   {
+    "name": "Marietta Daily Journal",
+    "url": "https://www.mdjonline.com/",
+    "feed": "https://www.mdjonline.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+   },
+   {
+    "name": "SaportaReport",
+    "url": "https://saportareport.com/",
+    "feed": "https://saportareport.com/feed/"
+   },
+   {
+    "name": "Capital B Atlanta",
+    "url": "https://atlanta.capitalbnews.org/",
+    "feed": "https://atlanta.capitalbnews.org/feed/"
+   },
+   {
+    "name": "Rough Draft Atlanta",
+    "url": "https://roughdraftatlanta.com/",
+    "feed": "https://roughdraftatlanta.com/feed/"
+   },
+   {
+    "name": "Macon Newsroom",
+    "url": "https://macon-newsroom.com/",
+    "feed": "https://macon-newsroom.com/feed/"
+   },
+   {
+    "name": "Savannah Agenda",
+    "url": "https://savannahagenda.com/",
+    "feed": "https://savannahagenda.com/feed/"
    }
   ]
  },
@@ -1321,7 +1351,7 @@
   "name": "North Carolina",
   "since": 2027,
   "twoThirds": true,
-  "local": "North Carolin\\w+|N\\.C\\.|NC|Stein|Raleigh|Charlotte|Durham|Greensboro|Winston-Salem|Asheville|Mecklenburg|Wake County|Wilmington|Duke Energy",
+  "local": "North Carolin\\w+|N\\.C\\.|NC|Stein|Raleigh|Charlotte|Durham|Greensboro|Winston-Salem|Asheville|Mecklenburg|Wake County|Wilmington|Duke Energy|Guilford|Forsyth|Buncombe|New Hanover|Pender|Fayetteville|Cumberland County|Chapel Hill|Orange County",
   "also": [
    {
     "name": "The News & Observer",
@@ -1380,6 +1410,41 @@
     "name": "North Carolina Health News",
     "url": "https://www.northcarolinahealthnews.org/",
     "feed": "https://www.northcarolinahealthnews.org/feed/"
+   },
+   {
+    "name": "INDY Week",
+    "url": "https://indyweek.com/",
+    "feed": "https://indyweek.com/feed/"
+   },
+   {
+    "name": "Mountain Xpress",
+    "url": "https://mountainx.com/",
+    "feed": "https://mountainx.com/feed/"
+   },
+   {
+    "name": "Yes! Weekly",
+    "url": "https://www.yesweekly.com/",
+    "feed": "https://www.yesweekly.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+   },
+   {
+    "name": "Asheville Watchdog",
+    "url": "https://avlwatchdog.org/",
+    "feed": "https://avlwatchdog.org/feed/"
+   },
+   {
+    "name": "Port City Daily",
+    "url": "https://portcitydaily.com/",
+    "feed": "https://portcitydaily.com/feed/"
+   },
+   {
+    "name": "CityView",
+    "url": "https://www.cityviewnc.com/",
+    "feed": "https://www.cityviewnc.com/feed/"
+   },
+   {
+    "name": "The Charlotte Ledger",
+    "url": "https://charlotteledger.substack.com/",
+    "feed": "https://charlotteledger.substack.com/feed"
    }
   ]
  },
@@ -1387,7 +1452,7 @@
   "name": "Texas",
   "since": 2027,
   "twoThirds": true,
-  "local": "Texas|Texans?|Hinojosa|Abbott|Austin|Houston|Dallas|San Antonio|Fort Worth|El Paso|ERCOT|Paxton|Harris County|Bexar|CPS Energy",
+  "local": "Texas|Texans?|Hinojosa|Abbott|Austin|Houston|Dallas|San Antonio|Fort Worth|El Paso|ERCOT|Paxton|Harris County|Bexar|CPS Energy|Denton|Tarrant|Travis County|Cedar Park|Arlington",
   "also": [
    {
     "name": "Houston Chronicle",
@@ -1435,6 +1500,46 @@
     "name": "Inside Climate News",
     "url": "https://insideclimatenews.org/tags/texas/",
     "feed": "https://insideclimatenews.org/tags/texas/feed/"
+   },
+   {
+    "name": "The Austin Chronicle",
+    "url": "https://www.austinchronicle.com/",
+    "feed": "https://www.austinchronicle.com/feed/"
+   },
+   {
+    "name": "San Antonio Current",
+    "url": "https://www.sacurrent.com/",
+    "feed": "https://www.sacurrent.com/feed/"
+   },
+   {
+    "name": "Dallas Observer",
+    "url": "https://www.dallasobserver.com/",
+    "feed": "https://www.dallasobserver.com/feed/"
+   },
+   {
+    "name": "Houston Press",
+    "url": "https://www.houstonpress.com/",
+    "feed": "https://www.houstonpress.com/feed/"
+   },
+   {
+    "name": "Austin Current",
+    "url": "https://austincurrent.org/",
+    "feed": "https://austincurrent.org/feed/"
+   },
+   {
+    "name": "Fort Worth Report",
+    "url": "https://fortworthreport.org/",
+    "feed": "https://fortworthreport.org/feed/"
+   },
+   {
+    "name": "El Paso Matters",
+    "url": "https://elpasomatters.org/",
+    "feed": "https://elpasomatters.org/feed/"
+   },
+   {
+    "name": "Denton Record-Chronicle",
+    "url": "https://dentonrc.com/",
+    "feed": "https://dentonrc.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
    }
   ]
  }

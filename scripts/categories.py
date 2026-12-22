@@ -63,7 +63,7 @@ NATIONAL = re.compile(
 
 # Things that share keywords with a section but are never state political news.
 JUNK = re.compile(
-    r"\b(?:headlines from|viewpoint|ayotte|notice of|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
+    r"\b(?:headlines from|viewpoint|ayotte|notice of|holiday (?:season|hours|schedule|closures?|closings?)|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
     r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|tax deductions: you win|holiday lights|"
     r"more headlines|headlines from|things to know|weekly download|get involved|morning (?:report|memo|briefing)|open thread|live coverage|happy holidays|santa|christmas|homicide|murder\w*|shooting|stabb\w+|crash|robbery)\b", re.I)
 
