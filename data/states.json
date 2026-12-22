@@ -37,7 +37,7 @@
  "CA": {
   "name": "California",
   "since": 2011,
-  "local": "California|Newsom|Sacramento|Los Angeles|L\\.A\\.|San Francisco|Bay Area|Oakland|San Diego|San Jose|Fresno",
+  "local": "California|Newsom|Sacramento|Los Angeles|L\\.A\\.|San Francisco|Bay Area|Oakland|San Diego|San Jose|Fresno|San José|Pittsburg|Fremont",
   "also": [
    {
     "name": "San Francisco Chronicle",
@@ -58,7 +58,10 @@
    {
     "name": "Los Angeles Times",
     "url": "https://www.latimes.com/california",
-    "feed": "https://www.latimes.com/california/rss2.0.xml"
+    "feed": "https://www.latimes.com/california/rss2.0.xml",
+    "more": [
+     "https://www.latimes.com/business/technology/rss2.0.xml"
+    ]
    },
    {
     "name": "KQED",
@@ -66,8 +69,16 @@
     "feed": "https://ww2.kqed.org/news/feed/",
     "more": [
      "https://ww2.kqed.org/news/category/politics/feed/",
-     "https://ww2.kqed.org/news/category/labor/feed/"
+     "https://ww2.kqed.org/news/category/labor/feed/",
+     "https://ww2.kqed.org/news/tag/data-centers/feed/",
+     "https://ww2.kqed.org/news/tag/data-center/feed/"
     ]
+   },
+   {
+    "name": "The Mercury News",
+    "url": "https://www.mercurynews.com/",
+    "feed": "https://www.mercurynews.com/tag/data-centers/feed/",
+    "must": true
    }
   ]
  },
@@ -173,7 +184,10 @@
     "feed": "https://whyy.org/feed/",
     "paged": true,
     "must": true,
-    "search": true
+    "search": true,
+    "more": [
+     "https://whyy.org/?s=delaware+minimum+wage&feed=rss2"
+    ]
    },
    {
     "name": "Delaware Public Media",
@@ -220,6 +234,11 @@
     "name": "Hawaii News Now",
     "url": "https://www.hawaiinewsnow.com/",
     "feed": "https://www.hawaiinewsnow.com/arc/outboundfeeds/rss/?outputType=xml"
+   },
+   {
+    "name": "The Garden Island",
+    "url": "https://www.thegardenisland.com/",
+    "feed": "https://www.thegardenisland.com/?s=%22data+center%22&feed=rss2"
    }
   ]
  },
@@ -351,7 +370,10 @@
     "url": "https://commonwealthbeacon.org/",
     "feed": "https://commonwealthbeacon.org/feed/",
     "paged": true,
-    "search": true
+    "search": true,
+    "more": [
+     "https://commonwealthbeacon.org/tag/labor/feed/"
+    ]
    },
    {
     "name": "GBH News",
@@ -546,7 +568,7 @@
  "NY": {
   "name": "New York",
   "since": 2019,
-  "local": "New York|NYC|N\\.Y\\.|Hochul|Mamdani|Albany|Brooklyn|Queens|Bronx|Manhattan|Buffalo|Long Island|Con Ed",
+  "local": "New York|NYC|N\\.Y\\.|Hochul|Mamdani|Albany|Brooklyn|Queens|Bronx|Manhattan|Buffalo|Long Island|Con Ed|Plattsburgh|Chazy|East Fishkill|Syracuse|Westchester",
   "also": [
    {
     "name": "Times Union",
@@ -582,7 +604,13 @@
     "name": "THE CITY",
     "url": "https://www.thecity.nyc/",
     "feed": "https://www.thecity.nyc/feed/",
-    "paged": true
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "WAMC",
+    "url": "https://www.wamc.org/",
+    "feed": "https://www.wamc.org/tags/data-centers.rss"
    }
   ]
  },
@@ -683,6 +711,13 @@
     "name": "Ocean State Media",
     "url": "https://www.oceanstatemedia.org/",
     "feed": "https://www.oceanstatemedia.org/politics.rss"
+   },
+   {
+    "name": "ecoRI News",
+    "url": "https://ecori.org/",
+    "feed": "https://ecori.org/feed/",
+    "paged": true,
+    "search": true
    }
   ]
  },
@@ -791,6 +826,157 @@
     "name": "Urban Milwaukee",
     "url": "https://urbanmilwaukee.com/",
     "feed": "https://urbanmilwaukee.com/feed/"
+   }
+  ]
+ },
+ "GA": {
+  "name": "Georgia",
+  "since": 2027,
+  "twoThirds": true,
+  "local": "Georgia\\w*|Ga\\.|Atlanta|Kemp|Lance Bottoms|Savannah|Augusta|Macon|Fulton|DeKalb|Cobb|Gwinnett|Brunswick",
+  "also": [
+   {
+    "name": "The Atlanta Journal-Constitution",
+    "url": "https://www.ajc.com/politics/"
+   },
+   {
+    "name": "Savannah Morning News",
+    "url": "https://www.savannahnow.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Georgia Public Broadcasting",
+    "url": "https://www.gpb.org/news",
+    "feed": "https://www.gpb.org/news/rss.xml"
+   },
+   {
+    "name": "Georgia Recorder",
+    "url": "https://georgiarecorder.com/",
+    "feed": "https://georgiarecorder.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Capitol Beat",
+    "url": "https://capitol-beat.org/",
+    "feed": "https://capitol-beat.org/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "The Current GA",
+    "url": "https://thecurrentga.org/",
+    "feed": "https://thecurrentga.org/feed/",
+    "paged": true
+   }
+  ]
+ },
+ "NC": {
+  "name": "North Carolina",
+  "since": 2027,
+  "twoThirds": true,
+  "local": "North Carolin\\w+|N\\.C\\.|NC|Stein|Raleigh|Charlotte|Durham|Greensboro|Winston-Salem|Asheville|Mecklenburg|Wake County|Wilmington|Duke Energy",
+  "also": [
+   {
+    "name": "The News & Observer",
+    "url": "https://www.newsobserver.com/"
+   },
+   {
+    "name": "The Charlotte Observer",
+    "url": "https://www.charlotteobserver.com/"
+   },
+   {
+    "name": "WRAL",
+    "url": "https://www.wral.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "WUNC",
+    "url": "https://www.wunc.org/",
+    "feed": "https://www.wunc.org/politics.rss",
+    "more": [
+     "https://www.wunc.org/news.rss"
+    ]
+   },
+   {
+    "name": "NC Newsline",
+    "url": "https://ncnewsline.com/",
+    "feed": "https://ncnewsline.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Carolina Public Press",
+    "url": "https://carolinapublicpress.org/",
+    "feed": "https://www.carolinapublicpress.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "The Assembly",
+    "url": "https://www.theassemblync.com/",
+    "feed": "https://www.theassemblync.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "WFAE",
+    "url": "https://www.wfae.org/",
+    "feed": "https://www.wfae.org/politics.rss",
+    "more": [
+     "https://www.wfae.org/energy-environment.rss"
+    ]
+   }
+  ]
+ },
+ "TX": {
+  "name": "Texas",
+  "since": 2027,
+  "twoThirds": true,
+  "local": "Texas|Texans?|Hinojosa|Abbott|Austin|Houston|Dallas|San Antonio|Fort Worth|El Paso|ERCOT|Paxton|Harris County|Bexar|CPS Energy",
+  "also": [
+   {
+    "name": "Houston Chronicle",
+    "url": "https://www.houstonchronicle.com/politics/"
+   },
+   {
+    "name": "The Dallas Morning News",
+    "url": "https://www.dallasnews.com/news/politics/"
+   },
+   {
+    "name": "Austin American-Statesman",
+    "url": "https://www.statesman.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Texas Tribune",
+    "url": "https://www.texastribune.org/",
+    "feed": "https://www.texastribune.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Houston Public Media",
+    "url": "https://www.houstonpublicmedia.org/",
+    "feed": "https://www.houstonpublicmedia.org/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "San Antonio Report",
+    "url": "https://sanantonioreport.org/",
+    "feed": "https://sanantonioreport.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "KUT",
+    "url": "https://www.kut.org/",
+    "feed": "https://www.kut.org/politics.rss"
+   },
+   {
+    "name": "Texas Standard",
+    "url": "https://www.texasstandard.org/",
+    "feed": "https://www.texasstandard.org/feed/"
    }
   ]
  }

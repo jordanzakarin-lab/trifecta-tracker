@@ -29,6 +29,8 @@ class Rules(unittest.TestCase):
         self.assertNotIn("democracy", sections("WA", "Seattle official pitches primary care overhaul bill"))
 
     def test_dropped(self):
+        wire = dict(title="Rhode Island among states weighing data center bills", summary="", tags="", url="https://rhodeislandcurrent.com/2026/10/12/repub/x/")
+        self.assertEqual(sort_story(wire, STATES["RI"], False), [])  # shared national copy
         self.assertEqual(sections("MA", "Trump signs federal budget bill"), [])
         self.assertEqual(sections("WA", "Boise City Council approves data center moratorium", must=True), [])
         self.assertEqual(sections("NY", "Opinion: To lower housing costs, New York has to build"), [])

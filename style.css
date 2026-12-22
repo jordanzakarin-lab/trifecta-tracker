@@ -18,6 +18,9 @@ select,input{font:inherit;height:44px;border:0;border-radius:4px;padding:0 12px;
 nav{position:relative;display:flex;gap:4px;background:var(--blue);color:#fff;border-top:1px solid #ffffff40}
 nav a{flex:none;line-height:48px;padding-inline:12px;text-decoration:none;font-weight:500;border-bottom:4px solid transparent}
 nav a:first-child{margin-left:-12px}
+.tabs{gap:10px;padding-block:12px}
+.tabs a,.tabs a:first-child{margin:0;line-height:44px;padding-inline:18px;border:2px solid #fff;border-radius:4px;font-weight:600}
+.tabs a[aria-current]{background:#fff;color:#1c3fd1}
 nav a:hover{text-decoration:underline}
 nav a[aria-current]{border-color:var(--lemon)}
 
@@ -25,6 +28,10 @@ nav a[aria-current]{border-color:var(--lemon)}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
 .hero p{margin-top:16px;font-size:17px;max-width:42ch}
 .key{display:inline-block;background:var(--lemon);color:#10183a;padding:0 6px;border-radius:3px;font-weight:600}
+.two{display:inline-block;background:#ffa8c5;color:#10183a;padding:0 6px;border-radius:3px;font-weight:600}
+.head .two,.head .key{font-size:14px;line-height:1.5;vertical-align:middle;white-space:nowrap}
+.map a.part{background:#ffa8c5;color:#10183a}.map small{font-size:12px;font-weight:500}
+.group{margin-top:clamp(36px,5vw,64px);padding:22px 24px;background:#ffa8c5;color:#10183a}.group h2{font-size:30px;font-weight:800;line-height:1.1}.group p{margin-top:6px}
 .map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2px,.4vw,5px)}
 .map>*{aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:3px;font-weight:600;font-size:clamp(13px,1.25vw,16px);line-height:1.1;text-decoration:none}
 .map span{background:#ffffff1c;color:#ffffffb0;font-weight:400}
@@ -57,6 +64,9 @@ section>h2,footer h2{font-size:24px;line-height:1.15;font-weight:800}
 .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px;margin-top:14px}
 .cats h3{font-size:17px;font-weight:800;color:var(--link)}
 .cats .story{padding-block:10px}.cats .story h3{font-size:17px;color:inherit}.cats li:last-child{border:0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(24px,3vw,44px);padding-block:clamp(28px,4vw,56px)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}.six .story:first-child h3{font-size:18px;line-height:1.28}
+.cats h3>a{color:inherit;text-decoration:none}.cats div>h3>a:hover{text-decoration:underline}
 .empty{padding-block:16px;color:var(--soft)}
 button{font:inherit;font-weight:600;height:44px;margin-top:14px;padding:0 16px;border:2px solid var(--link);border-radius:4px;background:none;color:var(--link);cursor:pointer}
 button:hover{background:var(--tint)}
@@ -67,7 +77,7 @@ button:hover{background:var(--tint)}
 .outlets a{margin-right:18px;color:var(--link);font-weight:500;white-space:nowrap}
 footer{background:var(--blue);color:#fff;padding-block:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
 footer p{margin-top:10px;max-width:62ch}
-@media(max-width:860px){.sections>section,.sections>section:nth-child(n+3):nth-last-child(-n+3):not(.wide){grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}.hero .map{max-width:600px}}
+@media(max-width:860px){.map small{display:none}.sections>section,.sections>section:nth-child(n+3):nth-last-child(-n+3):not(.wide){grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}.hero .map{max-width:600px}}
 @media(max-width:1000px){.cats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
-@media(max-width:640px){.cats{grid-template-columns:minmax(0,1fr);gap:14px}.cats li+li{display:none}.cats li:first-child{border:0;padding-block:6px}.wide ul,.cols ul{columns:1}footer{grid-template-columns:minmax(0,1fr)}.outlets a{white-space:normal}
+@media(max-width:640px){.cats{grid-template-columns:minmax(0,1fr);gap:14px}.duo,.six{grid-template-columns:minmax(0,1fr)}.tabs a,.tabs a:first-child{flex:1;text-align:center;padding-inline:6px}.wide ul,.cols ul{columns:1}footer{grid-template-columns:minmax(0,1fr)}.outlets a{white-space:normal}
 .logo{width:100%;margin:0;line-height:32px}.pick,.pick select{flex:1;width:100%}#search{flex:1}#q{width:100%}}

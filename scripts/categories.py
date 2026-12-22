@@ -46,7 +46,7 @@ POLITICS = rx(
     r"gov\.?", r"governors?", r"governor-elect", r"lawmakers?", r"legislat\w+", r"senators?", r"sen\.", r"rep\.", r"representatives?", r"senate", r"assembly\w*", r"house (?:democrats|republicans|speaker|bill)",
     r"state house", r"statehouse", r"capitol", r"bills?", r"laws?", r"veto\w*", r"attorney general", r"\bag\b", r"courts?", r"judges?", r"justices?", r"lawsuits?", r"sues?", r"su(?:ed|ing)", r"rulings?",
     r"democrats?", r"democratic", r"republicans?", r"gop", r"elections?", r"voters?", r"ballots?", r"campaigns?", r"candidates?", r"policy", r"policies", r"politic\w+", r"regulat\w+", r"commission(?:ers?)?",
-    r"agency", r"agencies", r"department of", r"state officials?", r"officials", r"mayors?", r"city council", r"county (?:board|commission\w*|council|supervisors)", r"council\w*", r"moratorium", r"ordinance", r"zoning",
+    r"agency", r"agencies", r"department of", r"state officials?", r"officials", r"mayors?", r"city council", r"county (?:board|commission\w*|council|supervisors)", r"council\w*", r"moratoriums?", r"restrictions?", r"ordinance", r"zoning",
     r"medicaid", r"budgets?", r"tax(?:es)?", r"unions?", r"strikes?", r"minimum wage", r"government", r"federal", r"funding", r"public utilit\w+", r"trump", r"administration")
 
 # National or world stories are dropped unless they mention the state.
@@ -57,7 +57,7 @@ NATIONAL = re.compile(
 # Things that share keywords with a section but are never state political news.
 JUNK = re.compile(
     r"\b(?:headlines from|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
-    r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|holiday lights|"
+    r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|tax deductions: you win|holiday lights|"
     r"more headlines|headlines from|things to know|weekly download|get involved|morning (?:report|memo|briefing)|open thread|live coverage|happy holidays|santa|christmas|homicide|murder\w*|shooting|stabb\w+|crash|robbery)\b", re.I)
 
 

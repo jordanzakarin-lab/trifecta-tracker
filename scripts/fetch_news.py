@@ -28,6 +28,8 @@ UA = "TrifectaTracker/1.0 (RSS reader)"
 KEEP_DAYS = 60       # normal window
 STRETCH_DAYS = 180   # a thin section may reach back this far...
 MIN_SECTION = 6      # ...until it holds this many stories
+FLOOR_DAYS = 540     # and further still, so every section has...
+FLOOR = 2            # ...at least this many stories
 SEARCH_TOPICS = ("data center", "union workers", "minimum wage", "medicaid")  # first-run top-up
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
@@ -96,7 +98,7 @@ def sort_story(it, st, must):
     title, summary, tags = it["title"], it["summary"], it["tags"]
     if not title or JUNK.search(title) or re.match(r"(?i)(opinion|editorial|letters?|column|commentary|(?:lopez|arellano|barabak|chabria|skelton|shaikin):)(?!\w)", title) \
             or re.search(r"(?i)\b(opinion|commentary|editorials?|columnists?|sports|obituaries|sponsored)\b", tags) \
-            or re.search(r"/(?:opinion|commentary|editorials?|letters|sports|obituaries|entertainment|video)/", it["url"]):
+            or re.search(r"/(?:opinion|commentary|editorials?|letters|sports|obituaries|entertainment|video|repub)/", it["url"]):
         return []
     text = f"{title}. {summary}"
     # City names are ambiguous, so match them case-sensitively.
@@ -159,7 +161,8 @@ def main():
     args = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     CUTOFF = now - dt.timedelta(days=KEEP_DAYS)
-    oldest = now - dt.timedelta(days=STRETCH_DAYS)
+    stretch = now - dt.timedelta(days=STRETCH_DAYS)
+    oldest = now - dt.timedelta(days=FLOOR_DAYS)
     states = json.loads((DATA / "states.json").read_text())
     path = DATA / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {"stories": []}
@@ -195,7 +198,7 @@ def main():
         if not oldest <= s["date"] <= now + dt.timedelta(hours=2) or len(seen_in[k]) > 1 or (code, k) in titles:
             continue
         cats = s.get("kept") or sort_story(s, states[code], must.get((code, s["outlet"])))
-        limit = PER_SECTION if s["date"] >= CUTOFF else MIN_SECTION
+        limit = PER_SECTION if s["date"] >= CUTOFF else MIN_SECTION if s["date"] >= stretch else FLOOR
         cats = [c for c in cats if counts.get((code, c), 0) < limit]
         if not cats:
             continue

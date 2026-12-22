@@ -1,6 +1,7 @@
 # Trifecta Tracker
 
-Political news from the 22 states with Democratic trifectas, by state and topic.
+Political news from the 22 states with Democratic trifectas. Browse by state or by issue.
+Also covers "2/3 states", where Democrats hold the governor's office and one chamber (`twoThirds` in `data/states.json`).
 
 - `index.html`, `style.css`, `app.js`: the site. No build step.
 - `data/states.json`: states and the outlets followed in each. Add or remove outlets here.
