@@ -1,1 +1,26 @@
-# trifecta-tracker
+# Trifecta Tracker
+
+Political news from the 22 states with Democratic trifectas, by state and topic.
+
+- `index.html`, `style.css`, `app.js`: the site. No build step.
+- `data/states.json`: states and the outlets followed in each. Add or remove outlets here.
+- `data/news.json`: the collected stories, rewritten by the fetcher.
+- `scripts/fetch_news.py`: reads every outlet's feed (Python standard library only).
+- `scripts/categories.py`: the keyword rules that sort stories into topics.
+
+## Run it locally
+
+    python3 scripts/fetch_news.py
+    python3 -m http.server 8000
+
+Then open http://localhost:8000.
+
+## Put it online
+
+Push to GitHub on a branch named `main`, then in the repository's Settings > Pages set the source to
+"GitHub Actions". The included workflow refreshes the news and republishes every three hours.
+
+## When control changes
+
+A state's `since` value in `data/states.json` is the year its trifecta began. Remove a state's entry
+when it loses its trifecta, and add one when a state gains one.

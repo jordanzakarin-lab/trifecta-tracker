@@ -1,0 +1,797 @@
+{
+ "AZ": {
+  "name": "Arizona",
+  "since": 2027,
+  "local": "Arizona|Phoenix|Tucson|Hobbs|Maricopa|Mesa|Scottsdale|Pima|Flagstaff",
+  "also": [
+   {
+    "name": "The Arizona Republic",
+    "url": "https://www.azcentral.com/"
+   },
+   {
+    "name": "Arizona Daily Star",
+    "url": "https://tucson.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Arizona Mirror",
+    "url": "https://azmirror.com/",
+    "feed": "https://azmirror.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Arizona Capitol Times",
+    "url": "https://azcapitoltimes.com/",
+    "feed": "https://azcapitoltimes.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "KJZZ",
+    "url": "https://www.kjzz.org/",
+    "feed": "https://www.kjzz.org/news.rss"
+   }
+  ]
+ },
+ "CA": {
+  "name": "California",
+  "since": 2011,
+  "local": "California|Newsom|Sacramento|Los Angeles|L\\.A\\.|San Francisco|Bay Area|Oakland|San Diego|San Jose|Fresno",
+  "also": [
+   {
+    "name": "San Francisco Chronicle",
+    "url": "https://www.sfchronicle.com/"
+   },
+   {
+    "name": "The Sacramento Bee",
+    "url": "https://www.sacbee.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "CalMatters",
+    "url": "https://calmatters.org/",
+    "feed": "https://calmatters.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Los Angeles Times",
+    "url": "https://www.latimes.com/california",
+    "feed": "https://www.latimes.com/california/rss2.0.xml"
+   },
+   {
+    "name": "KQED",
+    "url": "https://www.kqed.org/",
+    "feed": "https://ww2.kqed.org/news/feed/",
+    "more": [
+     "https://ww2.kqed.org/news/category/politics/feed/",
+     "https://ww2.kqed.org/news/category/labor/feed/"
+    ]
+   }
+  ]
+ },
+ "CO": {
+  "name": "Colorado",
+  "since": 2019,
+  "local": "Colorado|Denver|Polis|Aurora|Boulder|Pueblo|Xcel",
+  "also": [
+   {
+    "name": "The Denver Post",
+    "url": "https://www.denverpost.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Colorado Sun",
+    "url": "https://coloradosun.com/",
+    "feed": "https://coloradosun.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Colorado Politics",
+    "url": "https://www.coloradopolitics.com/",
+    "feed": "https://www.coloradopolitics.com/feed/"
+   },
+   {
+    "name": "Colorado Public Radio",
+    "url": "https://www.cpr.org/",
+    "feed": "https://www.cpr.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Colorado Newsline",
+    "url": "https://coloradonewsline.com/",
+    "feed": "https://coloradonewsline.com/feed/",
+    "paged": true,
+    "search": true
+   }
+  ]
+ },
+ "CT": {
+  "name": "Connecticut",
+  "since": 2011,
+  "local": "Connecticut|Lamont|Hartford|New Haven|Bridgeport|Stamford|Waterbury|Eversource",
+  "also": [
+   {
+    "name": "Hartford Courant",
+    "url": "https://www.courant.com/"
+   },
+   {
+    "name": "CT Insider",
+    "url": "https://www.ctinsider.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Connecticut Mirror",
+    "url": "https://ctmirror.org/",
+    "feed": "https://ctmirror.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "CT News Junkie",
+    "url": "https://ctnewsjunkie.com/",
+    "feed": "https://ctnewsjunkie.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Connecticut Public",
+    "url": "https://www.ctpublic.org/",
+    "feed": "https://www.ctpublic.org/news.rss"
+   }
+  ]
+ },
+ "DE": {
+  "name": "Delaware",
+  "since": 2009,
+  "local": "Delaware|Meyer|Wilmington|Dover|New Castle|Sussex|Delmarva",
+  "also": [
+   {
+    "name": "Delaware Online / The News Journal",
+    "url": "https://www.delawareonline.com/"
+   },
+   {
+    "name": "Bay to Bay News",
+    "url": "https://baytobaynews.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Spotlight Delaware",
+    "url": "https://spotlightdelaware.org/",
+    "feed": "https://spotlightdelaware.org/feed/",
+    "paged": true,
+    "more": [
+     "https://spotlightdelaware.org/tag/data-centers/feed/"
+    ]
+   },
+   {
+    "name": "WHYY",
+    "url": "https://whyy.org/",
+    "feed": "https://whyy.org/feed/",
+    "paged": true,
+    "must": true,
+    "search": true
+   },
+   {
+    "name": "Delaware Public Media",
+    "url": "https://www.delawarepublic.org/",
+    "feed": "https://www.delawarepublic.org/politics-government.rss"
+   },
+   {
+    "name": "WDEL",
+    "url": "https://www.wdel.com/",
+    "feed": "https://www.wdel.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+   }
+  ]
+ },
+ "HI": {
+  "name": "Hawaii",
+  "since": 2011,
+  "local": "Hawai.?i|Honolulu|Oahu|Maui|Kauai|Lahaina|Big Island",
+  "also": [],
+  "sources": [
+   {
+    "name": "Honolulu Civil Beat",
+    "url": "https://www.civilbeat.org/",
+    "feed": "https://www.civilbeat.org/feed/",
+    "paged": true,
+    "more": [
+     "https://www.civilbeat.org/category/politics/feed/"
+    ]
+   },
+   {
+    "name": "Honolulu Star-Advertiser",
+    "url": "https://www.staradvertiser.com/",
+    "feed": "https://www.staradvertiser.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Hawaii Public Radio",
+    "url": "https://www.hawaiipublicradio.org/",
+    "feed": "https://www.hawaiipublicradio.org/local-news.rss",
+    "more": [
+     "https://www.hawaiipublicradio.org/politics.rss"
+    ]
+   },
+   {
+    "name": "Hawaii News Now",
+    "url": "https://www.hawaiinewsnow.com/",
+    "feed": "https://www.hawaiinewsnow.com/arc/outboundfeeds/rss/?outputType=xml"
+   }
+  ]
+ },
+ "IL": {
+  "name": "Illinois",
+  "since": 2019,
+  "local": "Illinois|Chicago|Pritzker|Springfield|Cook County|ComEd|Ameren",
+  "also": [
+   {
+    "name": "Chicago Tribune",
+    "url": "https://www.chicagotribune.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Chicago Sun-Times",
+    "url": "https://chicago.suntimes.com/politics",
+    "feed": "https://chicago.suntimes.com/rss/politics/index.xml"
+   },
+   {
+    "name": "Capitol News Illinois",
+    "url": "https://capitolnewsillinois.com/",
+    "feed": "https://capitolnewsillinois.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Capitol Fax",
+    "url": "https://capitolfax.com/",
+    "feed": "https://capitolfax.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "WTTW",
+    "url": "https://news.wttw.com/",
+    "feed": "https://news.wttw.com/rss.xml"
+   }
+  ]
+ },
+ "ME": {
+  "name": "Maine",
+  "since": 2019,
+  "local": "Maine|Portland|Bangor|Augusta|Lewiston|Wabanaki",
+  "also": [],
+  "sources": [
+   {
+    "name": "Portland Press Herald",
+    "url": "https://www.pressherald.com/",
+    "feed": "https://www.pressherald.com/politics/feed/",
+    "paged": true
+   },
+   {
+    "name": "Bangor Daily News",
+    "url": "https://www.bangordailynews.com/",
+    "feed": "https://www.bangordailynews.com/category/politics/feed/",
+    "paged": true
+   },
+   {
+    "name": "Maine Public",
+    "url": "https://www.mainepublic.org/",
+    "feed": "https://www.mainepublic.org/politics.rss"
+   },
+   {
+    "name": "Maine Morning Star",
+    "url": "https://mainemorningstar.com/",
+    "feed": "https://mainemorningstar.com/feed/",
+    "paged": true,
+    "search": true
+   }
+  ]
+ },
+ "MD": {
+  "name": "Maryland",
+  "since": 2023,
+  "local": "Maryland|Baltimore|Annapolis|Montgomery County|Prince George|BGE",
+  "also": [
+   {
+    "name": "The Baltimore Sun",
+    "url": "https://www.baltimoresun.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Baltimore Banner",
+    "url": "https://www.thebaltimorebanner.com/",
+    "feed": "https://www.thebaltimorebanner.com/arc/outboundfeeds/rss/"
+   },
+   {
+    "name": "Maryland Matters",
+    "url": "https://marylandmatters.org/",
+    "feed": "https://marylandmatters.org/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "WYPR",
+    "url": "https://www.wypr.org/",
+    "feed": "https://www.wypr.org/wypr-news.rss"
+   }
+  ]
+ },
+ "MA": {
+  "name": "Massachusetts",
+  "since": 2023,
+  "local": "Massachusetts|Mass\\.|Healey|Boston|Worcester|Springfield|Beacon Hill|Cambridge|MBTA",
+  "also": [
+   {
+    "name": "The Boston Globe",
+    "url": "https://www.bostonglobe.com/"
+   },
+   {
+    "name": "Boston Herald",
+    "url": "https://www.bostonherald.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "WBUR",
+    "url": "https://www.wbur.org/",
+    "feed": "https://www.wbur.org/feed"
+   },
+   {
+    "name": "MassLive",
+    "url": "https://www.masslive.com/politics/",
+    "feed": "https://www.masslive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "CommonWealth Beacon",
+    "url": "https://commonwealthbeacon.org/",
+    "feed": "https://commonwealthbeacon.org/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "GBH News",
+    "url": "https://www.wgbh.org/news/politics",
+    "feed": "https://www.wgbh.org/news/politics.rss"
+   }
+  ]
+ },
+ "MI": {
+  "name": "Michigan",
+  "since": 2027,
+  "local": "Michigan|Detroit|Lansing|Whitmer|Benson|Grand Rapids|Ann Arbor|Flint|DTE|Consumers Energy",
+  "also": [
+   {
+    "name": "The Detroit News",
+    "url": "https://www.detroitnews.com/"
+   },
+   {
+    "name": "Detroit Free Press",
+    "url": "https://www.freep.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Bridge Michigan",
+    "url": "https://bridgemi.com/",
+    "feed": "https://bridgemi.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "MLive",
+    "url": "https://www.mlive.com/politics/",
+    "feed": "https://www.mlive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "Michigan Advance",
+    "url": "https://michiganadvance.com/",
+    "feed": "https://michiganadvance.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Michigan Public",
+    "url": "https://www.michiganpublic.org/",
+    "feed": "https://www.michiganpublic.org/politics-government.rss"
+   }
+  ]
+ },
+ "MN": {
+  "name": "Minnesota",
+  "since": 2027,
+  "local": "Minnesota|Walz|Klobuchar|Minneapolis|St\\. Paul|Twin Cities|Duluth|Rochester|Hennepin|Xcel",
+  "also": [
+   {
+    "name": "Pioneer Press",
+    "url": "https://www.twincities.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Minnesota Star Tribune",
+    "url": "https://www.startribune.com/politics",
+    "feed": "https://www.startribune.com/rss/"
+   },
+   {
+    "name": "MPR News",
+    "url": "https://www.mprnews.org/politics",
+    "feed": "https://www.mprnews.org/feed/politics"
+   },
+   {
+    "name": "MinnPost",
+    "url": "https://www.minnpost.com/",
+    "feed": "https://www.minnpost.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Minnesota Reformer",
+    "url": "https://minnesotareformer.com/",
+    "feed": "https://minnesotareformer.com/feed/",
+    "paged": true,
+    "search": true
+   }
+  ]
+ },
+ "NV": {
+  "name": "Nevada",
+  "since": 2027,
+  "local": "Nevada|Las Vegas|Reno|Lombardo|Aaron Ford|Clark County|Carson City|Washoe|NV Energy|Henderson",
+  "also": [],
+  "sources": [
+   {
+    "name": "Las Vegas Review-Journal",
+    "url": "https://www.reviewjournal.com/",
+    "feed": "https://www.reviewjournal.com/news/politics-and-government/feed/",
+    "paged": true
+   },
+   {
+    "name": "The Nevada Independent",
+    "url": "https://thenevadaindependent.com/",
+    "feed": "https://thenevadaindependent.com/feed",
+    "paged": true
+   },
+   {
+    "name": "Nevada Current",
+    "url": "https://nevadacurrent.com/",
+    "feed": "https://nevadacurrent.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Las Vegas Sun",
+    "url": "https://lasvegassun.com/",
+    "feed": "https://lasvegassun.com/feeds/headlines/news/"
+   }
+  ]
+ },
+ "NJ": {
+  "name": "New Jersey",
+  "since": 2018,
+  "local": "New Jersey|N\\.J\\.|NJ|Sherrill|Newark|Trenton|Jersey City|Camden|Atlantic City|PSE&G",
+  "also": [
+   {
+    "name": "Politico New Jersey",
+    "url": "https://www.politico.com/new-jersey"
+   }
+  ],
+  "sources": [
+   {
+    "name": "NJ.com / The Star-Ledger",
+    "url": "https://www.nj.com/politics/",
+    "feed": "https://www.nj.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "NJ Spotlight News",
+    "url": "https://www.njspotlightnews.org/",
+    "feed": "https://www.njspotlightnews.org/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "New Jersey Monitor",
+    "url": "https://newjerseymonitor.com/",
+    "feed": "https://newjerseymonitor.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "New Jersey Globe",
+    "url": "https://newjerseyglobe.com/",
+    "feed": "https://newjerseyglobe.com/feed/",
+    "paged": true
+   }
+  ]
+ },
+ "NM": {
+  "name": "New Mexico",
+  "since": 2019,
+  "local": "New Mexico|Albuquerque|Santa Fe|Las Cruces|Roundhouse|Do.a Ana|Bernalillo|PNM",
+  "also": [
+   {
+    "name": "Albuquerque Journal",
+    "url": "https://www.abqjournal.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Santa Fe New Mexican",
+    "url": "https://www.santafenewmexican.com/",
+    "feed": "https://www.santafenewmexican.com/search/?f=rss&t=article&c=news/local_news&l=50&s=start_time&sd=desc"
+   },
+   {
+    "name": "Source New Mexico",
+    "url": "https://sourcenm.com/",
+    "feed": "https://sourcenm.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "New Mexico Political Report",
+    "url": "https://nmpoliticalreport.com/",
+    "feed": "https://nmpoliticalreport.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "KUNM",
+    "url": "https://www.kunm.org/",
+    "feed": "https://www.kunm.org/local-news.rss"
+   }
+  ]
+ },
+ "NY": {
+  "name": "New York",
+  "since": 2019,
+  "local": "New York|NYC|N\\.Y\\.|Hochul|Mamdani|Albany|Brooklyn|Queens|Bronx|Manhattan|Buffalo|Long Island|Con Ed",
+  "also": [
+   {
+    "name": "Times Union",
+    "url": "https://www.timesunion.com/"
+   },
+   {
+    "name": "Politico New York",
+    "url": "https://www.politico.com/new-york"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The New York Times",
+    "url": "https://www.nytimes.com/section/nyregion",
+    "feed": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"
+   },
+   {
+    "name": "Gothamist",
+    "url": "https://gothamist.com/",
+    "feed": "https://gothamist.com/feed"
+   },
+   {
+    "name": "City & State New York",
+    "url": "https://www.cityandstateny.com/",
+    "feed": "https://www.cityandstateny.com/rss/all/"
+   },
+   {
+    "name": "New York Focus",
+    "url": "https://nysfocus.com/",
+    "feed": "https://nysfocus.com/feed"
+   },
+   {
+    "name": "THE CITY",
+    "url": "https://www.thecity.nyc/",
+    "feed": "https://www.thecity.nyc/feed/",
+    "paged": true
+   }
+  ]
+ },
+ "OR": {
+  "name": "Oregon",
+  "since": 2013,
+  "local": "Oregon|Kotek|Portland|Salem|Eugene|Bend|Multnomah|PGE|Hillsboro",
+  "also": [
+   {
+    "name": "Statesman Journal",
+    "url": "https://www.statesmanjournal.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Oregonian / OregonLive",
+    "url": "https://www.oregonlive.com/politics/",
+    "feed": "https://www.oregonlive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "Oregon Public Broadcasting",
+    "url": "https://www.opb.org/",
+    "feed": "https://www.opb.org/arc/outboundfeeds/rss/?outputType=xml"
+   },
+   {
+    "name": "Oregon Capital Chronicle",
+    "url": "https://oregoncapitalchronicle.com/",
+    "feed": "https://oregoncapitalchronicle.com/feed/",
+    "paged": true,
+    "search": true
+   }
+  ]
+ },
+ "PA": {
+  "name": "Pennsylvania",
+  "since": 2027,
+  "local": "Pennsylvania|Pa\\.|Shapiro|Philadelphia|Philly|Pittsburgh|Harrisburg|SEPTA|Allegheny|PECO|PPL",
+  "also": [],
+  "sources": [
+   {
+    "name": "The Philadelphia Inquirer",
+    "url": "https://www.inquirer.com/politics",
+    "feed": "https://www.inquirer.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "PennLive / The Patriot-News",
+    "url": "https://www.pennlive.com/politics/",
+    "feed": "https://www.pennlive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+   },
+   {
+    "name": "Spotlight PA",
+    "url": "https://www.spotlightpa.org/",
+    "feed": "https://www.spotlightpa.org/feeds/full.xml"
+   },
+   {
+    "name": "Pennsylvania Capital-Star",
+    "url": "https://penncapital-star.com/",
+    "feed": "https://penncapital-star.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "WESA",
+    "url": "https://www.wesa.fm/",
+    "feed": "https://www.wesa.fm/politics-government.rss"
+   }
+  ]
+ },
+ "RI": {
+  "name": "Rhode Island",
+  "since": 2013,
+  "local": "Rhode Island|R\\.I\\.|McKee|Foulkes|Providence|Cranston|Warwick|Pawtucket|Newport",
+  "also": [
+   {
+    "name": "The Providence Journal",
+    "url": "https://www.providencejournal.com/"
+   },
+   {
+    "name": "Boston Globe Rhode Island",
+    "url": "https://www.bostonglobe.com/metro/rhode-island/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "WPRI 12",
+    "url": "https://www.wpri.com/news/politics/",
+    "feed": "https://www.wpri.com/news/politics/feed/",
+    "paged": true
+   },
+   {
+    "name": "Rhode Island Current",
+    "url": "https://rhodeislandcurrent.com/",
+    "feed": "https://rhodeislandcurrent.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Ocean State Media",
+    "url": "https://www.oceanstatemedia.org/",
+    "feed": "https://www.oceanstatemedia.org/politics.rss"
+   }
+  ]
+ },
+ "VA": {
+  "name": "Virginia",
+  "since": 2026,
+  "local": "Virginia|Va\\.|Spanberger|Richmond|Norfolk|Fairfax|Loudoun|Roanoke|Arlington|Prince William|Dominion",
+  "also": [
+   {
+    "name": "Richmond Times-Dispatch",
+    "url": "https://richmond.com/"
+   },
+   {
+    "name": "The Virginian-Pilot",
+    "url": "https://www.pilotonline.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Virginia Mercury",
+    "url": "https://virginiamercury.com/",
+    "feed": "https://virginiamercury.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Cardinal News",
+    "url": "https://cardinalnews.org/",
+    "feed": "https://cardinalnews.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "WVTF / Radio IQ",
+    "url": "https://www.wvtf.org/",
+    "feed": "https://www.wvtf.org/news.rss"
+   }
+  ]
+ },
+ "WA": {
+  "name": "Washington",
+  "since": 2017,
+  "local": "Washington state|Wash\\.|Seattle|Olympia|Tacoma|Spokane|King County|Bob Ferguson|Gov\\. Ferguson|WA|Puget|Bellevue",
+  "also": [
+   {
+    "name": "The News Tribune",
+    "url": "https://www.thenewstribune.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Seattle Times",
+    "url": "https://www.seattletimes.com/seattle-news/politics/",
+    "feed": "https://www.seattletimes.com/seattle-news/politics/feed/",
+    "paged": true
+   },
+   {
+    "name": "Washington State Standard",
+    "url": "https://washingtonstatestandard.com/",
+    "feed": "https://washingtonstatestandard.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "The Spokesman-Review",
+    "url": "https://www.spokesman.com/",
+    "feed": "https://www.spokesman.com/feeds/stories/",
+    "must": true
+   }
+  ]
+ },
+ "WI": {
+  "name": "Wisconsin",
+  "since": 2027,
+  "local": "Wisconsin|Milwaukee|Madison|Evers|Crowley|Racine|Kenosha|Green Bay|Port Washington|We Energies",
+  "also": [
+   {
+    "name": "Milwaukee Journal Sentinel",
+    "url": "https://www.jsonline.com/"
+   },
+   {
+    "name": "Wisconsin State Journal",
+    "url": "https://madison.com/"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Wisconsin Public Radio",
+    "url": "https://www.wpr.org/",
+    "feed": "https://www.wpr.org/feed",
+    "paged": true
+   },
+   {
+    "name": "Wisconsin Examiner",
+    "url": "https://wisconsinexaminer.com/",
+    "feed": "https://wisconsinexaminer.com/feed/",
+    "paged": true,
+    "search": true
+   },
+   {
+    "name": "Wisconsin Watch",
+    "url": "https://wisconsinwatch.org/",
+    "feed": "https://wisconsinwatch.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Urban Milwaukee",
+    "url": "https://urbanmilwaukee.com/",
+    "feed": "https://urbanmilwaukee.com/feed/"
+   }
+  ]
+ }
+}
