@@ -1,0 +1,20 @@
+name: Try the bill search (no publishing)
+on: {push: {branches: [try-new-bills]}}
+permissions: {contents: read}
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python3 scripts/update_bills.py
+        env: {LEGISCAN_KEY: "${{ secrets.LEGISCAN_KEY }}"}
+      - run: |
+          python3 - <<'X'
+          import json
+          for c, e in json.load(open("data/bills.json"))["states"].items():
+              for b in e["inProgress"] + e.get("stopped", []) + e["completed"]:
+                  if b.get("auto"): print("BILL", c, b["issue"], b["auto"], b["status"], b["date"], b["bill"], "|", b["title"], "|", b["full"][:200], "|", b["summary"][:80], "|", b.get("official"))
+          X
+      - run: python3 scripts/test_rules.py
