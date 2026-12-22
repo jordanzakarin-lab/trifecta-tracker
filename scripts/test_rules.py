@@ -5,8 +5,9 @@ import re
 import unittest
 from pathlib import Path
 
+import find_bills
 from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking
-from update_bills import STATES as STATE_READERS, combine, legiscan, status, update_state
+from update_bills import STATES as STATE_READERS, bill_key, combine, legiscan, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
 for code, st in STATES.items():
@@ -156,7 +157,7 @@ class Bills(unittest.TestCase):
                 self.assertGreaterEqual(b["date"], "2026", b["title"])
             for b in entry["completed"]:
                 self.assertGreaterEqual(b["date"], "2027", b["title"])
-                self.assertTrue(re.match("https://", b["url"]) and b["summary"] and b["source"], b["title"])
+                self.assertTrue(re.match("https://", b["url"]) and "summary" in b and b["source"], b["title"])
 
     def test_status(self):
         def read(state, *lines):
@@ -190,6 +191,67 @@ class Bills(unittest.TestCase):
         self.assertEqual(read([first], [("2027-02-01", 4)], "ME")[0], "Passed both chambers")
         self.assertEqual(read([first, ("2027-02-09", "Signed by the Governor")], [("2027-02-01", 4)], "CT")[:2], ("Signed", "2027-02-09"))
         self.assertEqual(read([first, ("2027-02-09", "Shall this Bill become law notwithstanding the objections of the Governor?")], [("2027-02-01", 4), ("2027-02-09", 5)], "ME")[0], "Vetoed")
+
+    def test_new_bills(self):
+        def bill(i, number, title, status=1, last="Read first time", day="2027-01-20", description=""):
+            return bill_key(number), dict(bill_id=i, number=number, title=title, description=description, status=status, status_date=day, last_action=last, last_action_date=day, url=f"https://legiscan.com/{i}")
+        bills = dict([
+            bill(1, "HB0010", "An act relating to health insurance; coverage of insulin"),  # nothing going for it yet
+            bill(2, "SB0020", "AN ACT CONCERNING RESIDENTIAL TENANTS AND LANDLORDS", 2),  # passed a chamber
+            bill(3, "HB0021", "An Act Concerning Residential Tenants and Landlords", 2),  # its companion
+            bill(4, "HB0030", "Relating to artificial intelligence in hiring"),  # in the news
+            bill(5, "HB0040", "Voting rights; establishing a state act"),  # a leader's bill
+            bill(6, "HB0050", "Voter registration; mail ballots"),  # a leader only cosponsors it
+            bill(7, "HR0060", "Recognizing public health week", 2), bill(8, "HB0070", "Naming the Smith memorial hospital", 2),
+            bill(9, "HB0080", "Medicaid; dental coverage", 1, "Reported favorably by committee"), bill(11, "SB0090", "Relating to rental cars", 2),
+            bill(12, "HB0100", "Relating to minimum wage", 2), bill(13, "HB0110", "Relating to abortion", 1, "Died in committee")])
+        def api(op, **a):
+            return {"getSessionPeople": {"sessionpeople": {"people": [dict(people_id=1, first_name="Oscar", last_name="De Los Santos"), dict(people_id=2, first_name="Ann", last_name="Santos")]}},
+                    "getSponsoredList": {"sponsoredbills": {"bills": [dict(session_id=7, bill_id=5), dict(session_id=7, bill_id=6), dict(session_id=3, bill_id=1)]}},
+                    "getBill": {"bill": {"sponsors": [dict(sponsor_type_id=1 if a.get("id") == 5 else 2, party="D", first_name="Oscar", last_name="De Los Santos")]}}}[op]
+        entry = dict(completed=[], inProgress=[dict(issue="affordability", title="Wage", bill="HB 100", summary="", status="Filed for 2027", date="2027-01-01")])
+        news = find_bills.mentioned([dict(state="AZ", title="Panel hears H.B. 30 on AI", summary="In 2027, a plan"), dict(state="TX", title="HB 10", summary="")], "AZ", bill_key)
+        find_bills.find("AZ", entry, bills, dict(session_id=7, year_start=2027), news, api, bill_key)
+        self.assertEqual({(b["bill"], b["issue"]) for b in entry["inProgress"][1:]}, {("HB 21", "housing"), ("HB 30", "tech"), ("HB 40", "democracy"), ("HB 80", "healthcare")} if any(b["bill"] == "HB 21" for b in entry["inProgress"]) else
+                         {("SB 20", "housing"), ("HB 30", "tech"), ("HB 40", "democracy"), ("HB 80", "healthcare")})
+        self.assertEqual(find_bills.find("AZ", entry, bills, dict(session_id=7, year_start=2027), news, api, bill_key), [])  # nothing twice
+        fill = dict(bill(20 + i, f"HB{200 + i}", x) for i, x in enumerate(["Medicaid eligibility", "Data centers; water use", "Relating to consumers", "Eviction records", "Data centers; site plans"]))
+        def by(party):
+            return lambda op, **a: {"getSessionPeople": {"sessionpeople": {"session": {}}}, "getBill": {"bill": {"sponsors": [dict(sponsor_type_id=1, party=party)]}}}[op]
+        few = dict(completed=[], inProgress=[dict(issue="tech", title=str(i), bill=None, summary="", status="Planned for 2027", date="2026-12") for i in range(5)])
+        find_bills.find("AZ", few, fill, dict(session_id=7, year_start=2027), set(), by("R"), bill_key)
+        self.assertEqual(len(few["inProgress"]), 5)
+        find_bills.find("AZ", few, fill, dict(session_id=7, year_start=2027), set(), by("D"), bill_key)
+        self.assertEqual([b["bill"] for b in few["inProgress"][5:]], ["HB 200", "HB 203"])  # core issues only, and tech is already full
+        old = dict([bill(1, "A1", "Relates to rent increases", 2, day="2026-05-01")])
+        self.assertEqual(find_bills.find("NJ", dict(completed=[], inProgress=[]), old, dict(session_id=7, year_start=2026), set(), api, bill_key), [])  # left over from 2026
+        for raw, nice in [("AN ACT CONCERNING RESIDENTIAL TENANTS", "Residential tenants"), ("Relating to the regulation of data centers.", "Regulation of data centers"),
+                          ("An act to amend the public health law, in relation to prescription drug prices", "Prescription drug prices")]:
+            self.assertEqual(find_bills.tidy(raw), nice)
+
+    def test_new_bill_keeps_its_source(self):
+        import update_bills as U
+        old, U.LISTS = U.LISTS, {("NY", 2027): (dict(year_start=2027), {"A22": dict(number="A00022", bill_id=5, change_hash="x")})}
+        calls, before = [], U.legiscan
+        U.legiscan = lambda state, ref: calls.append(ref) or ("In committee", "2027-01-09", "https://nysenate.gov/a22")
+        try:
+            e = dict(completed=[], searched="2027-01-10", inProgress=[dict(issue="tech", title="AI", bill="A 22", summary="", status="Filed for 2027", date="2027-01-05", source="LegiScan", url="https://l", track=["legiscan:2027/A00022"], auto=0)])
+            for day in ("2027-01-10", "2027-01-11"):  # the second day nothing has changed, so LegiScan isn't asked again
+                update_state("NY", e, day)
+                b = e["inProgress"][0]
+                self.assertEqual((b["official"], b["status"], b["checked"], len(calls)), ("https://nysenate.gov/a22", "In committee", day, 1))
+        finally:
+            U.LISTS, U.legiscan = old, before
+
+    def test_future_date(self):
+        old = STATE_READERS["NJ"]
+        try:
+            STATE_READERS["NJ"] = (lambda ref: [("2027-01-12", "Referred to committee")], *old[1:])
+            e = dict(completed=[], inProgress=[dict(issue="tech", title="T", bill="A 1", summary="", status="Filed for 2027", date="2027-01-12", source="X", url="https://x", track=["2026/A1"])])
+            update_state("NJ", e, "2026-12-22")
+            self.assertEqual((e["inProgress"][0]["status"], e["inProgress"][0]["date"]), ("Filed for 2027", "2026-12-22"))
+        finally:
+            STATE_READERS["NJ"] = old
 
     def test_finished_bills_move(self):
         def entry():

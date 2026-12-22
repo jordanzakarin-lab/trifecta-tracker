@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update the status of in-progress bills from the legislatures' own records.
+"""Add new 2027 bills from LegiScan (see find_bills.py) and update the status of in-progress ones.
 
 Only bills with a "track" list in data/bills.json are checked. Titles and summaries
 are never changed. Signed bills move to "completed"; vetoed and dead ones to "stopped".
@@ -8,6 +8,8 @@ If a site can't be read, its bills keep the last status we confirmed.
 import csv, datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import find_bills
 
 FILE = Path(__file__).resolve().parent.parent / "data/bills.json"
 AGENT = "Mozilla/5.0 (compatible; TrifectaTracker)"
@@ -237,22 +239,29 @@ def bill_key(number):
     return re.sub(r"^([HS])B$", r"\1", letters) + digits
 
 
-def legiscan(state, ref, api=legiscan_api, lists={}):
-    """(status, date, link) for one bill."""
-    year, number = int(ref.split("/")[0]), ref.split("/")[1]
+LISTS = {}  # (state, year) -> (session, {bill key: LegiScan's one-line record}), read once per run
+
+
+def master_list(state, year, api, lists):
     if (state, year) not in lists:
         sessions = [s for s in api("getSessionList", state=state)["sessions"] if s["year_start"] <= year <= s["year_end"] and not s["special"]]
         session = max(sessions, key=lambda s: "Extra" not in s.get("session_name", ""))
         bills = api("getMasterList", id=session["session_id"])["masterlist"]
-        lists[state, year] = {bill_key(b["number"]): b["bill_id"] for k, b in bills.items() if k != "session"}
-    bill = api("getBill", id=lists[state, year][bill_key(number)])["bill"]
+        lists[state, year] = session, {bill_key(b["number"]): b for k, b in bills.items() if k != "session" and re.match(r"[A-Z]+ ?0*\d", b["number"])}
+    return lists[state, year]
+
+
+def legiscan(state, ref, api=legiscan_api, lists=LISTS):
+    """(status, date, link) for one bill."""
+    year, number = int(ref.split("/")[0]), ref.split("/")[1]
+    bill = api("getBill", id=master_list(state, year, api, lists)[1][bill_key(number)]["bill_id"])["bill"]
     history = [(h["date"], h["action"]) for h in bill["history"]]
     now, since = status(history, state) if history else (FILED, bill["status_date"])
-    if now in FINAL and state != "CT":  # LegiScan's own milestones decide
+    if now in FINAL and state != "CT" and state not in STATES:  # LegiScan's own milestones decide
         now, since = FILED, history[0][0]
     for p in bill["progress"]:
         step = EVENTS.get(int(p["event"]))
-        if state in EARLY and step == SIGNED:
+        if state in EARLY and step == SIGNED or state in STATES and int(p["event"]) == 4:
             step = BOTH
         if step and now not in FINAL and RANK[step] > RANK[now]:
             now, since = step, p["date"] if p["date"] > "2000" else (history or [(bill["status_date"],)])[-1][0]  # some vetoes come undated
@@ -274,6 +283,8 @@ STATES = {
 
 def look_up(state, ref, today):
     """(status, date, ref) for one bill, following it if it was folded into another."""
+    if ref.startswith("legiscan:"):
+        return legiscan(state, ref.split(":")[1])
     if state not in STATES:
         return legiscan(state, ref)
     past = []
@@ -301,31 +312,53 @@ def combine(found, companions):
     return max((f for f in found if RANK[f[0]] == low), key=lambda f: f[1])
 
 
-def update_state(state, entry, today):
+def update_state(state, entry, today, stories=()):
     notes, keep = [], []
+    if os.environ.get("LEGISCAN_KEY") and entry.get("searched") != today:
+        try:
+            session, bills = master_list(state, int(SESSION), legiscan_api, LISTS)
+            notes += find_bills.find(state, entry, bills, session, find_bills.mentioned(stories, state, bill_key), legiscan_api, bill_key)
+            entry["searched"] = today
+        except Exception as e:  # often just that LegiScan hasn't opened the 2027 session yet
+            notes.append(f"  ! {state} search: {type(e).__name__}")
     for b in entry["inProgress"]:
-        if not b.get("track") or (state not in STATES and b.get("checked") == today):
+        own = state in STATES and "auto" not in b  # read from the legislature's own site
+        if not b.get("track") or (not own and b.get("checked") == today):
             keep.append(b)
             continue
+        mark = None
+        if not own and len(b["track"]) == 1 and (state, int(SESSION)) in LISTS:  # LegiScan's mark changes whenever the bill does
+            row = LISTS[state, int(SESSION)][1].get(bill_key(b["track"][0].split("/")[1]))
+            mark = row and row.get("change_hash")
+            if mark and mark == b.get("mark"):
+                b["checked"] = today
+                keep.append(b)
+                continue
         try:
             now, since, ref = combine([look_up(state, r, today) for r in b["track"]], b.get("companions"))
         except Exception as e:  # keep what we have; "checked" shows how old it is
-            notes.append(f"  ! {state} {b['bill']}: {type(e).__name__}{f': {e}' if state in STATES else ''}")
+            notes.append(f"  ! {state} {b['bill']}: {type(e).__name__}{f': {e}' if own else ''}")
             keep.append(b)
             continue
         if now not in FINAL and RANK.get(now, 99) < RANK.get(b["status"], 0):
             notes.append(f"  ? {state} {b['bill']}: read '{now}', keeping '{b['status']}'")
             now, since = b["status"], b["date"]
+        if str(since) > today:  # New York dates early filings to opening day; wait for it to come
+            now, since, mark = FILED, min(b["date"], today), None
+        if not re.match(r"20\d\d-\d\d-\d\d$", str(since)) or since < "2026":  # LegiScan sometimes leaves a date blank
+            since = b["date"]
         if now != b["status"]:
             notes.append(f"  {state} {b['bill']}: {b['status']} -> {now} ({since})")
-        if state in STATES and len(b["track"]) == 1 and ref != b["track"][0]:
+        if own and len(b["track"]) == 1 and ref != b["track"][0]:
             b["track"], b["bill"] = [ref], re.sub(r"^([A-Z]+)", r"\1 ", ref.split("/")[1])
-        _, name, link = STATES.get(state, (None, "LegiScan", str))
-        b.update(status=now, date=since, official=link(ref), checked=today)
+        _, name, link = STATES[state] if own else (None, "LegiScan", str)
+        b.update(status=now, date=since, official=link(ref), checked=today, **({"mark": mark} if mark else {}))
         if now == SIGNED and since < SESSION:
             continue  # only laws from the 2027 sessions are listed
         if now == SIGNED:
             entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date")} | {"source": name, "url": link(ref)})
+        elif now == DIED and "auto" in b:
+            continue  # most bills die quietly; only the hand-picked ones are worth reporting
         elif now in FINAL:
             entry.setdefault("stopped", []).insert(0, b)
         else:
@@ -336,7 +369,8 @@ def update_state(state, entry, today):
 
 def main():
     data, today = json.loads(FILE.read_text()), dt.date.today().isoformat()
-    jobs = [(s, data["states"][s], today) for s in data["states"]]
+    stories = json.loads((FILE.parent / "news.json").read_text())["stories"]
+    jobs = [(s, data["states"][s], today, stories) for s in data["states"]]
     with ThreadPoolExecutor(len(jobs)) as pool:
         for notes in pool.map(lambda j: update_state(*j), jobs):
             print("\n".join(notes)) if notes else None

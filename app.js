@@ -51,7 +51,7 @@ function dated(date) {
 const signed = date => (date.length > 4 ? 'Signed ' : 'Enacted in ') + dated(date);
 
 const law = (b, st) => `<li class="story"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
-  ${b.status ? `<p class="status">${esc(b.status)}</p>` : ''}<p>${esc(b.summary)}</p>
+  ${b.status ? `<p class="status">${esc(b.status)}</p>` : ''}${b.summary ? `<p>${esc(b.summary)}</p>` : ''}
   <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `${b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : `<b>${esc(b.bill)}</b>`} · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
 
 const byIssue = bills => `<div class="grid">${TOPICS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
