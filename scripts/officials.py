@@ -16,7 +16,7 @@ NAMES = {
     "AZ": "Hobbs|Mayes|Fontes|Sundareshan", "CA": "Newsom|Becerra|Bonta|Weber|Bass|Lurie|Mahan",
     "CO": "Polis|Weiser|Griswold|Johnston", "CT": "Lamont|Tong|Bysiewicz|Scanlon", "DE": "Meyer|Gov. Meyer|Jennings|Gay",
     "HI": "Gov\\. Green|Josh Green|Green|Blangiardi|Anne Lopez", "IL": "Pritzker|Raoul|Giannoulias|Brandon Johnson|Mayor Johnson",
-    "ME": "Mills|Pingree|Frey|Bellows|Carney", "MD": "Moore|Jawando|Anthony Brown|Lierman|Mayor Scott", "MA": "Healey|Campbell|Galvin|DiZoglio|Wu",
+    "ME": "Mills|Pingree|Frey|Bellows|Carney", "MD": "Moore|Jawando|Anthony Brown|Lierman|Mayor Scott", "MA": "Michlewitz|Mariano|Spilka|Healey|Campbell|Galvin|DiZoglio|Wu",
     "MI": "Whitmer|Nessel|Benson|Gilchrist|Sheffield", "MN": "Walz|Klobuchar|Ellison|Flanagan|Frey", "NV": "Lombardo|Ford|Aguilar",
     "NJ": "Sherrill|Davenport", "NM": "Lujan Grisham|Haaland|Torrez|Toulouse Oliver|Keller", "NY": "Hochul|Letitia James|AG James|Mamdani|DiNapoli",
     "OR": "Kotek|Rayfield|Keith Wilson", "PA": "Shapiro|Sunday|Davis|Parker", "RI": "McKee|Foulkes|Neronha|Smiley",
@@ -94,7 +94,7 @@ def money(title, summary, state, local):
     """True for state and local money in politics: donors, PACs, lobbying and the rules on them."""
     if not MONEY.search(title) or FEDERAL.search(title) or re.search(r"(?i)white house|trump|lobbyist moves|\bhires?\b|tool helps|^track ", title):
         return False
-    where = rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')})(?!\w)|(?i:\b(?:state|lawmakers?|legislat\w+|governor|gov\.|mayor|council|statehouse|capitol)\b)"
+    where = rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')})(?!\w)|(?i:\b(?:state|lawmakers?|legislat\w+|governor|gov\.|mayor|council|statehouse|capitol|house speaker)\b)"
     return bool(re.search(where, f"{title}. {summary}"))
 
 
@@ -135,6 +135,33 @@ def housing_policy(title, summary, state, local):
     if not HOUSING_TOPIC.search(title) or not HOUSING_POLICY.search(text) or NOT_HOUSING.search(title) or FEDERAL.search(title) or RACE.search(re.sub(r"(?i)survey", "", title)):
         return False
     return bool(re.search(rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", text))
+
+
+# Tech and democracy, on the same terms: each needs a topic in the headline and government in the story.
+TECH_TOPIC = re.compile(r"(?i)\b(?:data cent(?:er|re)s?|(?-i:AI)|artificial intelligence|cyber ?(?:attacks?|security)|hack(?:ed|ers?|ing)?|ransomware|data breach|social media|broadband|facial recognition|license[- ]plate (?:readers?|cameras?)|flock cameras?|body cameras?|surveillance|digital privacy|deep ?fakes?|chat ?bots?|robotaxis?|driverless|autonomous vehicles?|"
+                        r"online (?:unemployment|benefits|voter)|unemployment (?:portal|systems?|website)|cell ?phone bans?|crypto\w*)\b")
+TECH_POLICY = re.compile(r"(?i)\b(?:laws?|legislat\w+|lawmakers?|bills?|gov|governor|mayor|council\w*|commission\w*|supervisors|officials|regulators?|ordinance|zoning|moratori\w+|tax (?:breaks?|incentives?|credits?|exemptions?)|judge (?:orders?|ordered|halts?|pauses?)|state (?:systems?|agency|agencies|department|cites|data)|"
+                         r"unemployment (?:portal|systems?|claims?|website)|benefits agreements?|sheriff\S*|police departments?|law enforcement agencies|school districts?|public (?:hearing|records)|township|residents (?:are|fear|oppose|organiz\w+)|neighbors)\b")
+DEMOCRACY_TOPIC = re.compile(r"(?i)\b(?:(?:house|senate|assembly) (?:speaker|president|majority leader|leadership)|speaker(?:ship)? (?:race|vote|fight|bid)|speaker-(?:in-waiting|apparent|elect)|legislative leaders|lawmakers look to|constitutional officers|foia|voting rights|voter (?:rolls?|registration|id|data)|mail(?:-in)? (?:ballots?|voting)|early voting|redistrict\w+|gerrymander\w*|ballot (?:measures?|questions?|initiatives?)|campaign cash|"
+                             r"ethics|public records|open meetings|transparency|civil rights|discriminat\w+|(?-i:ICE)|immigrants?|immigration|deport\w+|detention cent(?:er|re)s?|sanctuary|lgbtq?\S*|transgender|hate crimes?|police (?:reform|oversight|accountability|misconduct)|(?:reforming|reforms?) .{0,40}internal affairs|disability rights)\b")
+DEMOCRACY_POLICY = re.compile(r"(?i)\b(?:laws?|legislature|legislat\w+|lawmakers?|statehouse|house speaker|senate president|(?:house|senate|assembly) (?:democrats|republicans|leaders\w*|ways and means)|gov|governor|attorney general|secretary of state|election officials|clerks?|mayor|council\w*|commission\w*|supervisors|sheriff\S*|police departments?|department|"
+                              r"city officials|state officials|ordinance|policy|policies|ballot|voters|advocacy groups|courts? ruling)\b")
+NOT_POLICY_NEWS = re.compile(r"(?i)\b(?:commentary|opinion|op-ed|sponsored|top (?:5|five|10|ten)|best of|favorite|mistake|how to|what to (?:know|do)|tips|podcast|video:?|photos|quiz|awards?|names? new|donat\w+|gifts?|holidays?|books?|toys?|(?:year|years) in|the year|archives|"
+                            r"sentenced|guilty|arrest\w*|charged|shot|killed|killing|murder\w*|fraud investigation|trump\S*|white house|americans|nation(?:al|wide|['’]s)?|u\.s\.|us|(?:most|some|more|many) states|states? attorneys|studies|study|interview|first look|survival guide|lockdown|agenda|priorities|supreme court|google|openai|nvidia|meta|forecast\w*|stocks?|startups?|racist|newsletter|roundup|morning|obituary|dies|died|remember\w*|"
+                            r"visit|playlist|film|students|teens|churches|faith|rally|protest\w*|vigil|clergy|ap (?:analysis|finds)|takeaways|census)\b")
+
+
+def news_policy(topic, marker):
+    """Build a housing_policy() for another subject."""
+    def test(title, summary, state, local):
+        if not topic.search(title) or not marker.search(f"{title}. {summary}") or NOT_POLICY_NEWS.search(title) or FEDERAL.search(title) or re.search(r"(?i)\b(?:recounts?|midterms?|polls?|candidates?|endorse\w*|q&a|explained|roundup)\b", title):
+            return False
+        return bool(re.search(rf"(?<!\w)(?:{re.sub(COMPANIES, '', local)}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", f"{title}. {summary}"))
+    return test
+
+
+tech_policy = news_policy(TECH_TOPIC, TECH_POLICY)
+democracy_policy = news_policy(DEMOCRACY_TOPIC, DEMOCRACY_POLICY)
 
 
 def by_official(author, title, summary, state):
@@ -207,6 +234,8 @@ january february march april june july august september october november decembe
 
 def stems(text):
     text = re.sub(r"[ʻ‘]|[’'](?!\w)|(?<!\w)'", "", text.lower())  # quotation marks and okinas
+    # A change of speaker gets told many ways: "speaker-apparent", "to step down as House speaker", "run for House speaker".
+    text = re.sub(r"speaker-(?:in-waiting|apparent)|(?:next|run for|step down as|another term as|become the next) (?:\w+\.? )?(?:house )?speaker\b|speaker (?:vote|race|fight)", " speakership successor vacancy handover ", text)
     text = re.sub(r"[’']s\b", "", text).replace("’", "'").replace("health care", "healthcare").replace("citizens united", "dark money")
     return {re.sub(r"(?:ing|ed|es|s|ly|ion|ions)$", "", w)[:7] for w in re.findall(r"[a-z][a-z'-]{2,}|\d[\d,.]*\d", text) if w not in STOP}
 

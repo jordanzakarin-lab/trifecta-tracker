@@ -558,7 +558,7 @@
  "MA": {
   "name": "Massachusetts",
   "since": 2023,
-  "local": "Massachusetts|Mass\\.|Healey|Boston|Worcester|Springfield|Beacon Hill|Cambridge|MBTA",
+  "local": "Massachusetts|Mass\\.|Healey|Boston|Worcester|Springfield|Beacon Hill|Cambridge|MBTA|New Bedford|South Coast|Lowell|Somerville|Brockton|Quincy|Fall River",
   "also": [
    {
     "name": "The Boston Globe",
@@ -1097,7 +1097,7 @@
  "PA": {
   "name": "Pennsylvania",
   "since": 2027,
-  "local": "Pennsylvania|Pa\\.|Shapiro|Philadelphia|Philly|Pittsburgh|Harrisburg|SEPTA|Allegheny|PECO|PPL",
+  "local": "Pennsylvania|Pa\\.|Shapiro|Philadelphia|Philly|Pittsburgh|Harrisburg|SEPTA|Allegheny|PECO|PPL|Cumberland County|Allegheny County|Lancaster|Erie|Scranton|Allentown|Beaver County|Bucks County|Montgomery County",
   "also": [],
   "sources": [
    {
@@ -1315,7 +1315,7 @@
  "WI": {
   "name": "Wisconsin",
   "since": 2027,
-  "local": "Wisconsin|Milwaukee|Madison|Evers|Crowley|Racine|Kenosha|Green Bay|Port Washington|We Energies|Dane County|Marathon County|Wausau|Eau Claire|La Crosse|Brown County|Waukesha|Appleton|Oshkosh",
+  "local": "Wisconsin|Milwaukee|Madison|Evers|Crowley|Racine|Kenosha|Green Bay|Port Washington|We Energies|Dane County|Marathon County|Wausau|Eau Claire|La Crosse|Brown County|Waukesha|Appleton|Oshkosh|Waukesha County|Fort McCoy",
   "also": [
    {
     "name": "Milwaukee Journal Sentinel",

@@ -144,6 +144,30 @@ class Bills(unittest.TestCase):
             ("MD", "20 people, 6 pets displaced by blaze at Germantown mobile home park", "Montgomery County officials said.")]:
             self.assertEqual(sort(state, title, summary), [], title)
 
+    def test_tech_and_democracy_policy(self):
+        def sort(state, title, summary=""):
+            it = dict(title=title, summary=summary, tags="", url="https://x.org/a")
+            return sort_story(it, dict(STATES[state], code=state), None) or sort_story(it, dict(STATES[state], code=state), None, loose=True)
+        for state, cat, title, summary in [
+            ("WI", "tech", "Wisconsin unemployment portal offline; state cites maintenance amid cyberattack report", ""),
+            ("PA", "tech", "Judge pauses construction of controversial PAX-1 data center", "A Cumberland County judge ordered a temporary pause."),
+            ("MA", "democracy", "Michlewitz announces run for Mass. House Speaker, says he has votes to clinch the role", ""),
+            ("MA", "democracy", "On rise to the top, Michlewitz showered campaign cash on colleagues", "Rep. Aaron Michlewitz has the votes to become the next House speaker.")]:
+            self.assertEqual(sort(state, title, summary)[:1], [cat], title)
+        for state, title, summary in [
+            ("WI", "Beloit tip leads to 5 arrests in multi-state Amazon fraud investigation", "Wisconsin police departments helped."),
+            ("MA", "Google to allow schools to opt out of its AI features", "Massachusetts school districts may opt out."),
+            ("NM", "New Mexico ranching industry shares priorities for upcoming legislative session", "")]:
+            self.assertEqual(sort(state, title, summary), [], title)
+
+    def test_speaker_race_is_one_subject(self):
+        day = lambda d: dt.datetime(2026, 12, d)
+        found = [dict(state="MA", cats=["democracy"], title=t, summary=x, date=day(d)) for t, x, d in [
+            ("What to make of the speaker-apparent", "On The Codcast, reporters discuss House Speaker Ron Mariano's time at the helm and Rep. Aaron Michlewitz.", 21),
+            ("There's a speaker-in-waiting — and more waiting on several major bills", "The must-read daily newsletter.", 19),
+            ("Mariano to step down as House Speaker after 6 years", "Mariano did not indicate if he will be retiring as a state representative.", 14)]]
+        self.assertEqual(len(one_per_subject(found, {"MA": STATES["MA"]})), 1)
+
     def test_refusals(self):
         no, n = "HTTPError: HTTP Error 403: Forbidden", {}
         for _ in range(3):
