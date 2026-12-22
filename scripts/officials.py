@@ -1,0 +1,178 @@
+"""Rules for two questions about a story:
+
+  acted(...)         is this about something state or local officials are doing?
+  same_subject(...)  are these two stories about the same thing?
+
+Officials means the governor, attorney general and other statewide officers, state
+legislators, city and county governments, and government agencies.
+"""
+import math
+import re
+
+# Statewide officials by state, including those elected in November 2026. Update after elections.
+NAMES = {
+    "AZ": "Hobbs|Mayes|Fontes|Sundareshan", "CA": "Newsom|Becerra|Bonta|Weber|Bass|Lurie|Mahan",
+    "CO": "Polis|Weiser|Griswold|Johnston", "CT": "Lamont|Tong|Bysiewicz|Scanlon", "DE": "Meyer|Gov. Meyer|Jennings|Gay",
+    "HI": "Gov\\. Green|Josh Green|Green|Blangiardi|Anne Lopez", "IL": "Pritzker|Raoul|Giannoulias|Brandon Johnson|Mayor Johnson",
+    "ME": "Mills|Pingree|Frey|Bellows|Carney", "MD": "Moore|Anthony Brown|Lierman|Mayor Scott", "MA": "Healey|Campbell|Galvin|DiZoglio|Wu",
+    "MI": "Whitmer|Nessel|Benson|Gilchrist|Sheffield", "MN": "Walz|Klobuchar|Ellison|Flanagan|Frey", "NV": "Lombardo|Ford|Aguilar",
+    "NJ": "Sherrill|Davenport", "NM": "Lujan Grisham|Haaland|Torrez|Toulouse Oliver|Keller", "NY": "Hochul|Letitia James|AG James|Mamdani|DiNapoli",
+    "OR": "Kotek|Rayfield|Keith Wilson", "PA": "Shapiro|Sunday|Davis|Parker", "RI": "McKee|Foulkes|Neronha|Smiley",
+    "VA": "Spanberger|Hashmi|Jay Jones|AG Jones", "WA": "Ferguson|Nick Brown|Hobbs|Katie Wilson", "WI": "Evers|Crowley|Kaul|Neubauer|Hesselbein",
+    "GA": "Kemp|Bottoms|Raffensperger|Carr|Dickens|Reynolds", "NC": "Stein|Jeff Jackson|Berger|Destin Hall", "TX": "Abbott|Hinojosa|Paxton|Dan Patrick|Hancock",
+}
+
+ACTOR = (
+    r"(?i:gov\.|governors?|governor-elect|lt\. gov\.|lieutenant governor|attorney general|ag|a\.g\.|secretary of state|treasurer|comptroller|controller|auditors?|"
+    r"insurance commissioner|labor commissioner|agriculture commissioner|superintendent|"
+    r"lawmakers?|legislators?|legislatures?|legislative \w+|senators?|assembly ?(?:man|woman|member|members)|delegates?|state reps?\.?|state sens?\.?|"
+    r"general assembly|state (?:senate|house|assembly)|statehouse|(?:house|senate|assembly) (?:democrats|republicans|gop|dems|speaker|panel|committee|leaders?)|assembly|senate|committee|panel|"
+    r"mayors?|city|cities|town|towns|council\w*|commission(?:ers?)?|supervisors|county|counties|board|aldermen|alders|selectmen|"
+    r"officials?|leadership|regulators?|agency|agencies|department|dept\.|division|bureau|authority|administration|admin|state police|task force|"
+    r"the state|bills?|legislation|law|measure|ordinance|moratorium|budget|resolution|executive order|proposal|settlement)")
+
+DOES = (
+    r"(?i:signs?|signed|vetoe?s?|vetoed|approves?|approved|pass(?:es|ed)?|advances?|advanced|proposes?|proposed|proposing|unveils?|unveiled|announces?|announced|introduces?|introduced|"
+    r"files?|filed|sues?|sued|suing|orders?|ordered|launch(?:es|ed)?|bans?|banned|imposes?|imposed|delays?|delayed|extends?|extended|opts?|opted|seeks?|sought|push(?:es|ed|ing)?|"
+    r"asks?|asked|urges?|urged|calls? (?:on|for|to)|called (?:on|for)|rejects?|rejected|blocks?|blocked|adopts?|adopted|certif(?:y|ies|ied)|considers?|considered|considering|weighs?|weighed|weighing|"
+    r"votes?|voted|investigates?|investigating|charges?|charged|fines?|fined|awards?|awarded|invests?|invested|expands?|expanded|cuts?|cutting|raises?|raised|plans?|planned|planning|eyes?|eyeing|"
+    r"wants?|looks? to|looking to|shifts?|requires?|required|suspends?|suspended|confirms?|confirmed|appoints?|appointed|names|named|directs?|directed|issues?|issued|creates?|created|"
+    r"settles?|settled|clears?|cleared|halts?|halted|ends|ended|restores?|restored|repeals?|repealed|defends?|demands?|demanded|requests?|requested|challenges?|challenged|"
+    r"holds?|held|hear|hears|heard|moves? (?:to|forward|bills?)|sets?|agrees?|agreed|allows?|allowed|doubles?|hikes?|bails?|pitch(?:es|ed)?|examines?|probes?|audits?|releases?|released|"
+    r"reaffirms?|vows?|vowed|pledges?|pledged|joins?|joined|withdraws?|begins?|starts?|starting|enacts?|enacted|overrides?|overrode|drops?|dropped|oppos(?:e|es|ed)|backs?|supports?|"
+    r"targets?|tackles?|debates?|discuss(?:es)?|reviews?|revives?|reviving|pauses?|paused|lifts?|lifted|tightens?|loosens?|softens?|caps?|limits?|protects?|funds?|spends?|gives?|grants?|granted|"
+    r"offers?|recommends?|recommended|outlines?|lays? out|rolls? out|takes?|took|makes?|made|kills?|stalls?|stalled|fails?|failed|heads? to|goes? to|awaits?|notif(?:y|ies)|mails?|sends?|sent|"
+    r"scraps?|scrapped|scales? back|rescinds?|enforces?|enforcing|collects?|recovers?|returns?|reverses?|reversed|repays?|pays?|paid|buys?|sells?|opens?|closes?|"
+    r"mulls?|mulling|taps?|tapped|picks?|picked|hires?|freez(?:es|ing)|froze|taking|attempting|attempts?|bans?|leads? (?:\\w+ )?(?:lawsuit|suit|coalition|push|effort)|lets?|says? (?:no|yes) to|elects? (?:not )?to|slams?|adds?|adding|puts?|dissolves?|abolish(?:es)?|replaces?|declares?|declared|activates?|deploys?|bars?|barred|prohibits?|restricts?|revokes?|revoked|denies|denied|works? to|working (?:to|on)|tries|try|trying|unanimously)")
+SOON = r"(?:will|would|could|to|may)"  # only counts right after the official: "Oregon to ..."
+
+# Races, results, polls, explainers and opinion are about politics, not about governing.
+RACE = re.compile(
+    r"(?i)\b(?:polls?|polling|surveys?|survey:|candidates?|campaigns?(?! finance| influencer| cash)|campaigning|on the trail|recounts?|runoff|turnout|flipped|midterms?|nominees?|nominate\w*|"
+    r"endorse(?:s|d|ments?)|primaries|(?:primary|general|special|mayoral|governor.s|senate|house|council) (?:race|election|primary|challenge)|seat|reelection|re-election|write-in|"
+    r"(?:election|race) results|one-vote|provisional ballots?|cast(?:s|ing)? (?:a |their )?(?:votes?|ballots?)|voters (?:reject|approve|pass|back|elect|oust|keep|say|poised|decide|choose|weigh)\w*|defeats?|concedes?|leads? in|"
+    r"wins?(?! (?:approval|against|settlement|case|ruling|\$))|won|op-ed|q&a|5 things|five things|what to know|need to know|here.s what|you have questions|explained|explainer|fact ?check|year in review|"
+    r"study|economists?|advocates? (?:say|want|push|demand|press|sue|go)|critics|activists|indicted|guilty|sentenced|convicted|obituary|dies|retires|mansion|trampoline|politics news|roundup|takeaways|analysis|profile|remembering|photos|debate history|forum|daily chicagoan|blue wave|big gains|run for|announces? (?:a )?(?:run|bid)|political notes|report:|town hall|test the system|workers union sues?)\b")
+FEDERAL = re.compile(r"(?i)\b(?:u\.?s\.? (?:house|senate|sen|rep|senator|representative|attorney)|congress(?:ional|man|woman|member)?s?|delegation|capitol hill|feds|federal (?:judge|court|prosecutors|agents|officials)|dea|epa|fema|doj|gao|usda|social security administration|farm bill|king bill|ice agents?|cdc|hhs|cms|"
+                     r"gallego|schiff|padilla|bennet|hickenlooper|blumenthal|chris murphy|coons|blunt rochester|schatz|hirono|durbin|duckworth|angus king|susan collins|van hollen|alsobrooks|elizabeth warren|markey|slotkin|gary peters|"
+                     r"tina smith|cortez masto|jacky rosen|booker|andy kim|heinrich|luj[aá]n(?! grisham)|schumer|gillibrand|wyden|merkley|fetterman|mccormick|jack reed|whitehouse|warner|kaine|cantwell|patty murray|baldwin|ron johnson|ossoff|warnock|"
+                     r"tillis|budd|cornyn|ted cruz|gottheimer)\b")
+COURT = re.compile(r"(?i)^(?:\w+ ){0,3}(?:judges?|courts?|jury|justices|appeals)\b")
+FEDERAL_WHO = re.compile(r"\bU\.?S\.? (?:Sen|Rep|House|Senate)|\bCongress")
+
+
+# Court rulings count when they decide state law, statewide elections or what officials may do.
+RULING = re.compile(r"(?i)\b(?:rul(?:es?|ed|ing)|uphold\w*|upheld|strikes? down|struck down|block(?:s|ed)?|halts?|sides? with|sided with|toss(?:es|ed)|overturn\w*|declin\w+|reject\w*|orders?|lets?|allows?|clears?|"
+                    r"dismiss\w*|paus(?:es|ed)|affirms?|revives?|reinstates?|throws? out|decid\w+|invalidat\w+)\b")
+AT_STAKE = re.compile(r"(?i)\b(?:law|laws|ban|act|requirements?|mandate|statute|amendment|constitution\w*|redistricting|(?:congressional|legislative|voting) maps?|gerrymander\w*|ballot (?:measure|question|initiative)|"
+                      r"voter (?:rolls?|id|data)|mail(?:-in)? (?:ballots?|voting)|medicaid|abortion|executive order|governor|gov\.|attorney general|ag|legislature|lawmakers|state (?:agency|board|officials|police|election board))(?!\w)")
+ONE_PLACE = re.compile(r"(?i)\b(?:recounts?|school board|town|township|village|city council|council race|mayoral|bribery|sentenc\w+|lawsuit filed)\b")
+
+
+# "Charlestown bans data centers": towns too small to be listed in states.json.
+LOCAL_BAN = re.compile(r"^(?:[A-Z][\w.'’-]+ ){1,3}(?i:bans?|passes|adopts|imposes|approves|enacts|considers|extends|weighs)\b.{0,40}(?i:data centers?|moratorium|ordinance|zoning)")
+
+
+def ruling(title, state, local):
+    """True for a court decision that matters statewide."""
+    who = rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')})(?!\w)|\b[Ss]tate\b"
+    return bool(re.search(r"(?i)\b(?:judges?|courts?|justices)\b", title) and RULING.search(title) and AT_STAKE.search(title)
+                and re.search(who, title) and not ONE_PLACE.search(title))
+
+
+OFFICE = (r"(?:governor|lieutenant governor|attorney general|secretary of state|state treasurer|(?:state )?comptroller|state auditor|state senators?|state representatives?|state reps?\.?|state sens?\.?|"
+          r"assembly ?(?:man|woman|member)|delegate|mayor|city council\w*|council ?(?:man|woman|member)|alder\w*|county commissioner|county executive|(?:senate|house|assembly) (?:speaker|president|majority leader|minority leader)|"
+          r"(?:commissioner|secretary|director|superintendent) of (?:the )?(?:\w+ ){0,4}(?:department|agency|education|health|labor|insurance))")
+
+
+def by_official(author, title, summary, state):
+    """True when an opinion piece was written by one of the officials we follow."""
+    names = NAMES.get(state, "zzz")
+    if re.search(r"(?i)\b(?:former|ex-|u\.?s\.? (?:sen|rep)|congress)", f"{author} {summary[-250:]}") and not re.search(rf"(?<!\w)(?:{names})(?!\w)", author):
+        return False
+    return bool(re.search(rf"(?<!\w)(?:{names}|Govs?\.|Mayor|Attorney General|AG|State Sens?\.|State Reps?\.|Assembly\w+|Del\.)(?!\w)", author)
+                or re.match(rf"(?i:(?:op-ed|opinion|commentary): )?(?:Gov\.|Mayor|AG|Attorney General)? ?(?:\w+ )?(?:{names}):", title)
+                or re.search(rf"(?i)\b(?:is|are|serves? as|i am|as) (?:the |a |an |your |our )?(?:\w+(?:['’]s)? ){{0,3}}{OFFICE}\b", summary))
+
+
+def acted(title, summary, state, local):
+    """True when the headline, or the first line under it, has officials doing something."""
+    if ruling(title, state, local) or LOCAL_BAN.search(title):
+        return True
+    if (RACE.search(title) and not re.search(r"(?i)\bcertif", title)) or COURT.search(title):
+        return False
+    named = NAMES.get(state, "zzz")
+    if FEDERAL.search(title) and not re.search(rf"(?<!\w)(?:{named}|Gov\.|AG|Mayor|[Ll]awmakers|Attorney General)(?!\w)", title):
+        return False
+    who, place = _who(state, local)
+    # "Advocates urge lawmakers to ...": the officials are being asked, not acting.
+    ask = re.search(r"(?i)\b(?:urg(?:es?|ing)|press(?:es|ing)?|pressures?|ask(?:s|ing)?|calls? (?:on|for)|demands?|wants?) (?:\S+ ){0,4}?(?:lawmakers|legislat\w+|gov\.?|governor|state|officials|council|mayor)\b", title)
+    if ask and not re.search(rf"{who}|{place}", title[:ask.start()]):
+        return False
+    if re.match(r"(?i)(?:\S+ ){0,5}?(?:workers|residents|unions?|supporters|advocates|activists|groups?|seiu(?: \w+)?|parents|teachers|nurses|coalition) (?:demands?|wants?|calls?|urges?|push(?:es)?|press(?:es)?|embattled|protests?|rally|rallies|condemns?|warns?)\b", title) \
+            or re.match(r"New .+ tool helps", title):
+        return False
+    if re.search(rf"{who}(?:(?![.?!;] ).){{0,40}}?\s{DOES}(?!\w)|{who} {SOON} |{place}(?: \w+ly)? (?:{DOES}|{SOON})(?!\w)", title):
+        return True
+    first = re.split(r"(?<=[a-z\d”\"])[.?!] ", summary)[0]
+    if "?" in title or not re.search(who, title) or RACE.search(first) or FEDERAL.search(first):
+        return False
+    return bool(re.search(rf"{who}(?: \w+){{0,2}} {DOES}(?!\w)", first))
+
+
+COMPANIES = r"\|?(?:Xcel|Eversource|BGE|ComEd|Ameren|DTE|Consumers Energy|NV Energy|PSE&G|PNM|Con Ed|PGE|PECO|PPL|Dominion|Puget|We Energies|Duke Energy|CPS Energy|ERCOT)(?=\||$)"
+
+
+def _who(state, local):
+    local = re.sub(COMPANIES, "", local)
+    return (rf"(?<![\w-])(?<!Trump )(?<!Biden )(?<!federal )(?:{ACTOR}|(?:{NAMES.get(state, 'zzz')})(?:['’]s?)?)(?![\w'’-])",
+            rf"(?:(?<!\w)(?<!of )(?<!As )(?<!While )(?:{local})(?: (?:officials?|leaders|city|county))?|^State)")
+
+
+def leads(title, state, local):
+    """True when the headline opens with the official acting, not with a reaction to it."""
+    who, place = _who(state, local)
+    return bool(re.match(rf"(?:\S+ ){{0,3}}?(?:{who}|{place})(?: \S+){{0,2}} (?:{DOES}|{SOON})(?!\w)", title))
+
+
+STOP = set("""a an and are as at be been before after by for from has have he her his how in into is it its may more new not of off on or our out over says said say she so
+than that the their them they this to up was we were what when where who why will with would could about against amid all also can do does if just like make makes most no now one own two
+state states gov governor officials lawmakers legislature bill bills law laws plan plans year years first back get gets next last week day here there under through while during other some
+january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday 2026 2027 percent million billion""".split())
+
+
+def stems(text):
+    text = re.sub(r"[’']s\b", "", text.lower()).replace("’", "'").replace("health care", "healthcare")
+    return {re.sub(r"(?:ing|ed|es|s|ly|ion|ions)$", "", w)[:7] for w in re.findall(r"[a-z][a-z'-]{2,}|\d[\d,.]*\d", text) if w not in STOP}
+
+
+# Words common to many unrelated stories count for less when comparing two of them.
+COMMON = stems("budget request data center county council city health healthcare medicaid department commission proposed proposal approve passes vote legislative "
+               "session committee house senate democrats republicans federal public trump administration board amid seeks funding")
+
+
+def words(title, summary, state="", name=""):
+    """What a story is about, as word stems: the headline's, then all of them. Officials' and the state's names don't count."""
+    skip = stems(re.sub(r"[^\w\s'’-]", " ", NAMES.get(state, "")) + f" {name} {name}s")
+    t = stems(title) - skip
+    return t, t | (stems(summary) - skip)
+
+
+def weights(pairs):
+    """How telling each word is: rare words matter, ones in every story don't."""
+    seen = {}
+    for _, every in pairs:
+        for w in every:
+            seen[w] = seen.get(w, 0) + 1
+    n = max(len(pairs), 50) + 1
+    return {w: math.log(n / c) * (.4 if w in COMMON else 1) for w, c in seen.items()}
+
+
+def same_subject(a, b, idf):
+    """a and b are words(...) pairs from the same state."""
+    def share(x, y):
+        small = min(sum(idf[w] for w in x), sum(idf[w] for w in y))
+        return sum(idf[w] for w in x & y) / small if small else 0
+    n, m = len(a[0] & b[0]), len(a[1] & b[1])
+    score = max(share(a[1], b[1]), .8 * share(a[0], b[1]), .8 * share(b[0], a[1]))
+    return score >= .42 and m >= 5 or score >= .29 and (n >= 2 and m >= 4 or n >= 3)

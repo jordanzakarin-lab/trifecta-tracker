@@ -21,7 +21,8 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from categories import CATEGORIES, JUNK, NATIONAL, POLITICS, classify
+from categories import CATEGORIES, JUNK, NATIONAL, classify
+from officials import acted, by_official, leads, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -91,15 +92,21 @@ def parse(raw):
         link = link.strip()
         if link.startswith(("https://", "http://")) and date:
             yield dict(title=clean(f("title")), url=re.sub(r"[?&](?:utm_[^&#]*|partner=[^&#]*|emc=[^&#]*).*$", "", link),
-                       date=date, summary=clean(f("description", "summary", "content"))[:700], tags=clean(tags))
+                       date=date, summary=clean(f("description", "summary", "content"))[:700], tags=clean(tags),
+                       author=clean(f("creator", "author") or next((n.text for a in it.findall("author") for n in a if n.tag == "name" and n.text), "")))
 
 
 def sort_story(it, st, must):
     """Return the sections a story belongs in, or [] to drop it."""
     title, summary, tags = it["title"], it["summary"], it["tags"]
-    if not title or JUNK.search(title) or re.match(r"(?i)(opinion|editorial|letters?|column|commentary|(?:lopez|arellano|barabak|chabria|skelton|shaikin):)(?!\w)", title) \
-            or re.search(r"(?i)\b(opinion|commentary|editorials?|columnists?|sports|obituaries|sponsored)\b", tags) \
-            or re.search(r"/(?:opinion|commentary|editorials?|letters|sports|obituaries|entertainment|video|repub)/", it["url"]):
+    if not title or JUNK.search(title):
+        return []
+    opinion = (re.match(r"(?i)(op-ed|opinion|editorial|letters?|column|commentary|(?:lopez|arellano|barabak|chabria|skelton|shaikin):)(?!\w)", title)
+               or re.search(r"(?i)\b(opinion|commentary|editorials?|columnists?)\b", tags) or re.search(r"/(?:opinion|commentary|editorials?|letters)/", it["url"]))
+    if re.search(r"(?i)\b(sports|obituaries|sponsored)\b", tags) or re.search(r"/(?:sports|obituaries|entertainment|video|repub)/", it["url"]):
+        return []
+    # Opinion pieces count only when an official wrote them.
+    if opinion and not by_official(it.get("author", ""), title, summary, st["code"]):
         return []
     text = f"{title}. {summary}"
     # City names are ambiguous, so match them case-sensitively.
@@ -111,7 +118,7 @@ def sort_story(it, st, must):
     other = set(STATE_NAMES.findall(title)) - {st["name"]}
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
-    if not POLITICS.search(f"{text} {tags}"):
+    if not (opinion or acted(title, summary, st["code"], st["local"])):
         return []
     return classify(title, summary, tags)
 
@@ -150,6 +157,22 @@ def read_source(job):
     return code, src["name"], [dict(i, outlet=src["name"]) for i in out], note
 
 
+def one_per_subject(found, states):
+    """Keep one story per subject in each state: the newest whose headline shows the official acting."""
+    out = []
+    for code, st in states.items():
+        mine = [s for s in found if s["state"] == code]
+        pairs = [words(s["title"], s["summary"][:240], code, st["name"]) for s in mine]
+        idf, groups = weights(pairs), []
+        for w, s in zip(pairs, mine):  # newest first
+            match = next((g for g in groups if 2 * sum(same_subject(w, x, idf) for x, _ in g) >= len(g)), None)
+            match.append((w, s)) if match else groups.append([(w, s)])
+        for g in groups:
+            best = next((s for _, s in g if g[0][1]["date"] - s["date"] <= dt.timedelta(days=3) and leads(s["title"], code, st["local"])), g[0][1])
+            out.append(best)
+    return sorted(out, key=lambda s: s["date"], reverse=True)
+
+
 def key(title):
     return re.sub(r"\W+", "", title.lower())[:80]
 
@@ -165,6 +188,8 @@ def main():
     stretch = now - dt.timedelta(days=STRETCH_DAYS)
     oldest = max(EARLIEST, now - dt.timedelta(days=FLOOR_DAYS))
     states = json.loads((DATA / "states.json").read_text())
+    for code, st in states.items():
+        st["code"] = code
     path = DATA / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {"stories": []}
 
@@ -193,17 +218,22 @@ def main():
     for (code, _), s in pool.items():
         seen_in.setdefault(key(s["title"]), set()).add(code)
     must = {(c, x["name"]): x.get("must") for c, st in states.items() for x in st["sources"]}
-    stories, titles, counts = [], set(), {}
+    found, titles = [], set()
     for (code, url), s in sorted(pool.items(), key=lambda kv: kv[1]["date"], reverse=True):
         k = key(s["title"])
         if not oldest <= s["date"] <= now + dt.timedelta(hours=2) or len(seen_in[k]) > 1 or (code, k) in titles:
             continue
         cats = s.get("kept") or sort_story(s, states[code], must.get((code, s["outlet"])))
+        if cats:
+            titles.add((code, k))
+            found.append(dict(s, state=code, url=url, cats=cats))
+    stories, counts = [], {}
+    for s in one_per_subject(found, states):
+        code, url = s["state"], s["url"]
         limit = PER_SECTION if s["date"] >= CUTOFF else MIN_SECTION if s["date"] >= stretch else FLOOR
-        cats = [c for c in cats if counts.get((code, c), 0) < limit]
+        cats = [c for c in s["cats"] if counts.get((code, c), 0) < limit]
         if not cats:
             continue
-        titles.add((code, k))
         for c in cats:
             counts[code, c] = counts.get((code, c), 0) + 1
         text = s["summary"]

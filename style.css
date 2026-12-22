@@ -5,7 +5,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .band{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px;box-shadow:0 0 0 6px #10183a}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -73,9 +73,12 @@ button:hover{background:var(--tint)}
 
 .bills{padding-block:clamp(28px,4vw,56px);border-top:4px solid var(--blue);scroll-margin-top:0}.bills:focus{outline:0;box-shadow:none}
 .bills>h2{font-size:30px}.bills>p{margin-top:10px;color:var(--soft);max-width:70ch}
-.bills>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);margin-top:24px}
-.bills div>h3{font-size:17px;font-weight:800;color:var(--link)}.bills .story h3{font-size:18px;line-height:1.28}.bills li:last-child{border:0}
-.hero button{border-color:#fff;color:#fff;margin-top:18px}.hero button:hover{background:#ffffff26}
+.bills .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);margin-top:20px}
+.bills>h3{font-size:22px;margin-top:32px}.bills>h3+p{margin-top:6px;color:var(--soft);max-width:70ch}.bills h4{font-size:17px;font-weight:800;color:var(--link)}.status{font-size:14px;font-weight:700}
+.going::before,.done::before{content:'';display:inline-block;width:.62em;height:.62em;margin-right:.45em;border:2px solid var(--link);border-radius:50%}.done::before{background:var(--link)}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px clamp(24px,3vw,44px);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.leg .head{grid-column:1/-1;border:0;padding:0}.leg .head h3{font-size:19px}.leg>div>h3{font-size:15px;font-weight:800}.leg .story{padding-block:10px}.leg .story h4{font:600 17px/1.28 "Source Serif 4",Georgia,serif}.leg .story h4 a{text-decoration:none}.leg .story h4 a:hover{text-decoration:underline}.leg li:last-child{border:0}
+.bills .story h3{font-size:18px;line-height:1.28}.bills li:last-child{border:0}
+.hero .jump{display:inline-block;margin-top:18px;padding:9px 16px;border:1px solid #fff;color:#fff;font-weight:700;text-decoration:none}.hero .jump:hover{background:#ffffff26}
 .outlets{background:var(--tint);padding-block:28px}
 .outlets h2{font-size:20px;font-weight:800}
 .outlets p{margin-top:8px;line-height:1.9}
@@ -83,6 +86,6 @@ button:hover{background:var(--tint)}
 footer{background:var(--blue);color:#fff;padding-block:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
 footer p{margin-top:10px;max-width:62ch}
 @media(max-width:860px){.map small{display:none}.sections>section,.sections>section:nth-child(n+3):nth-last-child(-n+3):not(.wide){grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}.hero .map{max-width:600px}}
-@media(max-width:1000px){.bills>div{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
-@media(max-width:640px){.bills>div{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr);gap:14px}.duo,.six{grid-template-columns:minmax(0,1fr)}.tabs a,.tabs a:first-child{flex:1;text-align:center;padding-inline:6px}.wide ul,.cols ul{columns:1}footer{grid-template-columns:minmax(0,1fr)}.outlets a{white-space:normal}
+@media(max-width:1000px){.bills .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:640px){.leg,.bills .grid{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr);gap:14px}.duo,.six{grid-template-columns:minmax(0,1fr)}.tabs a,.tabs a:first-child{flex:1;text-align:center;padding-inline:6px}.wide ul,.cols ul{columns:1}footer{grid-template-columns:minmax(0,1fr)}.outlets a{white-space:normal}
 .logo{width:100%;margin:0;line-height:32px}.pick,.pick select{flex:1;width:100%}#search{flex:1}#q{width:100%}}

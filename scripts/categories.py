@@ -37,20 +37,13 @@ CATEGORIES = {
         r"supreme court (?:nomin\w+|race|election|seat|candidates?|vacancy|pick)", r"constitutional amendment", r"civil rights", r"first amendment", r"free speech", r"press freedom", r"national guard", r"corruption", r"bribery",
         r"special election", r"secretary of state", r"term limits", r"filibuster", r"supermajority", r"primary (?:election|race|challenge\w*|ballot|voters?)", r"primaries", r"certif\w+ (?:the )?election", r"immigration enforcement", r"sanctuary", r"ice agents?", r"due process"),
     "workers-rights": rx(
-        r"unions?", r"unioni[sz]\w+", r"workers", r"(?<!hunger )strikes?(?! (?:down|fear|law|out|a |deal|force|at|zone|on)\b)", r"on strike", r"picket\w*", r"collective bargaining", r"right[- ]to[- ]work",
+        r"unions?", r"unioni[sz]\w+", r"workers", r"(?<!hunger )(?<!truck )(?<!car )strikes?(?! (?:down|fear|law|out|a |deal|force|at|zone|on)\b)", r"on strike", r"picket\w*", r"collective bargaining", r"right[- ]to[- ]work",
         r"minimum wage", r"wages?", r"wage theft", r"overtime", r"paid (?:family|sick|medical)(?: and medical)? leave", r"paid leave", r"sick leave", r"family leave",
         r"labor (?:department|board|law|laws|groups?|leaders?|dispute|contract|council|relations|commissioner|movement|unions?)", r"organized labor", r"afl-cio", r"afscme", r"seiu", r"teamsters?", r"uaw", r"farmworkers?",
         r"layoffs?", r"laid off", r"workplace (?:safety|protections?|rules|injur\w+|deaths?|discrimination|raids?)", r"osha", r"unemployment", r"child labor", r"noncompete\w*", r"gig (?:workers?|economy)", r"apprentice\w*", r"employees", r"workers.? comp\w*", r"act 10", r"warehouse quotas?", r"heat standard", r"pensions?"),
 }
 
-# A story has to touch government or public policy to count as political news.
 DATA_CENTER = rx(r"data[ -]cent(?:er|re)s?")
-POLITICS = rx(
-    r"gov\.?", r"governors?", r"governor-elect", r"lawmakers?", r"legislat\w+", r"senators?", r"sen\.", r"rep\.", r"representatives?", r"senate", r"assembly\w*", r"house (?:democrats|republicans|speaker|bill)",
-    r"state house", r"statehouse", r"capitol", r"bills?", r"laws?", r"veto\w*", r"attorney general", r"\bag\b", r"courts?", r"judges?", r"justices?", r"lawsuits?", r"sues?", r"su(?:ed|ing)", r"rulings?",
-    r"democrats?", r"democratic", r"republicans?", r"gop", r"elections?", r"voters?", r"ballots?", r"campaigns?", r"candidates?", r"policy", r"policies", r"politic\w+", r"regulat\w+", r"commission(?:ers?)?",
-    r"agency", r"agencies", r"department of", r"state officials?", r"officials", r"mayors?", r"city council", r"county (?:board|commission\w*|council|supervisors)", r"council\w*", r"moratoriums?", r"restrictions?", r"ordinance", r"zoning",
-    r"medicaid", r"budgets?", r"tax(?:es)?", r"unions?", r"strikes?", r"minimum wage", r"government", r"federal", r"funding", r"public utilit\w+", r"trump", r"administration")
 
 # National or world stories are dropped unless they mention the state.
 NATIONAL = re.compile(
