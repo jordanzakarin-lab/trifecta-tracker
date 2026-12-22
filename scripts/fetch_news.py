@@ -32,7 +32,7 @@ MIN_SECTION = 6      # ...until it holds this many stories
 FLOOR_DAYS = 540     # and further still, so every section has...
 FLOOR = 2            # ...at least this many stories
 EARLIEST = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)  # never show anything older than this
-SEARCH_TOPICS = ("data center", "artificial intelligence", "union workers", "minimum wage", "medicaid")  # first-run top-up
+SEARCH_TOPICS = ("data center", "artificial intelligence", "affordable housing", "homelessness", "medicaid")  # first-run top-up
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
 US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "

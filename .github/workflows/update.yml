@@ -32,12 +32,15 @@ jobs:
       - run: python3 scripts/test_rules.py
       - name: Fetch the latest stories
         run: python3 scripts/fetch_news.py
-      - name: Save the updated stories
+      - name: Check where bills stand
+        run: python3 scripts/update_bills.py
+        continue-on-error: true
+      - name: Save the updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news.json
-          git diff --cached --quiet || (git commit -m "Update news" && git pull --rebase -X theirs && git push)
+          git add data/news.json data/bills.json
+          git diff --cached --quiet || (git commit -m "Update news and bills" && git pull --rebase -X theirs && git push)
       - name: Collect the site files
         run: mkdir _site && cp -r index.html style.css app.js data _site/
       - uses: actions/upload-pages-artifact@v3

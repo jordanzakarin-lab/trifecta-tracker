@@ -4,7 +4,7 @@ const TOPICS = [
   ['economy', 'Economy'],
   ['ai', 'AI'],
   ['democracy', 'Democracy'],
-  ['workers-rights', 'Workers’ rights'],
+  ['housing', 'Housing'],
 ];
 const BILLS = [
   ['healthcare', 'Healthcare'],
@@ -55,7 +55,7 @@ const issueName = id => BILLS.find(b => b[0] === id)[1];
 
 const law = (b, st) => `<li class="story"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
   ${b.status ? `<p class="status">${esc(b.status)}</p>` : ''}<p>${esc(b.summary)}</p>
-  <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `<b>${esc(b.bill)}</b> · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
+  <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `${b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : `<b>${esc(b.bill)}</b>`} · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
 
 const byIssue = bills => `<div class="grid">${BILLS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
   `<div><h4>${name}</h4><ul>${bills.filter(b => b.issue === id).map(b => law(b)).join('')}</ul></div>`).join('')}</div>`;
@@ -64,22 +64,38 @@ const byIssue = bills => `<div class="grid">${BILLS.filter(([id]) => bills.some(
 function legislation(code) {
   const l = laws[code];
   if (!l) return '';
+  const auto = l.inProgress.map(b => b.checked).filter(Boolean).sort()[0], byHand = l.inProgress.some(b => !b.checked);
+  const asOf = [auto && `${byHand ? 'Bills with a linked number are' : 'Bills are'} checked against the legislature’s own record every few hours, last on ${dated(auto)}.`,
+    byHand && `${auto ? 'The rest' : 'Bills'} are listed as they stood on ${dated(checked)}.`, l.inProgress.some(b => /^Planned/.test(b.status)) && '“Planned” means lawmakers have announced a bill but not filed it.'].filter(Boolean).join(' ');
   return `<section class="band bills" id="legislation" tabindex="-1"><h2>Legislation</h2>
-    <h3 class="going">In progress</h3><p>${l.inProgress.length ? `Where each bill stood on ${dated(checked)}. “Planned” means lawmakers have announced a bill but not filed it.` : esc(l.pendingNote)}</p>${l.inProgress.length ? byIssue(l.inProgress) : ''}
-    <h3 class="done">Completed</h3>${l.note ? `<p>${esc(l.note)}</p>` : '<p>Major bills that became law in 2026.</p>'}${l.completed.length ? byIssue(l.completed) : ''}</section>`;
+    <h3 class="going">In progress</h3><p>${l.inProgress.length ? asOf : esc(l.pendingNote || 'No major bills are moving right now.')}</p>${l.inProgress.length ? byIssue(l.inProgress) : ''}
+    <h3 class="done">Completed</h3>${l.note ? `<p>${esc(l.note)}</p>` : '<p>Major bills that became law in 2026.</p>'}${l.completed.length ? byIssue(l.completed) : ''}
+    ${l.stopped?.length ? `<h3>Vetoed or died</h3>${byIssue(l.stopped)}` : ''}</section>`;
 }
 
-// Two in progress and two completed for a state's row on the front page
+// Eight bills for a state's row on the front page: four in progress and four completed,
+// or more of one kind when the other runs short
 function legislationShort(code, url) {
   const l = laws[code];
   if (!l) return '';
-  // Furthest along or newest first, on two different issues where possible
-  const two = bills => { const first = bills[0], next = bills.find(b => b.issue !== first?.issue) || bills[1]; return [first, next].filter(Boolean); };
-  const item = b => `<li class="story"><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
-    <p class="by"><b>${issueName(b.issue)}</b> · ${b.status ? esc(b.status) : signed(b.date)}</p></li>`;
-  const column = (name, cls, bills, empty) => `<div><h3 class="${cls}">${name}</h3>${bills.length ? `<ul>${two(bills).map(item).join('')}</ul>` : `<p class="empty">${esc(empty)}</p>`}</div>`;
-  return `<div class="leg"><div class="head"><h3>Legislation</h3><a href="${url}/legislation">All ${l.inProgress.length + l.completed.length} bills</a></div>
-    ${column('In progress', 'going', l.inProgress, l.pendingNote)}${column('Completed', 'done', [...l.completed].sort((a, b) => b.date.localeCompare(a.date)), l.note)}</div>`;
+  const used = {};
+  // Furthest along or newest first, spread over the issues
+  const take = (bills, n) => {
+    const left = [...bills], out = [];
+    while (out.length < n && left.length) {
+      const least = Math.min(...left.map(b => used[b.issue] || 0));
+      const [b] = left.splice(left.findIndex(b => (used[b.issue] || 0) === least), 1);
+      used[b.issue] = least + 1;
+      out.push(b);
+    }
+    return out;
+  };
+  const done = [...l.completed].sort((a, b) => b.date.localeCompare(a.date));
+  const open = take(l.inProgress, Math.max(4, 8 - done.length));
+  const item = b => `<li><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
+    <p><b>${issueName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${b.status ? esc(b.status) : signed(b.date)}</span></p></li>`;
+  return `<div class="leg"><div class="head"><h3>Legislation</h3><p><span class="going">In progress</span> <span class="done">Completed</span></p><a href="${url}/legislation">All ${l.inProgress.length + l.completed.length} bills</a></div>
+    <ul>${[...open, ...take(done, 8 - open.length)].map(item).join('')}</ul></div>`;
 }
 
 // A list that shows `n` stories and a button for the rest.
@@ -171,7 +187,7 @@ function results(q) {
   const words = q.toLowerCase().split(/\s+/);
   const match = text => words.every(w => text.toLowerCase().includes(w));
   const hits = stories.filter(s => match(`${s.title} ${s.summary} ${s.outlet} ${states[s.state].name}`));
-  const found = Object.entries(laws).flatMap(([c, l]) => [...l.inProgress, ...l.completed].map(b => [b, states[c]])).filter(([b, st]) => match(`${b.title} ${b.status || ''} ${b.summary} ${b.bill || ''} ${st.name}`));
+  const found = Object.entries(laws).flatMap(([c, l]) => [...l.inProgress, ...l.completed, ...l.stopped || []].map(b => [b, states[c]])).filter(([b, st]) => match(`${b.title} ${b.status || ''} ${b.summary} ${b.bill || ''} ${st.name}`));
   draw(`<div class="band hero short"><div><h1>${hits.length} ${hits.length === 1 ? 'story' : 'stories'} for “${esc(q)}”</h1></div></div>
     <div class="band sections"><section class="wide">${hits.length ? '<div data-list="0"></div>' : '<p class="empty">Try fewer words, or a state or outlet name.</p>'}</section>
     ${found.length ? `<section class="wide"><div class="head"><h2>Legislation</h2></div><ul>${found.map(([b, st]) => law(b, st)).join('')}</ul></section>` : ''}</div>`,
@@ -179,7 +195,7 @@ function results(q) {
 }
 
 function route(scroll = true) {
-  const [page, part] = location.hash.slice(1).split('/'), id = page.replace(/^data-centers$/, 'ai'); // old address still works
+  const [page, part] = location.hash.slice(1).split('/'), id = ({'data-centers': 'ai', 'workers-rights': 'housing'})[page] || page; // old addresses still work
   const code = Object.keys(states).find(c => slug(states[c].name) === id);
   $('state-pick').value = code ? id : 'home';
   const issue = TOPICS.some(t => t[0] === id), onIssues = issue || id === 'issues';

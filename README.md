@@ -6,7 +6,8 @@ Also covers "2/3 states", where Democrats hold the governor's office and one cha
 - `index.html`, `style.css`, `app.js`: the site. No build step.
 - `data/states.json`: states and the outlets followed in each. Add or remove outlets here.
 - `data/news.json`: the collected stories, rewritten by the fetcher.
-- `data/bills.json`: in-progress and completed legislation, by state and issue. Edited by hand, not by the fetcher. `checked` is the day the statuses were last confirmed; `date` can be a day, a month or a year.
+- `data/bills.json`: in-progress and completed legislation, by state and issue. New bills are added by hand. `checked` at the top is the day statuses were last confirmed by hand; `date` can be a day, a month or a year. A bill with a `track` list updates itself (see below).
+- `scripts/update_bills.py`: looks up each bill with a `track` list in its legislature's records, updates its status, and moves it to `completed` when signed or `stopped` when vetoed or dead. Covers CA, DE, MA, MI, NV, NJ, NY, VA and WA; each reader's comment shows how to write `track` for that state. Add `"companions": true` when the listed bills are versions of one bill.
 - `scripts/fetch_news.py`: reads every outlet's feed (Python standard library only).
 - `scripts/officials.py`: keeps only stories about what officials and public agencies are doing, relevant court rulings and op-eds written by officials, and finds stories on the same subject. Update the names in `NAMES` when offices change hands.
 - `scripts/categories.py`: the keyword rules that sort stories into topics.

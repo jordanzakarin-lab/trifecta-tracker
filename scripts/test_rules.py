@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from fetch_news import one_per_subject, sort_story
+from update_bills import STATES as STATE_READERS, combine, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
 for code, st in STATES.items():
@@ -25,13 +26,14 @@ class Rules(unittest.TestCase):
             ("ai", "NY", "Hochul plans to soften New York anti-deepfake bill"),
             ("ai", "CT", "Connecticut Senate passes AI regulation bill"),
             ("democracy", "NM", "New Mexico certifies Nov. 3 election results"),
-            ("workers-rights", "CA", "California lawmakers approve a higher minimum wage"),
+            ("economy", "CA", "California lawmakers approve a higher minimum wage"),
+            ("housing", "WA", "Seattle City Council moves to slash developer fees to spur apartments"),
+            ("housing", "NJ", "New Jersey lawmakers advance bill to limit rent increases"),
         ]:
             self.assertEqual(sections(state, title)[:1], [want], title)
 
     def test_lookalikes(self):
-        self.assertNotIn("workers-rights", sections("WI", "Judge strikes down Wisconsin law on recall signatures"))
-        self.assertNotIn("workers-rights", sections("WI", "Wisconsin jail detainees on hunger strike, lawmakers say"))
+        self.assertNotIn("housing", sections("NJ", "New Jersey lawmakers vote to ban jails from housing ICE detainees"))
         self.assertNotIn("democracy", sections("WA", "Seattle official pitches primary care overhaul bill"))
 
     def test_dropped(self):
@@ -95,17 +97,48 @@ class Bills(unittest.TestCase):
         self.assertRegex(bills["checked"], r"^\d{4}-\d\d-\d\d$")
         self.assertEqual(set(bills["states"]), set(STATES))
         issues = {"healthcare", "voting-rights", "affordability", "ai", "social-services", "housing"}
-        statuses = {"Awaiting governor", "In conference committee", "Passed one chamber", "In committee", "Awaiting a vote", "Filed for 2027", "Planned for 2027"}
+        statuses = {"Awaiting governor", "In conference committee", "Passed one chamber", "In committee", "Awaiting a vote", "Filed for 2027", "Planned for 2027", "Passed both chambers", "Sent back by governor", "Vetoed", "Died", "Partly signed"}
         for state, entry in bills["states"].items():
             self.assertTrue(entry["completed"] or entry["note"], state)
-            self.assertTrue(entry["inProgress"] or entry["pendingNote"], state)
-            for b in entry["inProgress"]:
+            stopped = entry.get("stopped", [])
+            for b in entry["inProgress"] + stopped:
                 self.assertIn(b["status"], statuses, b["title"])
-            for b in entry["inProgress"] + entry["completed"]:
+            for b in entry["inProgress"] + entry["completed"] + stopped:
                 self.assertIn(b["issue"], issues, b["title"])
                 self.assertRegex(b["date"], r"^20\d\d(-(0[1-9]|1[0-2])(-[0-3]\d)?)?$", b["title"])
                 self.assertGreaterEqual(b["date"], "2026", b["title"])
                 self.assertTrue(re.match("https://", b["url"]) and b["summary"] and b["source"], b["title"])
+
+    def test_status(self):
+        def read(state, *lines):
+            return status([(f"2026-{i + 1:02}-01", x) for i, x in enumerate(lines)], state)[0]
+        self.assertEqual(read("NJ", "Introduced, Referred to Assembly Housing Committee"), "In committee")
+        self.assertEqual(read("NJ", "Referred to committee", "Passed by the Assembly (55-20-0)", "Received in the Senate, Referred to Senate Budget Committee"), "Passed one chamber")
+        self.assertEqual(read("NJ", "Passed by the Assembly", "Passed Senate (Passed Both Houses)", "Approved P.L.2026, c.12."), "Signed")
+        self.assertEqual(read("NY", "PASSED SENATE", "DIED IN ASSEMBLY", "PASSED SENATE", "PASSED ASSEMBLY", "DELIVERED TO GOVERNOR"), "Awaiting governor")
+        self.assertEqual(read("NY", "PASSED SENATE", "PASSED ASSEMBLY", "DELIVERED TO GOVERNOR", "VETOED MEMO.12"), "Vetoed")
+        self.assertEqual(read("MI", "referred to Committee on Health Policy", "assigned PA 14'26 with immediate effect"), "Signed")
+        self.assertEqual(read("NV", "Prefiled. Referred to Committee on Judiciary. To printer."), "Filed for 2027")
+
+    def test_combine(self):
+        a, b = ("Passed one chamber", "2026-03-01", "x"), ("In committee", "2026-02-01", "y")
+        self.assertEqual(combine([a, b], True)[0], "Passed one chamber")  # two versions of one bill
+        self.assertEqual(combine([a, b], False)[0], "In committee")  # two separate bills
+        self.assertEqual(combine([("Signed", "2026-03-01", "x"), ("Vetoed", "2026-03-02", "y")], False)[0], "Partly signed")
+
+    def test_finished_bills_move(self):
+        def entry():
+            return dict(completed=[], inProgress=[dict(issue="ai", title="T", bill="A 1", summary="S", status="Awaiting governor", date="2026-12-01", source="X", url="https://x", track=["2026/A1"])])
+        old = STATE_READERS["NJ"]
+        try:
+            for line, home in (("Approved P.L.2026, c.99.", "completed"), ("Absolute Veto", "stopped"), ("Referred to committee", "inProgress")):
+                STATE_READERS["NJ"] = (lambda ref, line=line: [("2026-12-20", line)], *old[1:])
+                e = entry()
+                update_state("NJ", e, "2026-12-22")
+                self.assertEqual([k for k in e if e[k]], [home], line)
+            self.assertEqual(e["inProgress"][0]["status"], "Awaiting governor")  # never moves backwards
+        finally:
+            STATE_READERS["NJ"] = old
 
 
 if __name__ == "__main__":

@@ -21,10 +21,10 @@ CATEGORIES = {
         r"gender-affirming", r"maternal", r"midwi\w+", r"dental", r"hospice", r"medical aid in dying", r"psychiatric"),
     "economy": rx(
         r"econom\w+", r"budgets?", r"deficits?", r"shortfalls?", r"tax(?:es|payers?|ation)?", r"tariffs?", r"inflation", r"affordability",
-        r"affordable housing", r"housing", r"rents?", r"rent control", r"renters?", r"evictions?", r"zoning", r"new homes", r"tolls?", r"homebuyers?", r"mortgages?",
+        r"tolls?", r"minimum wage", r"wages?", r"unemployment", r"layoffs?", r"pensions?", r"workforce",
         r"cost of living", r"revenues?", r"spending plan", r"jobs report", r"job growth", r"small business\w*", r"business climate",
         r"tourism", r"manufacturing", r"farm(?:ers?|ing)", r"agricultur\w+", r"utility (?:bills?|rates?|costs?)", r"(?:electric|energy|power) (?:bills?|rates?|costs?|prices?)",
-        r"property insurance", r"child ?care", r"snap benefits", r"snap", r"food stamps", r"poverty", r"credit rating", r"recession", r"investments?", r"bond (?:measure|sale|bill)"),
+        r"child ?care", r"snap benefits", r"snap", r"food stamps", r"poverty", r"credit rating", r"recession", r"investments?", r"bond (?:measure|sale|bill)"),
     "ai": rx(
         r"(?-i:AI)", r"(?-i:A\.I)", r"artificial intelligence", r"generative ai", r"chat ?bots?", r"chatgpt", r"openai", r"anthropic", r"deep ?fakes?",
         r"machine learning", r"facial recognition", r"algorithmic \w+", r"surveillance pricing",
@@ -36,11 +36,10 @@ CATEGORIES = {
         r"sworn in", r"inaugurat\w+", r"trifecta", r"majority leader", r"(?:house|senate|assembly) speaker", r"speaker of the", r"legislative leaders?", r"committee (?:chairs?|assignments)",
         r"supreme court (?:nomin\w+|race|election|seat|candidates?|vacancy|pick)", r"constitutional amendment", r"civil rights", r"first amendment", r"free speech", r"press freedom", r"national guard", r"corruption", r"bribery",
         r"special election", r"secretary of state", r"term limits", r"filibuster", r"supermajority", r"primary (?:election|race|challenge\w*|ballot|voters?)", r"primaries", r"certif\w+ (?:the )?election", r"immigration enforcement", r"sanctuary", r"ice agents?", r"due process"),
-    "workers-rights": rx(
-        r"unions?", r"unioni[sz]\w+", r"workers", r"(?<!hunger )(?<!truck )(?<!car )strikes?(?! (?:down|fear|law|out|a |deal|force|at|zone|on)\b)", r"on strike", r"picket\w*", r"collective bargaining", r"right[- ]to[- ]work",
-        r"minimum wage", r"wages?", r"wage theft", r"overtime", r"paid (?:family|sick|medical)(?: and medical)? leave", r"paid leave", r"sick leave", r"family leave",
-        r"labor (?:department|board|law|laws|groups?|leaders?|dispute|contract|council|relations|commissioner|movement|unions?)", r"organized labor", r"afl-cio", r"afscme", r"seiu", r"teamsters?", r"uaw", r"farmworkers?",
-        r"layoffs?", r"laid off", r"workplace (?:safety|protections?|rules|injur\w+|deaths?|discrimination|raids?)", r"osha", r"unemployment", r"child labor", r"noncompete\w*", r"gig (?:workers?|economy)", r"apprentice\w*", r"employees", r"workers.? comp\w*", r"act 10", r"warehouse quotas?", r"heat standard", r"pensions?"),
+    "housing": rx(
+        r"housing(?! (?:ice|immigra\w+|migrants?|inmates?|detainees?|communit\w+)\b)", r"rents?", r"rental (?:assistance|fees?|registry|units?|homes?|propert\w+)", r"renters?", r"tenants?", r"landlords?", r"evict\w*",
+        r"(?<!center )zoning", r"home ?buyers?", r"home ?owners?", r"homeownership", r"home ?build\w+", r"(?:new|starter|affordable|manufactured|mobile|vacant|single-family|modular|tiny) homes?", r"home (?:prices?|sales?|repairs?|insurance)",
+        r"mortgages?", r"foreclosures?", r"apartments?", r"accessory dwelling\w*", r"property insurance", r"developer fees", r"homeless\w*", r"unhoused", r"encampments?", r"shelters?", r"short-term rentals?"),
 }
 
 DATA_CENTER = rx(r"data[ -]cent(?:er|re)s?")

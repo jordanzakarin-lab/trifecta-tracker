@@ -89,7 +89,13 @@
      "status": "Filed for 2027",
      "date": "2026-12-07",
      "source": "Sen. Lena Gonzalez",
-     "url": "https://sd33.senate.ca.gov/news/senator-lena-gonzalez-and-assemblymember-celeste-rodriguez-introduce-health4all-package"
+     "url": "https://sd33.senate.ca.gov/news/senator-lena-gonzalez-and-assemblymember-celeste-rodriguez-introduce-health4all-package",
+     "track": [
+      "202720280SB4",
+      "202720280AB7"
+     ],
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB4",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -99,7 +105,12 @@
      "status": "Filed for 2027",
      "date": "2026-12-07",
      "source": "KQED",
-     "url": "https://ww2.kqed.org/news/2026/12/08/california-lawmakers-look-to-pace-ai-development-amid-concerns-over-explosive-growth/"
+     "url": "https://ww2.kqed.org/news/2026/12/08/california-lawmakers-look-to-pace-ai-development-amid-concerns-over-explosive-growth/",
+     "track": [
+      "202720280SB27"
+     ],
+     "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB27",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -321,6 +332,24 @@
      "date": "2026-02-09",
      "source": "Stateside",
      "url": "https://www.stateside.com/blog/2026-connecticut-legislative-session-wrap"
+    },
+    {
+     "issue": "healthcare",
+     "title": "State vaccine standards",
+     "bill": "HB 5044",
+     "summary": "Unties the state’s vaccine standards from the federal panel and keeps insurers covering the shots.",
+     "date": "2026-04-27",
+     "source": "Governor’s office",
+     "url": "https://portal.ct.gov/governor/news/press-releases/2026/04-2026/governor-lamont-signs-legislation-protecting-vaccine-access-amid-federal-public-health-rollbacks"
+    },
+    {
+     "issue": "housing",
+     "title": "No shared utility bills for tenants",
+     "bill": "SB 335",
+     "summary": "Landlords can bill tenants for utilities only when the apartment has its own meter.",
+     "date": "2026-06-04",
+     "source": "Connecticut Senate Democrats",
+     "url": "https://www.senatedems.ct.gov/looney-applauds-signing-of-law-protecting-tenants-from-improper-utility-charges"
     }
    ]
   },
@@ -330,31 +359,46 @@
      "issue": "ai",
      "title": "AI chatbot safeguards",
      "bill": "HB 42",
-     "summary": "Chatbots would have to say they are AI and have a plan for responding to signs of suicidal thoughts. Assigned to the House Judiciary Committee.",
+     "summary": "Chatbots would have to say they are AI and have a plan for responding to signs of suicidal thoughts.",
      "status": "In committee",
-     "date": "2026-12-19",
+     "date": "2026-12-17",
      "source": "WDEL",
-     "url": "https://www.wdel.com/news/delaware-lawmakers-propose-ai-chatbot-safeguards/article_8c61fe3f-6591-5699-a42c-30478a6f1278.html"
+     "url": "https://www.wdel.com/news/delaware-lawmakers-propose-ai-chatbot-safeguards/article_8c61fe3f-6591-5699-a42c-30478a6f1278.html",
+     "track": [
+      "143703"
+     ],
+     "official": "https://legis.delaware.gov/BillDetail?legislationId=143703",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
      "title": "Same-day voter registration amendment",
      "bill": "HB 30",
      "summary": "Would change the state constitution to allow registering and voting on the same day. It has to pass two General Assemblies in a row.",
-     "status": "Filed for 2027",
+     "status": "In committee",
      "date": "2026-12-17",
      "source": "Delaware LIVE",
-     "url": "https://www.newsbreak.com/delaware-live-news-1588355/5077628006301-delaware-s-154th-general-assembly-opens-with-15-prefiled-house-bills-several-constitutional-amendments-return"
+     "url": "https://www.newsbreak.com/delaware-live-news-1588355/5077628006301-delaware-s-154th-general-assembly-opens-with-15-prefiled-house-bills-several-constitutional-amendments-return",
+     "track": [
+      "143698"
+     ],
+     "official": "https://legis.delaware.gov/BillDetail?legislationId=143698",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
      "title": "Voting rights after prison",
      "bill": "HB 180",
      "summary": "Would limit the loss of voting rights for a felony to time spent in prison. This is the second of two required votes on the constitutional amendment.",
-     "status": "Filed for 2027",
+     "status": "In committee",
      "date": "2026-12-17",
      "source": "Delaware LIVE",
-     "url": "https://www.newsbreak.com/delaware-live-news-1588355/5077628006301-delaware-s-154th-general-assembly-opens-with-15-prefiled-house-bills-several-constitutional-amendments-return"
+     "url": "https://www.newsbreak.com/delaware-live-news-1588355/5077628006301-delaware-s-154th-general-assembly-opens-with-15-prefiled-house-bills-several-constitutional-amendments-return",
+     "track": [
+      "143711"
+     ],
+     "official": "https://legis.delaware.gov/BillDetail?legislationId=143711",
+     "checked": "2026-12-22"
     }
    ],
    "completed": [
@@ -558,6 +602,15 @@
      "date": "2026-07-06",
      "source": "Capitol News Illinois",
      "url": "https://capitolnewsillinois.com/news/pritzker-signs-landmark-ai-regulation-bill-that-aims-to-mitigate-risks/"
+    },
+    {
+     "issue": "housing",
+     "title": "Ban on rental junk fees",
+     "bill": "HB 3564",
+     "summary": "Required fees must appear on the first page of a lease, or tenants don’t owe them.",
+     "date": "2026-06-26",
+     "source": "Capitol Fax",
+     "url": "https://capitolfax.com/2026/06/29/it%E2%80%99s-now-signed-into-law/"
     }
    ]
   },
@@ -711,6 +764,15 @@
      "date": "2026-05-26",
      "source": "Governor’s office",
      "url": "https://governor.maryland.gov/news/press-releases/governor-moore-signs-legislation-expand-housing-access-and-strengthen-education-during-final-bill"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Emergency abortion guarantee",
+     "bill": "SB 169, HB 447",
+     "summary": "Lets women end a pregnancy at any Maryland hospital in a medical emergency.",
+     "date": "2026-05-26",
+     "source": "Maryland Matters",
+     "url": "https://marylandmatters.org/2026/05/26/moores-housing-package-among-more-than-270-new-laws-approved-at-final-bill-signing/"
     }
    ]
   },
@@ -719,31 +781,47 @@
     {
      "issue": "affordability",
      "title": "Energy affordability bill",
-     "summary": "Aims to lower utility bills. The House and Senate passed different versions and have until Jan. 5 to agree on one.",
+     "summary": "Aims to lower utility bills. The House and Senate versions differ on cutting Mass Save, the state’s energy efficiency program. The session ends Jan. 5.",
      "status": "In conference committee",
-     "date": "2026-12",
+     "date": "2026-07-16",
      "source": "CommonWealth Beacon",
-     "url": "https://commonwealthbeacon.org/energy/were-at-a-sensitive-moment-as-legislative-deadline-nears-energy-affordability-negotiations-enter-scramble-mode/"
+     "url": "https://commonwealthbeacon.org/energy/were-at-a-sensitive-moment-as-legislative-deadline-nears-energy-affordability-negotiations-enter-scramble-mode/",
+     "track": [
+      "194/H5175"
+     ],
+     "bill": "H 5175, S 3166",
+     "official": "https://malegislature.gov/Bills/194/H5175",
+     "checked": "2026-12-22"
     },
     {
      "issue": "healthcare",
      "title": "More spending on primary care",
      "bill": "S 3141",
-     "summary": "The Senate version sets a target of 15 percent of health spending for primary care. Both chambers passed versions; the deadline for a deal is Jan. 5.",
+     "summary": "The Senate version sets a target of 15 percent of health spending for primary care. The session ends Jan. 5.",
      "status": "In conference committee",
-     "date": "2026-12-04",
+     "date": "2026-07-31",
      "source": "CommonWealth Beacon",
-     "url": "https://commonwealthbeacon.org/health-care/big-cost-estimate-may-rile-primary-care-bill-talks/"
+     "url": "https://commonwealthbeacon.org/health-care/big-cost-estimate-may-rile-primary-care-bill-talks/",
+     "track": [
+      "194/S3141"
+     ],
+     "official": "https://malegislature.gov/Bills/194/S3141",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
      "title": "Easier permits for new homes",
      "bill": "H 5576, S 3228",
-     "summary": "Four measures to speed up homebuilding are inside the economic development bill, which must be settled by Jan. 5.",
+     "summary": "Four measures to speed up homebuilding, inside the economic development bill. The session ends Jan. 5.",
      "status": "In conference committee",
-     "date": "2026-11-17",
+     "date": "2026-07-30",
      "source": "Home Builders and Remodelers Association of Western Massachusetts",
-     "url": "https://hbrama.com/hot-topics/action-on-housing-awaits-agreement-at-state-house"
+     "url": "https://hbrama.com/hot-topics/action-on-housing-awaits-agreement-at-state-house",
+     "track": [
+      "194/H5576"
+     ],
+     "official": "https://malegislature.gov/Bills/194/H5576",
+     "checked": "2026-12-22"
     }
    ],
    "completed": [
@@ -800,21 +878,45 @@
      "issue": "housing",
      "title": "Protections for manufactured home residents",
      "bill": "SB 934–939",
-     "summary": "Overhauls the state’s mobile home park laws for the first time since 1987. Sent to Gov. Gretchen Whitmer.",
+     "summary": "Overhauls the state’s mobile home park laws for the first time since 1987.",
      "status": "Awaiting governor",
-     "date": "2026-12-16",
+     "date": "2026-12-17",
      "source": "Michigan Legislature",
-     "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0934"
+     "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0934",
+     "track": [
+      "2025-SB-0934",
+      "2025-SB-0935",
+      "2025-SB-0936",
+      "2025-SB-0937",
+      "2025-SB-0938",
+      "2025-SB-0939"
+     ],
+     "official": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0934",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
      "title": "Move the August primary to May",
      "bill": "SB 691–698, 814–815",
-     "summary": "Gives clerks more time between the primary and the November election. Sent to Gov. Gretchen Whitmer.",
+     "summary": "Gives clerks more time between the primary and the November election.",
      "status": "Awaiting governor",
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "source": "Michigan Legislature",
-     "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0691"
+     "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0691",
+     "track": [
+      "2025-SB-0691",
+      "2025-SB-0692",
+      "2025-SB-0693",
+      "2025-SB-0694",
+      "2025-SB-0695",
+      "2025-SB-0696",
+      "2025-SB-0697",
+      "2025-SB-0698",
+      "2025-SB-0814",
+      "2025-SB-0815"
+     ],
+     "official": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0691",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
@@ -939,6 +1041,15 @@
      "date": "2026-05",
      "source": "League of Minnesota Cities",
      "url": "https://www.lmc.org/?p=47863"
+    },
+    {
+     "issue": "affordability",
+     "title": "One-time property tax relief",
+     "bill": "HF 2438",
+     "summary": "Adds $125 million to property tax refunds for about 600,000 homeowners.",
+     "date": "2026-05",
+     "source": "League of Minnesota Cities",
+     "url": "https://www.lmc.org/news-publications/news/all/2026-legislative-session-overview/"
     }
    ],
    "note": "Passed by a divided legislature and signed by Democratic Gov. Tim Walz."
@@ -953,7 +1064,12 @@
      "status": "Filed for 2027",
      "date": "2026-11-04",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13076/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13076/Overview",
+     "track": [
+      "84th2027/13076"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13076/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "social-services",
@@ -963,7 +1079,12 @@
      "status": "Filed for 2027",
      "date": "2026-12-17",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13313/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13313/Overview",
+     "track": [
+      "84th2027/13313"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13313/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
@@ -973,7 +1094,12 @@
      "status": "Filed for 2027",
      "date": "2026-11-10",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13226/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13226/Overview",
+     "track": [
+      "84th2027/13226"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13226/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
@@ -983,7 +1109,12 @@
      "status": "Filed for 2027",
      "date": "2026-12-03",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13291/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13291/Overview",
+     "track": [
+      "84th2027/13291"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13291/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "healthcare",
@@ -993,7 +1124,12 @@
      "status": "Filed for 2027",
      "date": "2026-11-09",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13096/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13096/Overview",
+     "track": [
+      "84th2027/13096"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13096/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -1003,7 +1139,12 @@
      "status": "Filed for 2027",
      "date": "2026-12-14",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13302/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13302/Overview",
+     "track": [
+      "84th2027/13302"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13302/Overview",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
@@ -1013,7 +1154,27 @@
      "status": "Filed for 2027",
      "date": "2026-12-14",
      "source": "Nevada Legislature",
-     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13309/Overview"
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13309/Overview",
+     "track": [
+      "84th2027/13309"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13309/Overview",
+     "checked": "2026-12-22"
+    },
+    {
+     "issue": "voting-rights",
+     "title": "Changes to mail and in-person voting",
+     "bill": "SB 72",
+     "summary": "Would let voters request a mail ballot in some emergencies and cast mail ballots in person at certain polling places.",
+     "status": "Filed for 2027",
+     "date": "2026-11-17",
+     "source": "Nevada Legislature",
+     "url": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13236/Overview",
+     "track": [
+      "84th2027/13236"
+     ],
+     "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13236/Overview",
+     "checked": "2026-12-22"
     }
    ],
    "completed": [],
@@ -1080,6 +1241,26 @@
      "date": "2026-11-09",
      "source": "Texas Legislature",
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396"
+    },
+    {
+     "issue": "affordability",
+     "title": "Rebates for renters",
+     "bill": "HB 489",
+     "summary": "Sets up a state rebate program for certain renters.",
+     "status": "Filed for 2027",
+     "date": "2026-11-09",
+     "source": "Texas Legislature",
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489"
+    },
+    {
+     "issue": "ai",
+     "title": "Human oversight of high-risk AI",
+     "bill": "HB 510",
+     "summary": "Requires that people can oversee and override certain high-risk AI systems, with fines for violations.",
+     "status": "Filed for 2027",
+     "date": "2026-11-09",
+     "source": "Texas Legislature",
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510"
     }
    ],
    "completed": [],
@@ -1090,11 +1271,17 @@
     {
      "issue": "voting-rights",
      "title": "Election Integrity and Voter Protection Act",
-     "summary": "Bars federal agents and military personnel from intimidating voters at polling places. Passed the Senate 25–14 and the Assembly 52–22.",
+     "summary": "Bars federal agents and military personnel from intimidating voters at polling places.",
      "status": "Awaiting governor",
      "date": "2026-12-17",
      "source": "New Jersey Globe",
-     "url": "https://newjerseyglobe.com/legislature/senate-passes-bill-barring-federal-agents-from-intimidating-voters-at-polls/"
+     "url": "https://newjerseyglobe.com/legislature/senate-passes-bill-barring-federal-agents-from-intimidating-voters-at-polls/",
+     "track": [
+      "2026/S4863"
+     ],
+     "bill": "S 4863",
+     "official": "https://www.njleg.state.nj.us/bill-search/2026/S4863",
+     "checked": "2026-12-22"
     },
     {
      "issue": "healthcare",
@@ -1103,27 +1290,43 @@
      "status": "Awaiting governor",
      "date": "2026-12-17",
      "source": "New Jersey Monitor",
-     "url": "https://newjerseymonitor.com/2026/12/17/nj-senate-assembly-bill-hospital-oversight/"
+     "url": "https://newjerseymonitor.com/2026/12/17/nj-senate-assembly-bill-hospital-oversight/",
+     "track": [
+      "2026/S4395"
+     ],
+     "bill": "S 4395",
+     "official": "https://www.njleg.state.nj.us/bill-search/2026/S4395",
+     "checked": "2026-12-22"
     },
     {
      "issue": "social-services",
      "title": "Feed to Succeed Act",
      "bill": "A 5658",
-     "summary": "Would expand free school breakfast to every student. Passed the Assembly and now needs a Senate vote.",
+     "summary": "Would expand free school breakfast to every student.",
      "status": "Passed one chamber",
      "date": "2026-12-17",
      "source": "American Heart Association",
-     "url": "https://newsroom.heart.org/local-news/american-heart-association-applauds-new-jersey-assembly-passage-of-feed-to-succeed-act"
+     "url": "https://newsroom.heart.org/local-news/american-heart-association-applauds-new-jersey-assembly-passage-of-feed-to-succeed-act",
+     "track": [
+      "2026/A5658"
+     ],
+     "official": "https://www.njleg.state.nj.us/bill-search/2026/A5658",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
      "title": "Privacy rules for AI chatbots",
      "bill": "A 5607",
-     "summary": "Limits how chatbot companies use and keep people’s chats, and bans selling them. Advanced by the Assembly Appropriations Committee.",
-     "status": "In committee",
-     "date": "2026-12-14",
+     "summary": "Limits how chatbot companies use and keep people’s chats, and bans selling them.",
+     "status": "Passed one chamber",
+     "date": "2026-12-17",
      "source": "New Jersey Globe",
-     "url": "https://newjerseyglobe.com/legislature/assembly-panel-advances-chatbot-privacy-bill/"
+     "url": "https://newjerseyglobe.com/legislature/assembly-panel-advances-chatbot-privacy-bill/",
+     "track": [
+      "2026/A5607"
+     ],
+     "official": "https://www.njleg.state.nj.us/bill-search/2026/A5607",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
@@ -1255,6 +1458,24 @@
      "date": "2026-03",
      "source": "New Mexico Political Report",
      "url": "https://nmpoliticalreport.com/2026/03/09/from-malpractice-caps-to-homebuyer-help-and-new-crimes-here-are-nearly-50-new-laws-lujan-grisham-signed-from-her-last-session-in-office/"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Easier for out-of-state doctors to practice",
+     "bill": "SB 1",
+     "summary": "Joins the compact that speeds up licenses for physicians from other states.",
+     "date": "2026-02-05",
+     "source": "Source New Mexico",
+     "url": "https://sourcenm.com/2026/02/05/new-mexico-governor-signs-medical-compacts-immigrant-safety-act-road-bonds-into-law/"
+    },
+    {
+     "issue": "affordability",
+     "title": "Ban on some hospital facility fees",
+     "bill": "HB 306",
+     "summary": "Hospitals can’t charge patients facility fees for preventive outpatient care, vaccinations or telehealth.",
+     "date": "2026-03-06",
+     "source": "Santa Fe New Mexican",
+     "url": "https://www.yahoo.com/news/articles/mexico-governor-signs-suite-health-204019565.html"
     }
    ]
   },
@@ -1264,11 +1485,16 @@
      "issue": "ai",
      "title": "Statewide data center moratorium",
      "bill": "A 11560",
-     "summary": "Lawmakers passed the pause in 2026. Gov. Kathy Hochul has until the end of Dec. 23 to sign or veto it.",
+     "summary": "A one-year pause on new data center permits, with efficiency goals and a separate utility rate class for large centers.",
      "status": "Awaiting governor",
-     "date": "2026-12-21",
+     "date": "2026-12-11",
      "source": "New York Focus",
-     "url": "https://nysfocus.com/interactives/2026-veto-watch/"
+     "url": "https://nysfocus.com/interactives/2026-veto-watch/",
+     "track": [
+      "2025/A11560"
+     ],
+     "official": "https://assembly.state.ny.us/leg/?bn=A11560&term=2025&Summary=Y&Actions=Y",
+     "checked": "2026-12-22"
     }
    ],
    "completed": [
@@ -1314,6 +1540,24 @@
      "date": "2026-12-15",
      "source": "LongIsland.com",
      "url": "https://www.longisland.com/news/12-15-26/570038234546488.html"
+    },
+    {
+     "issue": "voting-rights",
+     "title": "Sample ballots online",
+     "bill": "A 6741, S 6253A",
+     "summary": "Election boards must post sample ballots at least 12 days before early voting starts.",
+     "date": "2026-12-19",
+     "source": "New York Focus",
+     "url": "https://nysfocus.com/interactives/2026-veto-watch/days/2026-12-19/"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Insurance coverage for stuttering therapy",
+     "bill": "A 10030, S 8969B",
+     "summary": "Health insurers must cover speech therapy for stuttering.",
+     "date": "2026-12-19",
+     "source": "New York Focus",
+     "url": "https://nysfocus.com/interactives/2026-veto-watch/days/2026-12-19/"
     }
    ]
   },
@@ -1382,6 +1626,15 @@
      "date": "2026-07-06",
      "source": "NC Newsline",
      "url": "https://ncnewsline.com/2026/07/06/stein-signs-criminal-justice-state-employment-bills-expects-budget-action-tuesday/"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Changes to involuntary commitment",
+     "bill": "HB 1104",
+     "summary": "Changes how the state handles people in a mental health crisis who may hurt themselves or others.",
+     "date": "2026-07-06",
+     "source": "Governor’s office",
+     "url": "https://governor.nc.gov/news/press-releases/2026/07/06/governor-stein-takes-action-four-bills"
     }
    ],
    "note": "Passed by a Republican legislature and signed by Democratic Gov. Josh Stein.",
@@ -1443,6 +1696,24 @@
      "date": "2026-03-31",
      "source": "Oregon Capital Chronicle",
      "url": "https://oregoncapitalchronicle.com/2026/04/22/oregon-governor-signs-housing-bills-addressing-affordability-urban-boundary-growth-boundaries/"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Free vaccines and preventive care",
+     "bill": "SB 1598",
+     "summary": "State-regulated health plans must cover vaccines and other preventive care at no cost.",
+     "date": "2026-03-31",
+     "source": "Governor’s office",
+     "url": "https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-celebrates-bills-expanding-access-to-health-care-and-safeguards-for-providers"
+    },
+    {
+     "issue": "voting-rights",
+     "title": "Donor disclosure for big outside spending",
+     "bill": "HB 4018",
+     "summary": "Groups spending $50,000 or more on a candidate race must name their donors. It also delays parts of a 2024 campaign finance law.",
+     "date": "2026",
+     "source": "Ballotpedia News",
+     "url": "https://news.ballotpedia.org/2026/04/23/oregon-enacts-campaign-finance-changes-three-other-election-bills-in-2026/"
     }
    ]
   },
@@ -1500,6 +1771,24 @@
      "date": "2026-07-20",
      "source": "WTAJ",
      "url": "https://www.wtaj.com/news/regional-news/gov-shapiro-signs-23-new-laws-in-pennsylvania/"
+    },
+    {
+     "issue": "housing",
+     "title": "Cap on rental application fees",
+     "bill": "HB 558",
+     "summary": "Limits what landlords can charge renters to apply.",
+     "date": "2026-10-22",
+     "source": "Patch",
+     "url": "https://patch.com/pennsylvania/pittsburgh/new-pa-laws-focus-ai-day-care-centers-renters-more"
+    },
+    {
+     "issue": "ai",
+     "title": "Labels on AI-made ads",
+     "bill": "SB 806",
+     "summary": "Sellers must disclose AI-generated images, audio, video and text used to sell consumer goods.",
+     "date": "2026-10-22",
+     "source": "Patch",
+     "url": "https://patch.com/pennsylvania/pittsburgh/new-pa-laws-focus-ai-day-care-centers-renters-more"
     }
    ],
    "note": "Passed by a divided legislature and signed by Democratic Gov. Josh Shapiro."
@@ -1559,6 +1848,24 @@
      "date": "2026-06-23",
      "source": "Rhode Island Division of Statewide Planning",
      "url": "https://planning.ri.gov/sites/g/files/xkgbur826/files/2026-07/2026%20Legislative%20Summary%20RIDSP.pdf"
+    },
+    {
+     "issue": "healthcare",
+     "title": "Vaccine coverage",
+     "bill": "S 2379A, H 7625A",
+     "summary": "State-regulated insurers must cover vaccines the state health department recommends, at no cost.",
+     "date": "2026-06-23",
+     "source": "Rhode Island General Assembly",
+     "url": "https://www.rilegislature.gov/pressrelease/Lists/PressReleases/DispForm.aspx?ID=376793"
+    },
+    {
+     "issue": "housing",
+     "title": "Abuse survivors can break a lease",
+     "bill": "S 2291A, H 7199A",
+     "summary": "Lets tenants who survive abuse end a lease early without penalty.",
+     "date": "2026-06-18",
+     "source": "Rhode Island General Assembly",
+     "url": "https://www.rilegislature.gov/pressrelease/Lists/PressReleases/DispForm.aspx?ID=376754"
     }
    ]
   },
@@ -1568,41 +1875,61 @@
      "issue": "ai",
      "title": "Pause on new data centers",
      "bill": "SB 843",
-     "summary": "A moratorium on data centers with new state permits and local approval. Referred to the Senate Local Government Committee.",
+     "summary": "A moratorium on data centers with new state permits and local approval.",
      "status": "In committee",
      "date": "2026-10-09",
      "source": "Virginia Legislature",
-     "url": "https://lis.virginia.gov/bill-details/20271/SB843"
+     "url": "https://lis.virginia.gov/bill-details/20271/SB843",
+     "track": [
+      "20271/SB843"
+     ],
+     "official": "https://lis.virginia.gov/bill-details/20271/SB843",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
      "title": "Crackdown on surveillance pricing",
      "bill": "SB 838",
-     "summary": "Civil penalties for using shoppers’ personal data to set prices. Referred to the Senate Commerce and Labor Committee.",
+     "summary": "Civil penalties for using shoppers’ personal data to set prices.",
      "status": "In committee",
      "date": "2026-10-02",
      "source": "Virginia Legislature",
-     "url": "https://lis.virginia.gov/bill-details/20271/SB838"
+     "url": "https://lis.virginia.gov/bill-details/20271/SB838",
+     "track": [
+      "20271/SB838"
+     ],
+     "official": "https://lis.virginia.gov/bill-details/20271/SB838",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
      "title": "Fairer tenant screening",
      "bill": "SB 878",
-     "summary": "Changes the fair housing law on tenant screenings and background checks. Referred to the Senate General Laws and Technology Committee.",
+     "summary": "Changes the fair housing law on tenant screenings and background checks.",
      "status": "In committee",
      "date": "2026-12-11",
      "source": "Virginia Legislature",
-     "url": "https://lis.virginia.gov/bill-details/20271/SB878"
+     "url": "https://lis.virginia.gov/bill-details/20271/SB878",
+     "track": [
+      "20271/SB878"
+     ],
+     "official": "https://lis.virginia.gov/bill-details/20271/SB878",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
      "title": "Limits on AI in therapy",
      "bill": "SB 877",
-     "summary": "Covers how mental health providers may use AI, with civil penalties. Referred to the Senate Education and Health Committee.",
+     "summary": "Covers how mental health providers may use AI, with civil penalties.",
      "status": "In committee",
      "date": "2026-12-10",
      "source": "Virginia Legislature",
-     "url": "https://lis.virginia.gov/bill-details/20271/SB877"
+     "url": "https://lis.virginia.gov/bill-details/20271/SB877",
+     "track": [
+      "20271/SB877"
+     ],
+     "official": "https://lis.virginia.gov/bill-details/20271/SB877",
+     "checked": "2026-12-22"
     },
     {
      "issue": "healthcare",
@@ -1686,9 +2013,16 @@
      "bill": "SB 5072, HB 1088",
      "summary": "Designs a new way to pay for primary care so people with insurance can get it. Requested by the insurance commissioner.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-16",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5072&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5072&Year=2027",
+     "track": [
+      "2027-28/5072",
+      "2027-28/1088"
+     ],
+     "companions": true,
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=1088&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
@@ -1696,9 +2030,16 @@
      "bill": "SB 5104, HB 1115",
      "summary": "Limits the profits of investor-owned gas and electric companies and expands help with bills. Requested by the attorney general.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-18",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5104&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5104&Year=2027",
+     "track": [
+      "2027-28/5104",
+      "2027-28/1115"
+     ],
+     "companions": true,
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=1115&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -1706,9 +2047,14 @@
      "bill": "SB 5010",
      "summary": "Ends the state’s sales tax exemptions for data centers.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-07",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5010&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5010&Year=2027",
+     "track": [
+      "2027-28/5010"
+     ],
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=5010&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -1716,9 +2062,14 @@
      "bill": "SB 5004",
      "summary": "Adds protections for minors who use AI companion chatbots.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-07",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5004&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5004&Year=2027",
+     "track": [
+      "2027-28/5004"
+     ],
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=5004&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
@@ -1726,9 +2077,14 @@
      "bill": "HB 1097",
      "summary": "Protects manufactured home residents during foreclosures, home sales and lease transfers. Requested by the attorney general.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-16",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=1097&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=1097&Year=2027",
+     "track": [
+      "2027-28/1097"
+     ],
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=1097&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
@@ -1736,9 +2092,14 @@
      "bill": "SB 5013",
      "summary": "A pilot grant program for mobile voter registration services for high school seniors.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-07",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5013&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5013&Year=2027",
+     "track": [
+      "2027-28/5013"
+     ],
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=5013&Year=2027",
+     "checked": "2026-12-22"
     },
     {
      "issue": "healthcare",
@@ -1746,9 +2107,14 @@
      "bill": "SB 5007",
      "summary": "Public colleges would have to provide access to medication abortion.",
      "status": "Filed for 2027",
-     "date": "2026-12",
+     "date": "2026-12-07",
      "source": "Washington State Legislature",
-     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027"
+     "url": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027",
+     "track": [
+      "2027-28/5007"
+     ],
+     "official": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027",
+     "checked": "2026-12-22"
     }
    ],
    "completed": [
@@ -1941,6 +2307,33 @@
      "date": "2026",
      "source": "WABE",
      "url": "https://www.wabe.org/2026billtracker/"
+    },
+    {
+     "issue": "affordability",
+     "title": "Income tax rebates",
+     "bill": "HB 1000",
+     "summary": "Sends one-time rebates of up to $250 per person, or $500 per couple.",
+     "date": "2026-03-20",
+     "source": "Governor’s office",
+     "url": "https://gov.georgia.gov/press-releases/2026-03-20/gov-kemp-signs-major-tax-relief-bills-hardworking-georgians"
+    },
+    {
+     "issue": "housing",
+     "title": "Limit on homeowners’ property tax increases",
+     "bill": "SB 33",
+     "summary": "Holds yearly increases in a home’s taxable value to inflation, with no local opt-out.",
+     "date": "2026-05-11",
+     "source": "Rough Draft Atlanta",
+     "url": "https://roughdraftatlanta.com/2026/05/11/kemp-signs-tax-relief-laws/"
+    },
+    {
+     "issue": "social-services",
+     "title": "$50 million to address homelessness",
+     "bill": "HB 973",
+     "summary": "The amended budget sends money to communities for homelessness, including among veterans.",
+     "date": "2026-03-03",
+     "source": "Governor’s office",
+     "url": "https://gov.georgia.gov/press-releases/2026-03-03/gov-kemp-signs-amended-budget-provide-tax-relief-fund-georgia-dreams"
     }
    ],
    "note": "Passed by a Republican legislature and signed by Republican Gov. Brian Kemp, before Democrats take office in January 2027.",
