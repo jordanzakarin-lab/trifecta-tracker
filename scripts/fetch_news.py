@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import NAMES, acted, by_official, democracy_policy, health_policy, housing_policy, involved, leads, money, same_subject, tech_policy, weights, words
+from officials import NAMES, acted, affordability_policy, by_official, democracy_policy, health_policy, housing_policy, involved, leads, money, same_subject, tech_policy, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -123,7 +123,7 @@ def sort_story(it, st, must, loose=False):
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
     if not (opinion or money(title, summary, st["code"], st["local"]) or (involved if loose else acted)(title, summary, st["code"], st["local"])):
-        for cat, about in (("healthcare", health_policy), ("housing", housing_policy), ("tech", tech_policy), ("democracy", democracy_policy)):
+        for cat, about in (("healthcare", health_policy), ("housing", housing_policy), ("tech", tech_policy), ("democracy", democracy_policy), ("affordability", affordability_policy)):
             if loose and about(title, summary, st["code"], st["local"]) and cat in classify(title, summary, tags):
                 return [cat]
         return []

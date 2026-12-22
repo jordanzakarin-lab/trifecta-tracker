@@ -148,18 +148,26 @@ DEMOCRACY_POLICY = re.compile(r"(?i)\b(?:laws?|legislature|legislat\w+|lawmakers
                               r"city officials|state officials|ordinance|policy|policies|ballot|voters|advocacy groups|courts? ruling)\b")
 NOT_POLICY_NEWS = re.compile(r"(?i)\b(?:commentary|opinion|op-ed|sponsored|top (?:5|five|10|ten)|best of|favorite|mistake|how to|what to (?:know|do)|tips|podcast|video:?|photos|quiz|awards?|names? new|donat\w+|gifts?|holidays?|books?|toys?|(?:year|years) in|the year|archives|"
                             r"sentenced|guilty|arrest\w*|charged|shot|killed|killing|murder\w*|fraud investigation|trump\S*|white house|americans|nation(?:al|wide|['’]s)?|u\.s\.|us|(?:most|some|more|many) states|states? attorneys|studies|study|interview|first look|survival guide|lockdown|agenda|priorities|supreme court|google|openai|nvidia|meta|forecast\w*|stocks?|startups?|racist|newsletter|roundup|morning|obituary|dies|died|remember\w*|"
-                            r"visit|playlist|film|students|teens|churches|faith|rally|protest\w*|vigil|clergy|ap (?:analysis|finds)|takeaways|census)\b")
+                            r"visit|playlist|film|students|teens|churches|faith|rally|protest\w*|vigil|clergy|ap (?:analysis|finds)|takeaways|census|business owners|won the|wins)\b")
 
 
 def news_policy(topic, marker):
     """Build a housing_policy() for another subject."""
     def test(title, summary, state, local):
-        if not topic.search(title) or not marker.search(f"{title}. {summary}") or NOT_POLICY_NEWS.search(title) or FEDERAL.search(title) or re.search(r"(?i)\b(?:recounts?|midterms?|polls?|candidates?|endorse\w*|q&a|explained|roundup)\b", title):
+        named = re.search(rf"(?<!\w)(?:{NAMES.get(state, 'zzz')})(?!\w)", title)  # a governor's answer to Trump is state news
+        if not topic.search(title) or not marker.search(f"{title}. {summary}") or NOT_POLICY_NEWS.search(re.sub(r"(?i)trump\S*", "", title) if named else title) or FEDERAL.search(title) or re.search(r"(?i)\b(?:recounts?|midterms?|polls?|candidates?|endorse\w*|q&a|explained|roundup)\b", title):
             return False
         return bool(re.search(rf"(?<!\w)(?:{re.sub(COMPANIES, '', local)}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", f"{title}. {summary}"))
     return test
 
 
+COST_TOPIC = re.compile(r"(?i)\b(?:affordab\w+|cost of living|(?:utility|electric\w*|energy|heating|water|gas|sewer|power) (?:bills?|rates?|costs?|prices?|assistance|shutoffs?)|rate (?:hikes?|increases?|cases?)|ratepayers?|electricity|minimum wage|paid (?:family |sick |medical )*leave|price goug\w+|junk fees?|"
+                        r"child ?care|day ?cares?|pre-?k|preschools?|snap|food (?:stamps|assistance|insecurity|aid|banks?)|(?:school|free) (?:meals?|lunch(?:es)?|breakfasts?)|tuition|free (?:community )?college|student (?:loans?|debt)|(?:property|income|sales|gas|millionaires?) tax(?:es)?|tax (?:relief|cuts?|credits?|hikes?|rebates?|bills?)|"
+                        r"(?:public|mass) trans(?:it|portation)|transit|mbta|septa|(?:bus|train|rail|subway|ferry) (?:service|fares?|lines?|routes?|riders?)|fares?|tolls?|(?:public )?libraries|public (?:schools?|parks?|works)|school (?:funding|budgets?|closures?)|drinking water|(?:state|city|town|county|school) budgets?|budget (?:gap|deficit|shortfall|cuts?)|"
+                        r"unemployment (?:benefits|insurance)|(?:auto|car|home|property) insurance|insurance (?:rates?|premiums?)|municipal grocery|grocery stores?|pricing change|wealth tax|tax on|infrastructure|school tax credit)\b")
+COST_POLICY = re.compile(r"(?i)\b(?:laws?|legislat\w+|lawmakers?|bills? (?:would|to)|gov|governor|mayor|council\w*|commission\w*|supervisors|officials|regulators?|public utilit\w+|(?:state|city|town|county|school|transit) (?:budget|board|funding|program|agency|department|leaders|officials|aid)|"
+                         r"school districts?|voters (?:approved|rejected)|override|ballot|subsid\w+|department of|attorney general|taxpayers?|mbta|septa|authority|federal (?:cuts|funding|aid)|municipal|nv energy|utility)\b")
+affordability_policy = news_policy(COST_TOPIC, COST_POLICY)
 tech_policy = news_policy(TECH_TOPIC, TECH_POLICY)
 democracy_policy = news_policy(DEMOCRACY_TOPIC, DEMOCRACY_POLICY)
 

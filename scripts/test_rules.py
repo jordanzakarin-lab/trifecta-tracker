@@ -149,6 +149,8 @@ class Bills(unittest.TestCase):
             it = dict(title=title, summary=summary, tags="", url="https://x.org/a")
             return sort_story(it, dict(STATES[state], code=state), None) or sort_story(it, dict(STATES[state], code=state), None, loose=True)
         for state, cat, title, summary in [
+            ("CT", "affordability", "PURA rejects $25 million CT Water Company rate hike", "Connecticut regulators turned it down."),
+            ("NV", "affordability", "RTC to raise fares to fund service in Southern Nevada; opponents push for other revenue sources", "The commission voted."),
             ("WI", "tech", "Wisconsin unemployment portal offline; state cites maintenance amid cyberattack report", ""),
             ("PA", "tech", "Judge pauses construction of controversial PAX-1 data center", "A Cumberland County judge ordered a temporary pause."),
             ("MA", "democracy", "Michlewitz announces run for Mass. House Speaker, says he has votes to clinch the role", ""),
@@ -157,6 +159,9 @@ class Bills(unittest.TestCase):
         for state, title, summary in [
             ("WI", "Beloit tip leads to 5 arrests in multi-state Amazon fraud investigation", "Wisconsin police departments helped."),
             ("MA", "Google to allow schools to opt out of its AI features", "Massachusetts school districts may opt out."),
+            ("GA", "US Senate clears 5-year farm bill with delay to SNAP funding changes", "Georgia lawmakers had asked for the delay."),
+            ("MN", "When do Twin Cities grocery stores close on Christmas Eve 2026?", "Minnesota state law."),
+            ("PA", "Mechanicsburg business owners unsure about consequences for proposed minimum wage increase", "Pennsylvania lawmakers may act."),
             ("NM", "New Mexico ranching industry shares priorities for upcoming legislative session", "")]:
             self.assertEqual(sort(state, title, summary), [], title)
 
