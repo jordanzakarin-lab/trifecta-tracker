@@ -1199,15 +1199,13 @@
    {
     "name": "The Columbian",
     "url": "https://www.columbian.com/"
+   },
+   {
+    "name": "The Seattle Times",
+    "url": "https://www.seattletimes.com/seattle-news/politics/"
    }
   ],
   "sources": [
-   {
-    "name": "The Seattle Times",
-    "url": "https://www.seattletimes.com/seattle-news/politics/",
-    "feed": "https://www.seattletimes.com/seattle-news/politics/feed/",
-    "paged": true
-   },
    {
     "name": "Washington State Standard",
     "url": "https://washingtonstatestandard.com/",
@@ -1429,6 +1427,10 @@
    {
     "name": "WRAL",
     "url": "https://www.wral.com/"
+   },
+   {
+    "name": "The Charlotte Ledger",
+    "url": "https://charlotteledger.substack.com/"
    }
   ],
   "sources": [
@@ -1505,11 +1507,6 @@
     "name": "CityView",
     "url": "https://www.cityviewnc.com/",
     "feed": "https://www.cityviewnc.com/feed/"
-   },
-   {
-    "name": "The Charlotte Ledger",
-    "url": "https://charlotteledger.substack.com/",
-    "feed": "https://charlotteledger.substack.com/feed"
    }
   ]
  },

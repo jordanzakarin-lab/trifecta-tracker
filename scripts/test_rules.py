@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-from fetch_news import one_per_subject, pick, sort_story
+from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking
 from update_bills import STATES as STATE_READERS, combine, legiscan, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
@@ -113,6 +113,18 @@ class Rules(unittest.TestCase):
 
 
 class Bills(unittest.TestCase):
+    def test_refusals(self):
+        no, n = "HTTPError: HTTP Error 403: Forbidden", {}
+        for _ in range(3):
+            n = refusals(n, [("WA", "A", no), ("WA", "B", "HTTPError: HTTP Error 429: Too Many Requests"), ("WA", "C", None)])
+        self.assertEqual(n, {"WA A": 3})
+        self.assertEqual(refusals({"WA A": 2}, [("WA", "A", None)]), {})
+        self.assertEqual(refusals({"WA A": 2}, [("WA", "A", "TimeoutError: x")]), {"WA A": 2})
+        n = refusals({}, [("WA", "B", "robots.txt disallows")])
+        st = {"WA": {"sources": [{"name": x, "url": x, "feed": x} for x in "AB"], "also": []}}
+        self.assertEqual(stop_checking(st, n), ["WA B"])
+        self.assertEqual(([x["name"] for x in st["WA"]["sources"]], st["WA"]["also"]), (["A"], [{"name": "B", "url": "B"}]))
+
     def test_bills(self):
         bills = json.loads((Path(__file__).resolve().parent.parent / "data/bills.json").read_text())
         self.assertRegex(bills["checked"], r"^\d{4}-\d\d-\d\d$")

@@ -11,6 +11,7 @@ import concurrent.futures as cf
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -31,6 +32,7 @@ PREFER_DAYS = 7  # older or looser matches only fill a section up to...
 FILL_TO = 5      # ...this many stories
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
+REFUSALS = 3      # updates in a row an outlet may refuse before we stop checking it
 US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
              "Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada "
              "New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island "
@@ -146,6 +148,31 @@ def read_source(job):
     return code, src["name"], [dict(i, outlet=src["name"]) for i in out], note
 
 
+def refusals(before, results):
+    """Count refusals in a row for each outlet: {"WA The Seattle Times": 2}.  A robots.txt "no" is final at once."""
+    out = {}
+    for code, name, note in results:
+        k, note = f"{code} {name}", note or ""
+        if note.startswith("robots.txt"):
+            out[k] = REFUSALS
+        elif re.search(r"HTTP Error (?:401|402|403|451)\b", note):
+            out[k] = before.get(k, 0) + 1
+        elif note and k in before:  # some other trouble says nothing either way
+            out[k] = before[k]
+    return out
+
+
+def stop_checking(states, refused):
+    """Move outlets that keep refusing from "sources" to the "Read directly" links; return their names."""
+    gone = []
+    for code, st in states.items():
+        for src in [x for x in st["sources"] if refused.get(f"{code} {x['name']}", 0) >= REFUSALS]:
+            st["sources"].remove(src)
+            st["also"].append({"name": src["name"], "url": src["url"]})
+            gone.append(f"{code} {src['name']}")
+    return gone
+
+
 def one_per_subject(found, states):
     """Keep one story per subject in each state: the newest whose headline shows the official acting."""
     out = []
@@ -196,7 +223,7 @@ def main():
     path = DATA / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {"stories": []}
 
-    failed = {}
+    failed, results, refused = {}, [], old.get("refused", {})
     pool = {}  # (state, url) -> raw story
     for s in old["stories"]:
         if s["state"] in states:
@@ -208,6 +235,7 @@ def main():
         jobs = [(c, st, src, args.backfill) for c, st in states.items() for src in st["sources"]]
         with cf.ThreadPoolExecutor(32) as ex:
             for code, name, items, note in ex.map(read_source, jobs):
+                results.append((code, name, note))
                 if note:
                     failed.setdefault(code, []).append(name)
                     print(f"  ! {code} {name}: {note}", file=sys.stderr)
@@ -215,6 +243,14 @@ def main():
                     pool[code, i["url"]] = dict(i, state=code)
         if len(failed) and sum(map(len, failed.values())) > len(jobs) / 2:
             sys.exit("More than half the feeds failed; leaving news.json unchanged.")
+        if os.environ.get("GITHUB_ACTIONS"):  # only the site's own updates count
+            refused = refusals(refused, results)
+            listing = json.loads((DATA / "states.json").read_text())
+            gone = stop_checking(listing, refused)
+            if gone:
+                (DATA / "states.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1) + "\n")
+                print("No longer checking (automated reading refused): " + ", ".join(gone))
+                refused = {k: n for k, n in refused.items() if k not in gone}
 
     # The same headline in several states is wire copy, not state news.
     seen_in = {}
@@ -248,7 +284,7 @@ def main():
                             date=s["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), summary=text, **({"loose": True} if s["loose"] else {})))
 
     updated = old.get("updated") if args.reclassify else now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    head = json.dumps({"updated": updated, "failed": failed}, ensure_ascii=False)[:-1]
+    head = json.dumps({"updated": updated, "failed": failed, "refused": refused}, ensure_ascii=False)[:-1]
     path.write_text(head + ', "stories": [\n' + ",\n".join(json.dumps(s, ensure_ascii=False) for s in out) + "\n]}\n")
     print(f"{len(stories)} stories from {len({s['outlet'] for s in stories})} outlets")
     print("      " + "".join(f"{c[:10]:>12}" for c in CATEGORIES))
