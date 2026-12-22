@@ -1,0 +1,1254 @@
+{
+ "AZ": {
+  "note": "Passed by a Republican legislature and signed by Democratic Gov. Katie Hobbs.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Physician assistants can practice across state lines",
+    "bill": "HB 2190",
+    "summary": "Joins an interstate licensing compact, so physician assistants licensed in other member states can work in Arizona.",
+    "date": "2026-02",
+    "source": "Governor’s office",
+    "url": "https://azgovernor.gov/office-arizona-governor/news/2026/02/governor-katie-hobbs-legislative-action-update-2-20-2026"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Earlier primary elections",
+    "bill": "HB 2022",
+    "summary": "Moves the state primary to the second-to-last Tuesday in July.",
+    "date": "2026-02-06",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/08/18/arizona-gov-katie-hobbs-vetoed-48-of-election-bills-passed-in-2026-session/"
+   },
+   {
+    "issue": "affordability",
+    "title": "State budget with $1.4 billion in tax cuts",
+    "summary": "Raises the standard deduction and matches state taxes to the new federal breaks for tips, overtime and seniors.",
+    "date": "2026-06-13",
+    "source": "Arizona Mirror",
+    "url": "https://azmirror.com/2026/06/13/hobbs-signs-18-3b-arizona-budget-calling-trump-conforming-tax-cuts-a-historic-win/"
+   },
+   {
+    "issue": "ai",
+    "title": "Three-year pause on new data center tax breaks",
+    "summary": "The state budget stops new sales tax incentives for data centers for three years.",
+    "date": "2026-06-13",
+    "source": "Arizona Capitol Times",
+    "url": "https://azcapitoltimes.com/news/2026/06/13/hobbs-signs-18-3-billion-bipartisan-budget/"
+   },
+   {
+    "issue": "housing",
+    "title": "New way to pay for housing infrastructure",
+    "summary": "Creates a state district that can finance roads and pipes for new homes with bonds, so the cost is paid over time and not added to the price up front.",
+    "date": "2026-06",
+    "source": "KJZZ",
+    "url": "https://www.kjzz.org/politics/2026-06-12/hobbs-signs-bill-that-she-and-lawmakers-say-will-increase-arizona-affordable-housing-supply"
+   }
+  ]
+ },
+ "CA": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Nine reproductive care laws",
+    "bill": "AB 2540, AB 1973 and others",
+    "summary": "Offers medication abortion at community college health centers and lets more qualified clinicians perform abortions.",
+    "date": "2026-09-27",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/09/27/governor-newsom-signs-new-laws-expanding-californias-nation-leading-reproductive-freedom-and-care/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Limits on seizing voter rolls and voting machines",
+    "bill": "SB 73",
+    "summary": "Bars law enforcement from accessing or taking voter rolls and voting technology without authorization.",
+    "date": "2026-05-27",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/05/27/governor-newsom-signs-legislation-to-further-protect-california-elections-from-interference-and-intimidation/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Plug-in solar for renters and homeowners",
+    "bill": "SB 868",
+    "summary": "Allows small solar panels that plug into an outlet, part of a package on solar power.",
+    "date": "2026-09-30",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/09/30/governor-gavin-newsom-signs-landmark-solar-package-to-unleash-more-clean-energy-in-california/"
+   },
+   {
+    "issue": "ai",
+    "title": "Chatbot safety rules for children",
+    "bill": "SB 1119",
+    "summary": "Known as Adam’s Law. Sets safety rules for companion chatbots used by children.",
+    "date": "2026-09-10",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/"
+   },
+   {
+    "issue": "ai",
+    "title": "Seven data center laws",
+    "bill": "SB 1168, SB 886, SB 887, AB 2383 and others",
+    "summary": "Shifts grid costs from households to data centers, requires water-use disclosure and ends blanket environmental exemptions.",
+    "date": "2026-09",
+    "source": "CalMatters",
+    "url": "https://calmatters.org/economy/technology/2026/09/new-california-laws-data-centers/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Permanent Farm to School program",
+    "bill": "SB 172",
+    "summary": "Gives lasting funding to the program that brings California-grown food into school meals.",
+    "date": "2026-07-13",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/07/13/governor-newsom-signs-legislation-securing-permanent-funding-for-nation-leading-farm-to-school-program-championed-by-first-partner/"
+   },
+   {
+    "issue": "housing",
+    "title": "Missing Middle Townhome Ownership Act",
+    "bill": "AB 1751",
+    "summary": "Part of a housing package that also covers factory-built homes and recovery housing.",
+    "date": "2026-09-29",
+    "source": "Governor’s office",
+    "url": "https://www.gov.ca.gov/2026/09/29/governor-newsom-signs-housing-legislation-cementing-californias-record-progress-to-reduce-unsheltered-homelessness-and-build-more-homes/"
+   }
+  ]
+ },
+ "CO": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "State-level vaccine guidance and access",
+    "bill": "SB26-032",
+    "summary": "Lets the state rely on medical groups for vaccine guidance, buy vaccines itself if federal money ends, and have pharmacists prescribe them.",
+    "date": "2026-03",
+    "source": "Colorado Newsline",
+    "url": "https://coloradonewsline.com/2026/05/14/federal-overreach-colorado-bills/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Longer ballot drop box window",
+    "bill": "HB26-1113",
+    "summary": "Opens drop boxes 22 days before an election, up from 15, and expands voting information on college campuses.",
+    "date": "2026",
+    "source": "Colorado General Assembly",
+    "url": "https://leg.colorado.gov/bills/HB26-1113"
+   },
+   {
+    "issue": "affordability",
+    "title": "Grants for hail-resistant roofs",
+    "bill": "SB26-155",
+    "summary": "Helps homeowners pay for stronger roofs, with the aim of lowering home insurance costs.",
+    "date": "2026-06-04",
+    "source": "Insurance Journal",
+    "url": "https://www.insurancejournal.com/news/west/2026/06/05/872657.htm"
+   },
+   {
+    "issue": "ai",
+    "title": "Chatbot limits for minors",
+    "bill": "HB26-1263",
+    "summary": "Chatbots must tell minors they are not human, and can’t use rewards to keep them engaged.",
+    "date": "2026-05",
+    "source": "The Gazette",
+    "url": "https://gazette.com/2026/05/30/governor-signs-new-regulations-on-ai-chatbots-for-minors/"
+   },
+   {
+    "issue": "ai",
+    "title": "Rewrite of the state’s 2024 AI law",
+    "bill": "SB26-189",
+    "summary": "Replaces broader anti-discrimination duties with lighter rules for automated decisions.",
+    "date": "2026-05-14",
+    "source": "Holland & Knight",
+    "url": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189"
+   },
+   {
+    "issue": "social-services",
+    "title": "New system for running SNAP and Medicaid",
+    "bill": "HB26-1429",
+    "summary": "Changes how counties and the state share the work of running SNAP, Medicaid and other aid, phased in through 2028.",
+    "date": "2026-06-04",
+    "source": "Jefferson County",
+    "url": "https://www.jeffco.us/DocumentCenter/View/59261/Fact-Sheets---Federal-and-State-Changes---POP-PDF"
+   },
+   {
+    "issue": "housing",
+    "title": "HOME Act",
+    "bill": "HB26-1001",
+    "summary": "Lets schools, colleges, transit agencies, housing authorities and some nonprofits build homes on their land whatever the zoning, starting in 2028.",
+    "date": "2026-03-25",
+    "source": "The Colorado Sun",
+    "url": "https://coloradosun.com/2026/03/26/colorado-home-act-housing-bill-signed/"
+   }
+  ]
+ },
+ "CT": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Limits on private equity in hospitals",
+    "bill": "SB 196",
+    "summary": "Bans hospital sale-leaseback deals and requires hospitals to attest that private equity does not control them.",
+    "date": "2026-05-27",
+    "source": "Fierce Healthcare",
+    "url": "https://www.fiercehealthcare.com/providers/new-connecticut-private-equity-law-bans-hospital-sale-leasebacks"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Absentee voting for all",
+    "bill": "HB 5001",
+    "summary": "Opens absentee voting to every voter and changes how elections are run.",
+    "date": "2026-05-15",
+    "source": "Governor’s office",
+    "url": "https://portal.ct.gov/governor/-/media/office-of-the-governor/bill-notifications/2026/bill-notification-2026-8.pdf"
+   },
+   {
+    "issue": "affordability",
+    "title": "State budget",
+    "bill": "SB 1",
+    "summary": "Puts $300 million into an early childhood endowment, sends more than $100 million to towns and funds free bus passes.",
+    "date": "2026-05-26",
+    "source": "Stateside",
+    "url": "https://www.stateside.com/blog/2026-connecticut-legislative-session-wrap"
+   },
+   {
+    "issue": "ai",
+    "title": "Online safety and AI law",
+    "bill": "SB 5",
+    "summary": "Requires chatbots to respond to signs of self-harm, and covers AI in hiring and social media for minors.",
+    "date": "2026-05-27",
+    "source": "Governor’s office",
+    "url": "https://portal.ct.gov/governor/news/press-releases/2026/06-2026/governor-lamont-signs-legislation-establishing-youth-online-safety-protections"
+   },
+   {
+    "issue": "social-services",
+    "title": "Federal Cuts Response Fund",
+    "bill": "SB 83",
+    "summary": "Sets aside $330.8 million to respond to federal cuts to safety-net programs.",
+    "date": "2026-02-09",
+    "source": "Stateside",
+    "url": "https://www.stateside.com/blog/2026-connecticut-legislative-session-wrap"
+   }
+  ]
+ },
+ "DE": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Health care affordability package",
+    "bill": "SB 1, SB 13, SB 313",
+    "summary": "Phases in caps on hospital prices, makes hospital care free below 300% of the poverty line, and pauses for-profit control of hospitals for two years.",
+    "date": "2026-07",
+    "source": "Governor’s office",
+    "url": "https://news.delaware.gov/2026/07/21/governor-meyer-signs-landmark-health-care-affordability-package-to-lower-costs-and-protect-patients/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "State voting rights act",
+    "bill": "HB 444",
+    "summary": "Writes voting rights protections into state law.",
+    "date": "2026-08-06",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/09/01/delaware-enacts-eight-election-related-bills-and-advances-five-amendments-in-2026-session/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Limits on what utilities can charge customers",
+    "bill": "SB 326",
+    "summary": "Restricts the costs that utilities can pass on through power bills.",
+    "date": "2026-08-26",
+    "source": "Governor’s office",
+    "url": "https://news.delaware.gov/2026/08/26/governor-matt-meyer-signs-energy-consumer-protection-legislation/"
+   },
+   {
+    "issue": "ai",
+    "title": "Data center power rules",
+    "bill": "HB 233, HB 445, HB 310",
+    "summary": "Puts data centers in their own rate class, has them bring their own power, and ends job tax credits for them.",
+    "date": "2026-08-26",
+    "source": "Governor’s office",
+    "url": "https://news.delaware.gov/2026/08/26/governor-matt-meyer-signs-energy-consumer-protection-legislation/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Farm to Community program",
+    "bill": "SB 53",
+    "summary": "Expands access to healthy food grown by Delaware farmers.",
+    "date": "2026-09-16",
+    "source": "Governor’s office",
+    "url": "https://news.delaware.gov/2026/09/16/governor-meyer-signs-bipartisan-legislation-supporting-delaware-farmers-expanding-access-to-healthy-local-food/"
+   },
+   {
+    "issue": "housing",
+    "title": "Housing for Every Delawarean Act",
+    "bill": "SB 23",
+    "summary": "Towns with more than 2,000 people must plan for 20% of housing to be affordable.",
+    "date": "2026-07-13",
+    "source": "Governor’s office",
+    "url": "https://news.delaware.gov/2026/10/07/meyer-signs-housing-for-every-delawarean-act-road-de-act-aimed-at-lowering-housing-costs-and-speeding-up-permitting/"
+   }
+  ]
+ },
+ "HI": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Medical debt relief",
+    "bill": "SB 3025",
+    "summary": "Relieves medical debt for up to 50,000 residents.",
+    "date": "2026-07-10",
+    "source": "Governor’s office",
+    "url": "https://governor.hawaii.gov/featured/gov-green-signs-legislation-to-expand-access-to-healthcare-and-relieve-medical-debt/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Automatic voter registration",
+    "bill": "SB 2239",
+    "summary": "Registers people to vote when they get a license or state ID, unless they decline.",
+    "date": "2026-05-29",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/07/19/hawaii-enacts-seven-election-bills-in-2026-session-including-prohibition-on-corporate-political-activity/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "No corporate spending in elections",
+    "bill": "SB 2471",
+    "summary": "Redefines corporate powers so corporations can’t spend on elections or ballot measures.",
+    "date": "2026-05-14",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/07/19/hawaii-enacts-seven-election-bills-in-2026-session-including-prohibition-on-corporate-political-activity/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Income tax relief kept for most residents",
+    "bill": "SB 3125",
+    "summary": "Changes the tax code while keeping most of the income tax cuts passed earlier.",
+    "date": "2026-05",
+    "source": "Governor’s office",
+    "url": "https://governor.hawaii.gov/newsroom/office-of-the-governor-news-release-governor-green-signs-bills-to-strengthen-and-protect-essential-public-services/"
+   },
+   {
+    "issue": "ai",
+    "title": "Rules for AI companions and deepfakes",
+    "bill": "SB 3001, HB 2137",
+    "summary": "Sets rules for AI companion chatbots and protections against deepfakes.",
+    "date": "2026-07",
+    "source": "Governor’s office",
+    "url": "https://governor.hawaii.gov/newsroom/office-of-the-governor-news-release-gov-green-signs-legislation-to-support-kupuna-care-and-strengthen-ai-protection/"
+   },
+   {
+    "issue": "social-services",
+    "title": "State backup for food and health benefits",
+    "bill": "HB 2310",
+    "summary": "Provides emergency food aid if federal SNAP benefits fall short, along with help with health coverage.",
+    "date": "2026-05",
+    "source": "Governor’s office",
+    "url": "https://governor.hawaii.gov/newsroom/office-of-the-governor-news-release-governor-green-signs-bills-to-strengthen-and-protect-essential-public-services/"
+   },
+   {
+    "issue": "housing",
+    "title": "99-year leasehold homes",
+    "bill": "SB 2061",
+    "summary": "Strengthens a program for owner-occupied condos on public land. At least 60% must be affordable.",
+    "date": "2026-06",
+    "source": "Maui Now",
+    "url": "https://mauinow.com/2026/06/23/gov-green-signs-housing-legislation-into-law/"
+   }
+  ]
+ },
+ "IL": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Reproductive Health Records Privacy Act",
+    "summary": "Keeps abortion records from being shared with other states.",
+    "date": "2026-06-24",
+    "source": "Capitol News Illinois",
+    "url": "https://capitolnewsillinois.com/news/pritzker-signs-bill-protecting-medical-records-for-abortion-patients-in-illinois/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Voter registration in high schools",
+    "bill": "HB 4339",
+    "summary": "School districts must give graduating students who are eligible the chance to register to vote.",
+    "date": "2026-07-10",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/07/30/illinois-lawmakers-require-school-districts-to-provide-voter-registration-opportunities-and-move-rcv-task-force-dates-in-2026-session/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Curbs on car insurance rate hikes",
+    "bill": "SB 714",
+    "summary": "Lets drivers challenge sudden increases and requires 30 days’ notice before a rise of more than 10%.",
+    "date": "2026-08",
+    "source": "ABC7 Chicago",
+    "url": "https://abc7chicago.com/post/illinois-governor-jb-pritzker-signs-bill-law-allowing-motorists-challenge-car-insurance-rate-hikes/19624689/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Wider utility bill discounts",
+    "bill": "HB 4456",
+    "summary": "Opens discounts to households earning up to 300% of the poverty line.",
+    "date": "2026-07-09",
+    "source": "Capitol News Illinois",
+    "url": "https://capitolnewsillinois.com/news/pritzker-signs-legislation-for-energy-bill-transparency-utility-discount-program/"
+   },
+   {
+    "issue": "ai",
+    "title": "Artificial Intelligence Safety Measures Act",
+    "bill": "SB 315",
+    "summary": "Requires yearly outside audits of the largest AI models, with fines up to $3 million.",
+    "date": "2026-07-06",
+    "source": "Capitol News Illinois",
+    "url": "https://capitolnewsillinois.com/news/pritzker-signs-landmark-ai-regulation-bill-that-aims-to-mitigate-risks/"
+   }
+  ]
+ },
+ "ME": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Medical debt protections",
+    "summary": "Bans debt collectors from putting liens on homes or garnishing wages over medical debt.",
+    "date": "2026-04",
+    "source": "WMTW",
+    "url": "https://www.wmtw.com/article/new-laws-take-effect-wednesday/73287251"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "More disclosure of party spending",
+    "bill": "LD 2000",
+    "summary": "Requires more reporting of what party committees spend on elections.",
+    "date": "2026-04-03",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/05/13/maine-updates-campaign-finance-laws-passes-one-other-election-related-bill-in-2026/"
+   },
+   {
+    "issue": "affordability",
+    "title": "$300 checks and free community college",
+    "summary": "The budget sends checks to about 514,000 people, makes free community college permanent and adds a 2% tax on income over $1 million.",
+    "date": "2026-04",
+    "source": "Governor’s office",
+    "url": "https://www.maine.gov/governor/mills/news/new-laws-signed-governor-mills-take-effect-tomorrow-2026-07-28"
+   },
+   {
+    "issue": "ai",
+    "title": "Labels on AI political ads",
+    "bill": "LD 517",
+    "summary": "Campaigns must disclose when an ad was made with AI.",
+    "date": "2026-03",
+    "source": "Portland Press Herald",
+    "url": "https://www.pressherald.com/2026/04/15/the-bills-that-maine-lawmakers-passed-and-didnt-pass-this-year/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Local food for low-income residents",
+    "bill": "LD 468",
+    "summary": "Provides $500,000 to help people with low incomes buy food from local farms.",
+    "date": "2026",
+    "source": "Governor’s office",
+    "url": "https://www.maine.gov/governor/mills/news/new-laws-signed-governor-mills-take-effect-tomorrow-2026-07-28"
+   },
+   {
+    "issue": "housing",
+    "title": "More borrowing for affordable homes",
+    "summary": "Raises MaineHousing’s bond limit to $4 billion and lets owners finance manufactured and tiny homes like other real estate.",
+    "date": "2026",
+    "source": "Maine Morning Star",
+    "url": "https://mainemorningstar.com/2026/05/06/all-the-ways-big-and-little-maine-lawmakers-tried-to-alleviate-the-housing-crisis-this-session/"
+   }
+  ]
+ },
+ "MD": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Vax Act",
+    "bill": "HB 637, SB 385",
+    "summary": "Protects access to recommended vaccines under state law.",
+    "date": "2026-04-14",
+    "source": "Maryland Matters",
+    "url": "https://marylandmatters.org/2026/04/15/maryland-leaders-tout-highly-productive-session-at-first-bill-signing-after-sine-die/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Voting Rights Act of 2026",
+    "bill": "SB 255",
+    "summary": "Bans county and city election systems that dilute the votes of protected groups.",
+    "date": "2026-04-28",
+    "source": "Governor’s office",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-signs-legislation-protect-marylanders-pocketbooks-grocery-stores-safeguard-voting"
+   },
+   {
+    "issue": "affordability",
+    "title": "Utility RELIEF Act",
+    "summary": "Aims to lower power bills, partly by pausing rate increases based on forecasted spending for a year.",
+    "date": "2026-05-12",
+    "source": "Maryland Matters",
+    "url": "https://marylandmatters.org/2026/05/12/moore-signs-utility-relief-act/"
+   },
+   {
+    "issue": "ai",
+    "title": "Ban on personalized grocery prices",
+    "bill": "HB 895",
+    "summary": "Grocers and delivery apps can’t use shoppers’ personal data to set higher prices.",
+    "date": "2026-04-28",
+    "source": "Governor’s office",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-signs-legislation-protect-marylanders-pocketbooks-grocery-stores-safeguard-voting"
+   },
+   {
+    "issue": "social-services",
+    "title": "Child care scholarships for families most in need",
+    "bill": "HB 849",
+    "summary": "Homeless children and families on cash assistance skip enrollment freezes.",
+    "date": "2026-05-26",
+    "source": "Governor’s office",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-signs-legislation-expand-housing-access-and-strengthen-education-during-final-bill"
+   },
+   {
+    "issue": "housing",
+    "title": "Transit and housing laws",
+    "bill": "HB 894, HB 548",
+    "summary": "Opens at least 300 acres near stations to more than 7,000 homes, and locks in the rules once a project applies.",
+    "date": "2026-05-26",
+    "source": "Governor’s office",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-signs-legislation-expand-housing-access-and-strengthen-education-during-final-bill"
+   }
+  ]
+ },
+ "MA": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Abortion access after 24 weeks",
+    "bill": "H 5595",
+    "summary": "Leaves the decision on abortions after 24 weeks to a physician’s professional judgment.",
+    "date": "2026-08-10",
+    "source": "WBUR",
+    "url": "https://www.wbur.org/news/2026/08/11/gov-healey-abortion-24-weeks-massachusetts-law"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Grants for voter registration",
+    "bill": "H 5555",
+    "summary": "The state budget lets the secretary of state fund community groups that register and educate voters.",
+    "date": "2026-07-09",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/08/18/massachusetts-enacts-budget-bill-allowing-election-grants-in-2026-session/"
+   },
+   {
+    "issue": "affordability",
+    "title": "$63.4 billion state budget",
+    "bill": "H 5555",
+    "summary": "Adds no new taxes or fees and keeps community college free.",
+    "date": "2026-07-09",
+    "source": "MassBudget",
+    "url": "https://massbudget.org/2026/07/21/massbudget-in-depth-analysis-of-fy-2027-gaa/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Free school meals continue",
+    "bill": "H 5555",
+    "summary": "The budget keeps paying for free meals for students and for child care grants.",
+    "date": "2026-07-09",
+    "source": "MassBudget",
+    "url": "https://massbudget.org/2026/07/21/massbudget-in-depth-analysis-of-fy-2027-gaa/"
+   },
+   {
+    "issue": "housing",
+    "title": "$1.21 billion for housing programs",
+    "bill": "H 5555",
+    "summary": "Raises housing funding in the state budget by 5.4%.",
+    "date": "2026-07-09",
+    "source": "MassBudget",
+    "url": "https://massbudget.org/2026/07/21/massbudget-in-depth-analysis-of-fy-2027-gaa/"
+   }
+  ]
+ },
+ "MI": {
+  "note": "Passed by a divided legislature and signed by Democratic Gov. Gretchen Whitmer.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Doctors keep their interstate licenses",
+    "bill": "HB 5455",
+    "summary": "Keeps Michigan in the interstate compact that thousands of its doctors are licensed through.",
+    "date": "2026-03-26",
+    "source": "Michigan Advance",
+    "url": "https://michiganadvance.com/2026/03/26/whitmer-signs-bipartisan-bill-preserving-licenses-for-thousands-of-doctors-in-michigan/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Budget money to cover federal cuts",
+    "summary": "Sets aside $184 million for federal Medicaid and SNAP changes, and keeps free school meals.",
+    "date": "2026-07-21",
+    "source": "Michigan Advance",
+    "url": "https://michiganadvance.com/2026/07/21/whitmer-signs-23m-education-budget-that-creates-weighted-funding-plan-keeps-free-meals-pre-k/"
+   },
+   {
+    "issue": "housing",
+    "title": "Limit on investor-owned homes",
+    "bill": "HB 6074",
+    "summary": "Bars large investors from owning more than 100 single-family homes.",
+    "date": "2026-07-21",
+    "source": "Michigan State Housing Development Authority",
+    "url": "https://www.michigan.gov/mshda/about/press-releases/2026/07/21/whitmer-signs-bills-to-build-homes-and-deliver-on-promises-in-state-of-the-state-address"
+   },
+   {
+    "issue": "housing",
+    "title": "Housing Opportunity Tax Credit",
+    "bill": "HB 5806, HB 5807, SB 966",
+    "summary": "Creates a state tax credit for building affordable housing.",
+    "date": "2026-07-21",
+    "source": "Michigan State Housing Development Authority",
+    "url": "https://www.michigan.gov/mshda/about/press-releases/2026/07/21/whitmer-signs-bills-to-build-homes-and-deliver-on-promises-in-state-of-the-state-address"
+   }
+  ]
+ },
+ "MN": {
+  "note": "Passed by a divided legislature and signed by Democratic Gov. Tim Walz.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Funding for Hennepin County Medical Center",
+    "summary": "Provides state money to keep Minnesota’s largest safety-net hospital running.",
+    "date": "2026-05",
+    "source": "Governor’s office",
+    "url": "https://mn.gov/governor/newsroom/press-releases/?id=1055-750647"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Elections package",
+    "bill": "HF 4240",
+    "summary": "A wide-ranging update to the state’s election laws.",
+    "date": "2026-05-18",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/08/18/minnesota-enacts-omnibus-elections-and-campaign-finance-bills-in-2026-session/"
+   },
+   {
+    "issue": "ai",
+    "title": "Ban on AI “nudification”",
+    "bill": "HF 1606",
+    "summary": "Bans technology that turns ordinary photos into fake nudes, and lets people sue.",
+    "date": "2026-05-07",
+    "source": "FOX 9",
+    "url": "https://www.fox9.com/news/walz-signs-ai-nudification-ban-minnesota-law"
+   },
+   {
+    "issue": "social-services",
+    "title": "Food banks, SNAP and Medicaid funding",
+    "bill": "SF 4612",
+    "summary": "Pays the state’s share of new Medicaid and SNAP costs, and funds food shelves and food banks.",
+    "date": "2026-05",
+    "source": "Governor’s office",
+    "url": "https://mn.gov/governor/newsroom/press-releases/?id=1055-750647"
+   },
+   {
+    "issue": "housing",
+    "title": "$165 million housing package",
+    "bill": "Chapter 100",
+    "summary": "Includes $100 million in housing bonds and $40 million to prevent family homelessness.",
+    "date": "2026-05",
+    "source": "League of Minnesota Cities",
+    "url": "https://www.lmc.org/?p=47863"
+   }
+  ]
+ },
+ "NV": {
+  "note": "Nevada’s legislature did not meet in 2026.",
+  "bills": []
+ },
+ "TX": {
+  "note": "The Texas legislature did not meet in 2026. Its next session starts in January 2027.",
+  "bills": []
+ },
+ "NJ": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Shield law for reproductive and transgender care",
+    "summary": "Protects patients and providers from out-of-state legal action.",
+    "date": "2026-08-20",
+    "source": "New Jersey Monitor",
+    "url": "https://newjerseymonitor.com/2026/08/20/sherrill-signs-reproductive-transgender-shield-law/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "John R. Lewis Voter Empowerment Act",
+    "bill": "S 282, A 1715",
+    "summary": "Creates a state voting rights act.",
+    "date": "2026-07-02",
+    "source": "Rutgers Policy Lab",
+    "url": "https://policylab.rutgers.edu/july-6-2026-new-jersey-state-policy-updates/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Bills to lower electricity costs",
+    "bill": "S 1673, S 4411",
+    "summary": "Two utility laws aimed at bringing down household power bills.",
+    "date": "2026-07-07",
+    "source": "Governor’s office",
+    "url": "https://www.nj.gov/governor/news/2026/20260707a.shtml"
+   },
+   {
+    "issue": "ai",
+    "title": "Data centers pay their fair share",
+    "bill": "S 731, A 796",
+    "summary": "Requires data centers to cover the cost of the power they need.",
+    "date": "2026-07-07",
+    "source": "Governor’s office",
+    "url": "https://www.nj.gov/governor/news/2026/20260707a.shtml"
+   },
+   {
+    "issue": "ai",
+    "title": "Data center water and energy reports",
+    "summary": "Data centers must report how much water and energy they use.",
+    "date": "2026-08-27",
+    "source": "New Jersey Monitor",
+    "url": "https://newjerseymonitor.com/2026/08/27/data-centers-water-energy-use-law/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Easier sign-up for school meals",
+    "bill": "A 3882",
+    "summary": "Aims to get more eligible students into free and reduced-price meals.",
+    "date": "2026-06-18",
+    "source": "New Jersey Monitor",
+    "url": "https://newjerseymonitor.com/2026/06/19/nj-law-free-reduced-school-meals/"
+   },
+   {
+    "issue": "housing",
+    "title": "Curbs on rent-setting software",
+    "summary": "Restricts landlords from using algorithms to set rents, starting in July 2027.",
+    "date": "2026-07-20",
+    "source": "New Jersey Monitor",
+    "url": "https://newjerseymonitor.com/2026/07/20/sherrill-bill-landlords-rent-setting-software/"
+   }
+  ]
+ },
+ "NM": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Medical malpractice reform",
+    "bill": "HB 99",
+    "summary": "Caps some malpractice damages, signed with bills on facility fees and a health care affordability fund.",
+    "date": "2026-03-06",
+    "source": "Source New Mexico",
+    "url": "https://sourcenm.com/2026/03/06/new-mexico-governor-signs-suite-of-health-care-bills-including-medical-malpractice-reform-into-law/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "No troops at polling places",
+    "bill": "SB 264",
+    "summary": "Bars troops and armed federal agents from polling places.",
+    "date": "2026-03-09",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/03/17/the-ballot-bulletin-new-mexico-enacts-law-prohibiting-the-deployment-of-troops-to-polling-places/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Free universal child care",
+    "bill": "SB 241",
+    "summary": "Puts free child care for all families into law.",
+    "date": "2026-03-10",
+    "source": "Source New Mexico",
+    "url": "https://sourcenm.com/2026/03/10/new-mexico-gov-lujan-grisham-signs-free-universal-child-care-into-law/"
+   },
+   {
+    "issue": "housing",
+    "title": "Loans for first-time buyers",
+    "bill": "HB 200",
+    "summary": "Lends first-time buyers up to $50,000, or $75,000 in high-cost areas.",
+    "date": "2026-03",
+    "source": "New Mexico Political Report",
+    "url": "https://nmpoliticalreport.com/2026/03/09/from-malpractice-caps-to-homebuyer-help-and-new-crimes-here-are-nearly-50-new-laws-lujan-grisham-signed-from-her-last-session-in-office/"
+   }
+  ]
+ },
+ "NY": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Medical Aid in Dying Act",
+    "bill": "S 138, A 136",
+    "summary": "Lets terminally ill adults with less than six months to live request life-ending medication.",
+    "date": "2026-02-06",
+    "source": "Governor’s office",
+    "url": "https://www.governor.ny.gov/news/governor-hochul-signs-medical-aid-dying-act-new-york-state-law"
+   },
+   {
+    "issue": "affordability",
+    "title": "$268.5 billion state budget",
+    "summary": "Expands free child care in New York City and taxes some luxury second homes.",
+    "date": "2026-05-28",
+    "source": "The City Reporter",
+    "url": "https://www.thecityreporter.nyc/2026/05/28/hochul-state-budget-2026-climate-childcare/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Seven utility bills",
+    "summary": "Pauses heat and power shutoffs in freezing weather and adds oversight of utilities.",
+    "date": "2026-12",
+    "source": "WRGB Albany",
+    "url": "https://cbs6albany.com/news/local/governor-kathy-hochul-signs-seven-bills-protect-customers-hold-utility-companies-accountable-extreme-weather-conditions-assemblymember-michaelle-solages-energy-financing-commercial-property-assessed-clean-energy-ratepayer-plan-new-york-cbs6-wrgb"
+   },
+   {
+    "issue": "ai",
+    "title": "Digital Content Provenance Act",
+    "bill": "S 6954B, A 6540E",
+    "summary": "AI-made images must carry data identifying them. A companion law makes developers disclose training data.",
+    "date": "2026-12",
+    "source": "Governor’s office",
+    "url": "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency"
+   },
+   {
+    "issue": "housing",
+    "title": "Foreclosure and deed theft help",
+    "bill": "A 1625A, S 2627A",
+    "summary": "Makes free legal help and housing counseling for homeowners a permanent program.",
+    "date": "2026-12-15",
+    "source": "LongIsland.com",
+    "url": "https://www.longisland.com/news/12-15-26/570038234546488.html"
+   }
+  ]
+ },
+ "NC": {
+  "note": "Passed by a Republican legislature and signed by Democratic Gov. Josh Stein.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "$319 million to keep Medicaid running",
+    "bill": "HB 696",
+    "summary": "Fills a Medicaid funding gap. It also adds copays and stricter work-requirement checks.",
+    "date": "2026-04-30",
+    "source": "NC Newsline",
+    "url": "https://ncnewsline.com/2026/04/30/stein-signs-319m-medicaid-funding-plan-extending-healthcare-coverage-in-nc/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Changes to the state elections board",
+    "bill": "HB 834",
+    "summary": "Makes administrative changes to how the state board of elections runs.",
+    "date": "2026-08",
+    "source": "NC Newsline",
+    "url": "https://ncnewsline.com/2026/08/12/stein-signs-four-bills-criticizes-petty-limits-on-governors-office/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Gas tax holiday",
+    "bill": "HB 3",
+    "summary": "Suspended the tax on motor fuels from October 10 through November 30.",
+    "date": "2026-10-09",
+    "source": "Williams Mullen",
+    "url": "https://www.williamsmullen.com/insights/news/legal-news/2026-north-carolina-legislative-session-review"
+   },
+   {
+    "issue": "ai",
+    "title": "Data centers lose a tax break",
+    "bill": "SB 257",
+    "summary": "The state budget ends the sales tax exemption on electricity used by data centers.",
+    "date": "2026-07-07",
+    "source": "Williams Mullen",
+    "url": "https://www.williamsmullen.com/insights/news/legal-news/2026-north-carolina-legislative-session-review"
+   },
+   {
+    "issue": "social-services",
+    "title": "$9.2 million for SNAP",
+    "bill": "SB 257",
+    "summary": "Funds the food assistance program in the first full state budget in more than two years.",
+    "date": "2026-07-07",
+    "source": "Williams Mullen",
+    "url": "https://www.williamsmullen.com/insights/news/legal-news/2026-north-carolina-legislative-session-review"
+   },
+   {
+    "issue": "housing",
+    "title": "Backyard homes in larger cities",
+    "bill": "SB 445",
+    "summary": "Cities with 50,000 or more people must allow accessory dwelling units.",
+    "date": "2026-08-11",
+    "source": "Williams Mullen",
+    "url": "https://www.williamsmullen.com/insights/news/legal-news/2026-north-carolina-legislative-session-review"
+   },
+   {
+    "issue": "housing",
+    "title": "No more parking minimums",
+    "bill": "HB 162",
+    "summary": "Bans cities from requiring a minimum number of parking spaces for new housing.",
+    "date": "2026-07-06",
+    "source": "NC Newsline",
+    "url": "https://ncnewsline.com/2026/07/06/stein-signs-criminal-justice-state-employment-bills-expects-budget-action-tuesday/"
+   }
+  ]
+ },
+ "OR": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Planned Parenthood funding and shield law",
+    "bill": "HB 4127, HB 4088",
+    "summary": "Replaces lost federal money for Planned Parenthood and strengthens legal protection for providers.",
+    "date": "2026-03",
+    "source": "Oregon Capital Chronicle",
+    "url": "https://oregoncapitalchronicle.com/2026/05/13/oregon-governor-signs-laws-to-backfill-planned-parenthood-funding-strengthen-shield-law/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "No masked officers near ballots",
+    "bill": "HB 4138",
+    "summary": "Bars police from covering their faces on duty within 250 feet of ballot drop sites and voting booths.",
+    "date": "2026",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/04/23/oregon-enacts-campaign-finance-changes-three-other-election-bills-in-2026/"
+   },
+   {
+    "issue": "ai",
+    "title": "Chatbot safety law",
+    "bill": "SB 1546",
+    "summary": "Requires extra protections for minors and lets people sue. Takes effect in January 2027.",
+    "date": "2026-03-31",
+    "source": "Transparency Coalition",
+    "url": "https://www.transparencycoalition.ai/news/oregon-lawmakers-pass-major-chatbot-bill-in-significant-win-for-kids-and-ai-safety"
+   },
+   {
+    "issue": "social-services",
+    "title": "SNAP staffing and chip cards",
+    "summary": "Pays for staff to handle new federal SNAP rules, and for chip-based benefit cards.",
+    "date": "2026",
+    "source": "Oregon Department of Human Services",
+    "url": "https://www.oregon.gov/odhs/about/legislativeinformation/2026-end-of-session-report.pdf"
+   },
+   {
+    "issue": "housing",
+    "title": "Housing package",
+    "bill": "HB 4082, HB 4128, SB 1567",
+    "summary": "Frees land for senior and manufactured housing, gives buyers a 90-day head start over private equity, and adds a $20 million loan fund.",
+    "date": "2026-03-31",
+    "source": "Oregon Capital Chronicle",
+    "url": "https://oregoncapitalchronicle.com/2026/04/22/oregon-governor-signs-housing-bills-addressing-affordability-urban-boundary-growth-boundaries/"
+   }
+  ]
+ },
+ "PA": {
+  "note": "Passed by a divided legislature and signed by Democratic Gov. Josh Shapiro.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Occupational therapists can work across state lines",
+    "bill": "HB 482",
+    "summary": "Joins an interstate licensing compact for occupational therapists.",
+    "date": "2026-07-20",
+    "source": "WTAJ",
+    "url": "https://www.wtaj.com/news/regional-news/gov-shapiro-signs-23-new-laws-in-pennsylvania/"
+   },
+   {
+    "issue": "affordability",
+    "title": "State budget with worker tax credit",
+    "summary": "Provides $216.7 million in relief to more than 876,000 workers.",
+    "date": "2026-07-12",
+    "source": "Governor’s office",
+    "url": "https://www.pa.gov/governor/newsroom/2026-press-releases/governor-shapiro-signs-bipartisan-2026-27-budget--securing-major"
+   },
+   {
+    "issue": "ai",
+    "title": "Data centers must report power and water use",
+    "summary": "Budget legislation covers data centers that use more than 10 megawatts.",
+    "date": "2026-07-12",
+    "source": "Pennsylvania Capital-Star",
+    "url": "https://penncapital-star.com/government-politics/50-8-billion-compromise-budget-in-pa-goes-to-gov-shapiro-despite-some-opposition-in-both-parties/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Free school breakfast and safer SNAP cards",
+    "summary": "The budget funds free breakfast for all 1.7 million students and $7 million for chip-based SNAP cards.",
+    "date": "2026-07-12",
+    "source": "Governor’s office",
+    "url": "https://www.pa.gov/governor/newsroom/2026-press-releases/governor-shapiro-signs-bipartisan-2026-27-budget--securing-major"
+   },
+   {
+    "issue": "housing",
+    "title": "Community revitalization law",
+    "bill": "HB 858",
+    "summary": "Helps communities deal with blighted property.",
+    "date": "2026-07-20",
+    "source": "WTAJ",
+    "url": "https://www.wtaj.com/news/regional-news/gov-shapiro-signs-23-new-laws-in-pennsylvania/"
+   }
+  ]
+ },
+ "RI": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Budget money for hospitals and coverage",
+    "summary": "Includes $39 million for hospitals, $22 million for the insurance exchange and $116 million for home care.",
+    "date": "2026-06-12",
+    "source": "Rhode Island Current",
+    "url": "https://rhodeislandcurrent.com/2026/06/12/mckee-signs-15-2b-fy27-budget-to-great-fanfare-from-lawmakers-and-advocates/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "No immigration enforcement near polls",
+    "bill": "H 7434, S 3339",
+    "summary": "Keeps immigration enforcement at least 200 feet from polling places.",
+    "date": "2026-06-22",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/08/03/rhode-island-legislators-restrict-immigration-enforcement-near-polling-places-enact-18-other-election-bills-in-2026-session/"
+   },
+   {
+    "issue": "affordability",
+    "title": "First permanent child tax credit",
+    "summary": "The state budget gives a refundable credit averaging $330 to 70,000 families and raises taxes on millionaires.",
+    "date": "2026-06-12",
+    "source": "Rhode Island Current",
+    "url": "https://rhodeislandcurrent.com/2026/06/12/mckee-signs-15-2b-fy27-budget-to-great-fanfare-from-lawmakers-and-advocates/"
+   },
+   {
+    "issue": "ai",
+    "title": "Limits on AI companions and AI therapy",
+    "bill": "S 2195, S 2197",
+    "summary": "Sets rules for companion chatbots and bars AI from providing therapy.",
+    "date": "2026-06",
+    "source": "Rhode Island Current",
+    "url": "https://rhodeislandcurrent.com/2026/07/15/what-rhode-island-lawmakers-did-and-didnt-do-on-ai-crypto-and-data-centers/"
+   },
+   {
+    "issue": "housing",
+    "title": "Lower parking requirements",
+    "bill": "H 8005, S 3303",
+    "summary": "Limits how much parking towns can require for new housing, with a lower cap for some apartments.",
+    "date": "2026-06-23",
+    "source": "Rhode Island Division of Statewide Planning",
+    "url": "https://planning.ri.gov/sites/g/files/xkgbur826/files/2026-07/2026%20Legislative%20Summary%20RIDSP.pdf"
+   }
+  ]
+ },
+ "VA": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Right to contraception",
+    "bill": "HB 6, SB 596",
+    "summary": "Protects the right to get and use birth control.",
+    "date": "2026-04",
+    "source": "Virginia Mercury",
+    "url": "https://virginiamercury.com/2026/04/10/slate-of-new-virginia-laws-address-health-care-and-housing-affordability/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Ranked-choice voting for local elections",
+    "bill": "SB 176",
+    "summary": "Lets any local governing body use ranked-choice voting.",
+    "date": "2026-04-22",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/04/28/the-ballot-bulletin-virginias-new-democratic-trifecta-enacted-more-election-related-bills-than-other-states-so-far-this-year/"
+   },
+   {
+    "issue": "affordability",
+    "title": "$15 minimum wage by 2028",
+    "summary": "Raises the minimum wage to $13.75 in 2027 and $15 in 2028.",
+    "date": "2026-04-09",
+    "source": "Virginia Mercury",
+    "url": "https://virginiamercury.com/2026/04/09/virginia-to-raise-minimum-wage-to-15-by-2028-under-new-law/"
+   },
+   {
+    "issue": "ai",
+    "title": "Human review of AI insurance decisions",
+    "bill": "SB 161, HB 625",
+    "summary": "Requires a person to review when AI is used to pay a medical claim at a lower rate.",
+    "date": "2026-05",
+    "source": "Virginia Mercury",
+    "url": "https://virginiamercury.com/2026/05/14/with-governors-signature-healthcare-affordability-bills-become-law/"
+   },
+   {
+    "issue": "social-services",
+    "title": "Tracking school meal debt",
+    "bill": "HB 210",
+    "summary": "School divisions must report unpaid student meal debt, to guide policy on child hunger.",
+    "date": "2026-04-02",
+    "source": "Virginia Mercury",
+    "url": "https://virginiamercury.com/2026/04/02/spanberger-signs-bipartisan-school-safety-student-support-bills-into-law/"
+   },
+   {
+    "issue": "housing",
+    "title": "Easier to build backyard homes",
+    "summary": "Makes accessory dwelling units easier to build, starting in 2027.",
+    "date": "2026-04",
+    "source": "Virginia Mercury",
+    "url": "https://virginiamercury.com/2026/04/16/a-new-law-will-make-it-easier-to-build-a-tiny-house-in-your-back-yard-starting-next-year/"
+   },
+   {
+    "issue": "housing",
+    "title": "Local affordable housing programs",
+    "bill": "HB 867, SB 74",
+    "summary": "Gives more localities the power to set up affordable housing programs.",
+    "date": "2026-04",
+    "source": "WSLS",
+    "url": "https://www.wsls.com/news/local/2026/04/08/gov-spanberger-signs-bills-into-law-to-address-high-housing-healthcare-and-utility-costs/"
+   }
+  ]
+ },
+ "WA": {
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "Discount drug program protections",
+    "bill": "SB 5981",
+    "summary": "Stops drugmakers from restricting who can dispense discounted medicine under the federal 340B program.",
+    "date": "2026-03",
+    "source": "Washington State Standard",
+    "url": "https://washingtonstatestandard.com/2026/06/09/was-controversial-new-drug-pricing-law-upheld-amid-legal-challenge/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Stronger state voting rights act",
+    "bill": "HB 1710, HB 1750",
+    "summary": "Some local governments need approval before changing election rules, and the state voting rights act covers more.",
+    "date": "2026-03-25",
+    "source": "Washington State Standard",
+    "url": "https://washingtonstatestandard.com/2026/06/11/these-new-wa-laws-take-effect-thursday/"
+   },
+   {
+    "issue": "affordability",
+    "title": "Income tax on earnings over $1 million",
+    "bill": "SB 6346",
+    "summary": "Sets a 9.9% tax, with collections starting in 2029. Voters rejected a repeal in November.",
+    "date": "2026-03-30",
+    "source": "Washington State Standard",
+    "url": "https://washingtonstatestandard.com/2026/03/30/income-tax-signed-in-washington-with-a-legal-challenge-close-behind/"
+   },
+   {
+    "issue": "ai",
+    "title": "Chatbot safety for minors",
+    "bill": "HB 2225",
+    "summary": "Chatbots must watch for signs of self-harm and can’t manipulate young users into staying on.",
+    "date": "2026-03",
+    "source": "MyNorthwest",
+    "url": "https://mynorthwest.com/mynorthwest-politics/washington-ai-chatbot-law/4221535"
+   },
+   {
+    "issue": "social-services",
+    "title": "State food benefits for immigrants cut from SNAP",
+    "summary": "The state budget spends $44 million on food aid for about 30,000 lawfully present immigrants.",
+    "date": "2026-04-01",
+    "source": "Governor’s office",
+    "url": "https://content.govdelivery.com/accounts/WAGOV/bulletins/4111e3f"
+   },
+   {
+    "issue": "housing",
+    "title": "Homes in commercial areas",
+    "bill": "SB 6026",
+    "summary": "Cities with more than 30,000 people must allow housing in commercial and mixed-use zones.",
+    "date": "2026-03-27",
+    "source": "Seattle Medium",
+    "url": "https://seattlemedium.com/governor-ferguson-housing-crisis/"
+   },
+   {
+    "issue": "housing",
+    "title": "Fewer barriers for shelters",
+    "bill": "HB 2266",
+    "summary": "Sets statewide standards for approving shelters and supportive housing.",
+    "date": "2026-03-27",
+    "source": "Washington State Standard",
+    "url": "https://washingtonstatestandard.com/2026/03/27/new-wa-law-drops-barriers-for-homeless-shelters-permanent-supportive-housing/"
+   }
+  ]
+ },
+ "WI": {
+  "note": "Passed by a Republican legislature and signed by Democratic Gov. Tony Evers.",
+  "bills": [
+   {
+    "issue": "healthcare",
+    "title": "A year of Medicaid after childbirth",
+    "bill": "SB 23",
+    "summary": "Extends postpartum Medicaid coverage to 12 months.",
+    "date": "2026-03-18",
+    "source": "Wisconsin Examiner",
+    "url": "https://wisconsinexaminer.com/2026/03/18/gov-tony-evers-signs-bill-to-extend-postpartum-medicaid-coverage-to-a-year/"
+   },
+   {
+    "issue": "voting-rights",
+    "title": "Rules for petition circulators",
+    "bill": "AB 223",
+    "summary": "Changes the rules for people who collect signatures on election petitions.",
+    "date": "2026",
+    "source": "Ballotpedia News",
+    "url": "https://news.ballotpedia.org/2026/04/22/wisconsin-governor-signs-two-election-bills-vetoes-one/"
+   },
+   {
+    "issue": "social-services",
+    "title": "SNAP funding, with a soda and candy ban",
+    "bill": "AB 180",
+    "summary": "Adds money to keep the state’s payment error rate low, and seeks a federal waiver to bar soda and candy purchases.",
+    "date": "2026-03-23",
+    "source": "Wisconsin Examiner",
+    "url": "https://wisconsinexaminer.com/2026/03/23/evers-signs-bill-to-ban-soda-and-candy-snap-purchases-provide-money-to-keep-error-rate-low/"
+   },
+   {
+    "issue": "housing",
+    "title": "Truth in Planning",
+    "bill": "Act 173",
+    "summary": "Zoning must match a city’s own housing plan. If the plan falls short of the law, rezoning requests for homes are granted automatically.",
+    "date": "2026",
+    "source": "Badger Institute",
+    "url": "https://www.badgerinstitute.org/bill-to-increase-wisconsin-housing-supply-is-now-law/"
+   },
+   {
+    "issue": "housing",
+    "title": "Grants for groups housing homeless veterans",
+    "bill": "AB 596, AB 597",
+    "summary": "Provides $1.9 million in matching grants to nonprofits.",
+    "date": "2026-04-02",
+    "source": "Wisconsin Examiner",
+    "url": "https://wisconsinexaminer.com/2026/04/02/evers-signs-bills-for-new-grant-program-to-support-nonprofits-serving-homeless-veterans/"
+   }
+  ]
+ },
+ "GA": {
+  "note": "Passed by a Republican legislature and signed by Republican Gov. Brian Kemp, before Democrats take office in January 2027.",
+  "bills": [
+   {
+    "issue": "voting-rights",
+    "title": "Delay of the QR code ballot ban",
+    "summary": "Pushes back a ban on QR codes in voting machines from July 2026 to January 2028.",
+    "date": "2026-07-02",
+    "source": "The Northeast Georgian",
+    "url": "https://www.thenortheastgeorgian.com/regional-newsletter-1/kemp-signs-elections-bill"
+   },
+   {
+    "issue": "affordability",
+    "title": "Income tax cut",
+    "bill": "HB 463",
+    "summary": "Cuts the income tax rate to 4.99% and raises the standard deduction.",
+    "date": "2026-05-11",
+    "source": "Georgia Recorder",
+    "url": "https://georgiarecorder.com/2026/05/12/governor-cuts-budget-after-income-tax-bill-creates-1-3-billion-hole/"
+   },
+   {
+    "issue": "ai",
+    "title": "Chatbot disclosure and child safety",
+    "bill": "SB 540",
+    "summary": "Sets disclosure and child safety rules for chatbots.",
+    "date": "2026-05",
+    "source": "Transparency Coalition",
+    "url": "https://www.transparencycoalition.ai/news/ai-legislative-update-may15-2026"
+   },
+   {
+    "issue": "ai",
+    "title": "Limits on AI in insurance decisions",
+    "bill": "SB 444",
+    "summary": "Restricts how insurers can use AI to make coverage decisions.",
+    "date": "2026-05",
+    "source": "Transparency Coalition",
+    "url": "https://www.transparencycoalition.ai/news/ai-legislative-update-may15-2026"
+   },
+   {
+    "issue": "housing",
+    "title": "Faster construction permits",
+    "bill": "SB 447",
+    "summary": "Speeds up review of soil and erosion permits for new construction.",
+    "date": "2026",
+    "source": "WABE",
+    "url": "https://www.wabe.org/2026billtracker/"
+   }
+  ]
+ }
+}

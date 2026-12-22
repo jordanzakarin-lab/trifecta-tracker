@@ -6,6 +6,7 @@ Also covers "2/3 states", where Democrats hold the governor's office and one cha
 - `index.html`, `style.css`, `app.js`: the site. No build step.
 - `data/states.json`: states and the outlets followed in each. Add or remove outlets here.
 - `data/news.json`: the collected stories, rewritten by the fetcher.
+- `data/bills.json`: big bills enacted in 2026, by state and issue. Edited by hand, not by the fetcher. `date` can be a day, a month or a year.
 - `scripts/fetch_news.py`: reads every outlet's feed (Python standard library only).
 - `scripts/categories.py`: the keyword rules that sort stories into topics.
 

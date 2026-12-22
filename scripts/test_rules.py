@@ -1,5 +1,6 @@
 """Run with: python3 scripts/test_rules.py"""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -38,6 +39,19 @@ class Rules(unittest.TestCase):
         self.assertEqual(sections("NY", "Opinion: To lower housing costs, New York has to build"), [])
         self.assertEqual(sections("CA", "Lopez: Kill the gas tax and charge California drivers"), [])
         self.assertEqual(sections("ME", "Ohio lawmakers pass budget"), [])
+
+
+class Bills(unittest.TestCase):
+    def test_bills(self):
+        bills = json.loads((Path(__file__).resolve().parent.parent / "data/bills.json").read_text())
+        self.assertEqual(set(bills), set(STATES))
+        issues = {"healthcare", "voting-rights", "affordability", "ai", "social-services", "housing"}
+        for state, entry in bills.items():
+            self.assertTrue(entry["bills"] or entry["note"], state)
+            for b in entry["bills"]:
+                self.assertIn(b["issue"], issues, b["title"])
+                self.assertRegex(b["date"], r"^2026(-(0[1-9]|1[0-2])(-[0-3]\d)?)?$", b["title"])
+                self.assertTrue(re.match("https://", b["url"]) and b["summary"] and b["source"], b["title"])
 
 
 if __name__ == "__main__":
