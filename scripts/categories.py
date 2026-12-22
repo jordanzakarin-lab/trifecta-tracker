@@ -25,8 +25,10 @@ CATEGORIES = {
         r"cost of living", r"revenues?", r"spending plan", r"jobs report", r"job growth", r"small business\w*", r"business climate",
         r"tourism", r"manufacturing", r"farm(?:ers?|ing)", r"agricultur\w+", r"utility (?:bills?|rates?|costs?)", r"(?:electric|energy|power) (?:bills?|rates?|costs?|prices?)",
         r"property insurance", r"child ?care", r"snap benefits", r"snap", r"food stamps", r"poverty", r"credit rating", r"recession", r"investments?", r"bond (?:measure|sale|bill)"),
-    "data-centers": rx(
-        r"data[ -]cent(?:er|re)s?", r"hyperscal\w+", r"server farms?", r"ai (?:campus|facilit\w+|factory)", r"stargate"),
+    "ai": rx(
+        r"(?-i:AI)", r"(?-i:A\.I)", r"artificial intelligence", r"generative ai", r"chat ?bots?", r"chatgpt", r"openai", r"anthropic", r"deep ?fakes?",
+        r"machine learning", r"facial recognition", r"algorithmic \w+", r"surveillance pricing",
+        r"data[ -]cent(?:er|re)s?", r"hyperscal\w+", r"server farms?", r"stargate"),
     "democracy": rx(
         r"elections? (?:officials?|law|laws|security|integrity|results?|board|commission|administration|clerks?|workers?|deniers?|systems?|rules)",
         r"voting", r"voters?", r"voter (?:id|rolls?|registration)", r"ballots?", r"recounts?", r"turnout", r"gerrymander\w*", r"redistrict\w+", r"congressional maps?",
@@ -42,6 +44,7 @@ CATEGORIES = {
 }
 
 # A story has to touch government or public policy to count as political news.
+DATA_CENTER = rx(r"data[ -]cent(?:er|re)s?")
 POLITICS = rx(
     r"gov\.?", r"governors?", r"governor-elect", r"lawmakers?", r"legislat\w+", r"senators?", r"sen\.", r"rep\.", r"representatives?", r"senate", r"assembly\w*", r"house (?:democrats|republicans|speaker|bill)",
     r"state house", r"statehouse", r"capitol", r"bills?", r"laws?", r"veto\w*", r"attorney general", r"\bag\b", r"courts?", r"judges?", r"justices?", r"lawsuits?", r"sues?", r"su(?:ed|ing)", r"rulings?",
@@ -52,11 +55,11 @@ POLITICS = rx(
 # National or world stories are dropped unless they mention the state.
 NATIONAL = re.compile(
     r"\b(?:trump\w*|vance|congress\w*|white house|u\.s\.|us (?:senate|house|supreme court|military)|supreme court|pentagon|federal (?:reserve|judge|government)|washington, d\.?c\.?|"
-    r"doge|hegseth|rfk|kennedy|noem|bondi|iran\w*|israel\w*|gaza|ukrain\w*|russia\w*|china|chinese|venezuel\w*|greenland|nato|americans?|america|nation(?:al|wide)?|states)\b", re.I)
+    r"doge|hegseth|nasa|rfk|kennedy|noem|bondi|iran\w*|israel\w*|gaza|ukrain\w*|russia\w*|china|chinese|venezuel\w*|greenland|nato|americans?|america|nation(?:al|wide)?|states)\b", re.I)
 
 # Things that share keywords with a section but are never state political news.
 JUNK = re.compile(
-    r"\b(?:headlines from|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
+    r"\b(?:headlines from|viewpoint|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
     r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|tax deductions: you win|holiday lights|"
     r"more headlines|headlines from|things to know|weekly download|get involved|morning (?:report|memo|briefing)|open thread|live coverage|happy holidays|santa|christmas|homicide|murder\w*|shooting|stabb\w+|crash|robbery)\b", re.I)
 
@@ -70,11 +73,12 @@ def classify(title, summary, tags):
         b = len({m.lower() for m in pattern.findall(summary)})
         if t:
             scores[cat] = (3 + t + min(g, 1) + min(b, 2), True)
-        elif g and b or (b >= 3 and cat != "data-centers"):
+        elif g and b or (b >= 3 and cat != "ai"):
             scores[cat] = (1 + min(g, 1) + min(b, 3), False)
     if not scores:
         return []
-    # "Data centers" is the most specific section, so any headline about one goes there first.
-    order = sorted(scores, key=lambda c: (c == "data-centers" and scores[c][1], scores[c][0]), reverse=True)
+    # A headline about a data center always goes to the AI section first.
+    center = bool(DATA_CENTER.search(title))
+    order = sorted(scores, key=lambda c: (c == "ai" and center, scores[c][0]), reverse=True)
     best = order[0]
     return [best] + [c for c in order[1:2] if scores[c][1] and scores[c][0] >= 4]

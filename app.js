@@ -2,7 +2,7 @@
 const TOPICS = [
   ['healthcare', 'Healthcare'],
   ['economy', 'Economy'],
-  ['data-centers', 'Data centers'],
+  ['ai', 'AI'],
   ['democracy', 'Democracy'],
   ['workers-rights', 'Workers’ rights'],
 ];
@@ -107,14 +107,14 @@ function issuesPage() {
   draw(`<div class="band hero short"><div><h1>Browse by issue</h1><p>Pick an issue to read its news from all ${Object.keys(states).length} states.</p></div></div>
     <div class="band">${TOPICS.map(([id, name]) => {
       const seen = new Set(), top = stories.filter(s => s.cats[0] === id && !seen.has(s.state) && seen.add(s.state)).slice(0, 6);
-      return `<section class="state"><div class="head"><h2><a href="#${id}">${name}</a></h2><a href="#${id}">All ${name.toLowerCase()} news</a></div>
+      return `<section class="state"><div class="head"><h2><a href="#${id}">${name}</a></h2><a href="#${id}">All ${id === 'ai' ? name : name.toLowerCase()} news</a></div>
         <ul class="six">${top.map(s => story(s, {state: true})).join('')}</ul></section>`;
     }).join('')}</div>`);
 }
 
 function issuePage(id) {
   const items = stories.filter(s => s.cats.includes(id)), lists = [];
-  draw(`<div class="band hero short"><div><h1>${topicName(id)}</h1><p>The latest from every state.</p></div></div>
+  draw(`<div class="band hero short"><div><h1>${topicName(id)}</h1><p>The latest from every state${id === 'ai' ? ', including data centers' : ''}.</p></div></div>
     <div class="band duo">${grouped().flat().map(([c, st], i) => {
       lists.push([items.filter(s => s.state === c), 2, {}]);
       return `<section><div class="head"><h2>${esc(st.name)}${badge(st)}</h2><a href="#${slug(st.name)}">All ${esc(st.name)} news</a></div><div data-list="${i}"></div></section>`;
@@ -133,7 +133,7 @@ function results(q) {
 }
 
 function route(scroll = true) {
-  const id = location.hash.slice(1);
+  const id = location.hash.slice(1).replace(/^data-centers$/, 'ai'); // old address still works
   const code = Object.keys(states).find(c => slug(states[c].name) === id);
   $('state-pick').value = code ? id : 'home';
   const issue = TOPICS.some(t => t[0] === id), byIssue = issue || id === 'issues';

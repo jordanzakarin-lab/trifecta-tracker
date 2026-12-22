@@ -17,7 +17,9 @@ class Rules(unittest.TestCase):
         for want, state, title in [
             ("healthcare", "CT", "Appeals court upholds Connecticut's school vaccine requirement"),
             ("economy", "MN", "Minnesota lawmakers see improved budget outlook"),
-            ("data-centers", "CO", "Colorado lawmakers lay out plan for data center tax incentives"),
+            ("ai", "CO", "Colorado lawmakers lay out plan for data center tax incentives"),
+            ("ai", "NY", "Hochul plans to soften New York anti-deepfake bill"),
+            ("ai", "CT", "Connecticut Senate passes AI regulation bill"),
             ("democracy", "NM", "New Mexico certifies Nov. 3 election results"),
             ("workers-rights", "CA", "California's minimum wage is climbing above $17 an hour"),
         ]:

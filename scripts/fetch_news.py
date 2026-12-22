@@ -30,7 +30,8 @@ STRETCH_DAYS = 180   # a thin section may reach back this far...
 MIN_SECTION = 6      # ...until it holds this many stories
 FLOOR_DAYS = 540     # and further still, so every section has...
 FLOOR = 2            # ...at least this many stories
-SEARCH_TOPICS = ("data center", "union workers", "minimum wage", "medicaid")  # first-run top-up
+EARLIEST = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)  # never show anything older than this
+SEARCH_TOPICS = ("data center", "artificial intelligence", "union workers", "minimum wage", "medicaid")  # first-run top-up
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
 US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
@@ -162,7 +163,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     CUTOFF = now - dt.timedelta(days=KEEP_DAYS)
     stretch = now - dt.timedelta(days=STRETCH_DAYS)
-    oldest = now - dt.timedelta(days=FLOOR_DAYS)
+    oldest = max(EARLIEST, now - dt.timedelta(days=FLOOR_DAYS))
     states = json.loads((DATA / "states.json").read_text())
     path = DATA / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {"stories": []}

@@ -184,10 +184,7 @@
     "feed": "https://whyy.org/feed/",
     "paged": true,
     "must": true,
-    "search": true,
-    "more": [
-     "https://whyy.org/?s=delaware+minimum+wage&feed=rss2"
-    ]
+    "search": true
    },
    {
     "name": "Delaware Public Media",
@@ -198,6 +195,18 @@
     "name": "WDEL",
     "url": "https://www.wdel.com/",
     "feed": "https://www.wdel.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+   },
+   {
+    "name": "Delaware Business Times",
+    "url": "https://delawarebusinesstimes.com/",
+    "feed": "https://delawarebusinesstimes.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "WBOC",
+    "url": "https://www.wboc.com/",
+    "feed": "https://www.wboc.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc",
+    "must": true
    }
   ]
  },
@@ -562,6 +571,36 @@
     "name": "KUNM",
     "url": "https://www.kunm.org/",
     "feed": "https://www.kunm.org/local-news.rss"
+   },
+   {
+    "name": "KRQE News 13",
+    "url": "https://www.krqe.com/news/politics-government/",
+    "feed": "https://www.krqe.com/news/politics-government/feed/",
+    "paged": true
+   },
+   {
+    "name": "KOB 4",
+    "url": "https://www.kob.com/",
+    "feed": "https://www.kob.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Searchlight New Mexico",
+    "url": "https://searchlightnm.org/",
+    "feed": "https://searchlightnm.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "New Mexico In Depth",
+    "url": "https://nmindepth.com/",
+    "feed": "https://nmindepth.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "City Desk ABQ",
+    "url": "https://citydesk.org/",
+    "feed": "https://citydesk.org/feed/",
+    "paged": true
    }
   ]
  },
@@ -759,11 +798,15 @@
  "WA": {
   "name": "Washington",
   "since": 2017,
-  "local": "Washington state|Wash\\.|Seattle|Olympia|Tacoma|Spokane|King County|Bob Ferguson|Gov\\. Ferguson|WA|Puget|Bellevue",
+  "local": "Washington state|Wash\\.|Seattle|Olympia|Tacoma|Spokane|King County|Bob Ferguson|Gov\\. Ferguson|WA|Puget|Bellevue|Vancouver|Clark County|Everett|Snohomish|Pierce County",
   "also": [
    {
     "name": "The News Tribune",
     "url": "https://www.thenewstribune.com/"
+   },
+   {
+    "name": "The Columbian",
+    "url": "https://www.columbian.com/"
    }
   ],
   "sources": [
@@ -785,6 +828,29 @@
     "url": "https://www.spokesman.com/",
     "feed": "https://www.spokesman.com/feeds/stories/",
     "must": true
+   },
+   {
+    "name": "Cascade PBS",
+    "url": "https://www.cascadepbs.org/",
+    "feed": "https://www.cascadepbs.org/feed/",
+    "must": true
+   },
+   {
+    "name": "KNKX",
+    "url": "https://www.knkx.org/",
+    "feed": "https://www.knkx.org/government.rss"
+   },
+   {
+    "name": "KING 5",
+    "url": "https://www.king5.com/politics",
+    "feed": "https://www.king5.com/feeds/syndication/rss/news/politics",
+    "must": true
+   },
+   {
+    "name": "The Everett Herald",
+    "url": "https://www.heraldnet.com/",
+    "feed": "https://www.heraldnet.com/feed/",
+    "paged": true
    }
   ]
  },
