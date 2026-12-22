@@ -14,7 +14,9 @@
      "url": "https://azmirror.com/2026/11/23/democratic-senate-majority-looks-to-restore-permanent-early-voter-list-nix-school-funding-cap/",
      "track": [
       "2027/SB1001"
-     ]
+     ],
+     "official": "https://apps.azleg.gov/BillStatus/BillOverview/85769",
+     "checked": "2026-12-22"
     },
     {
      "issue": "social-services",
@@ -27,7 +29,9 @@
      "url": "https://ktar.com/arizona-politics-news/arizona-senate-democrats-file-2027",
      "track": [
       "2027/SCM1001"
-     ]
+     ],
+     "official": "https://apps.azleg.gov/BillStatus/BillOverview/85773",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -214,7 +218,9 @@
      "url": "https://mainemorningstar.com/2026/12/02/in-first-bill-of-new-legislative-session-maine-lawmakers-look-to-ease-heating-costs/",
      "track": [
       "2027/LD1"
-     ]
+     ],
+     "official": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=1&snum=133",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -440,7 +446,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
      "track": [
       "2027/HB101"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
+     "checked": "2026-12-22"
     },
     {
      "issue": "voting-rights",
@@ -453,7 +461,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150",
      "track": [
       "2027/HB150"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
@@ -466,7 +476,9 @@
      "url": "https://www.houstonpublicmedia.org/articles/economy/affordability/2026/12/02/568278/multiple-democrat-authored-bills-would-more-than-double-texas-minimum-wage/",
      "track": [
       "2027/HB132"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB132",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -479,7 +491,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
      "track": [
       "2027/HB167"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
+     "checked": "2026-12-22"
     },
     {
      "issue": "social-services",
@@ -492,7 +506,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436",
      "track": [
       "2027/HB1436"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436",
+     "checked": "2026-12-22"
     },
     {
      "issue": "housing",
@@ -505,7 +521,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396",
      "track": [
       "2027/HB396"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396",
+     "checked": "2026-12-22"
     },
     {
      "issue": "affordability",
@@ -518,7 +536,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489",
      "track": [
       "2027/HB489"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489",
+     "checked": "2026-12-22"
     },
     {
      "issue": "ai",
@@ -531,7 +551,9 @@
      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
      "track": [
       "2027/HB510"
-     ]
+     ],
+     "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
+     "checked": "2026-12-22"
     }
    ],
    "completed": []
