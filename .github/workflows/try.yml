@@ -18,3 +18,5 @@ jobs:
                   if b.get("auto"): print("BILL", c, b["issue"], b["auto"], b["status"], b["date"], b["bill"], "|", b["title"], "|", b["full"][:200], "|", b["summary"][:80], "|", b.get("official"))
           X
       - run: python3 scripts/test_rules.py
+      - uses: actions/upload-artifact@v4
+        with: {name: bills, path: data/bills.json}

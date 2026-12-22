@@ -39,7 +39,7 @@ TOPICS = {
                      r"hospitals?", r"nursing (?:homes?|facilit\w+)", r"long-term care", r"home care", r"abortions?", r"contracepti\w+", r"vaccin\w+", r"immuniz\w+", r"prescription drugs?", r"drug (?:pric\w+|costs?|affordability)", r"pharmac\w+", r"insulin",
                      r"opioids?", r"overdoses?", r"medical (?:debts?|bills?|aid in dying|records)", r"gender-affirming", r"midwi\w+", r"infectious diseases?", r"cancer"),
     "affordability": rx(r"(?:public )?utilit(?:y|ies)", r"electric(?:ity)?(?! (?:vehicles?|bicycles?|bikes?|scooters?))", r"ratepayers?", r"energy (?:costs?|assistance|affordability|bills?|rates?)", r"minimum wage", r"wages", r"overtime", r"paid (?:family|sick|medical|leave)[\w ]*", r"child ?care",
-                        r"(?:child|earned income|working families|renters?|property) tax(?: credits?| relief| exemptions?)?", r"property tax\w*", r"income tax\w*", r"sales tax\w*", r"price gouging", r"(?:junk|hidden) fees?", r"consumer protection", r"consumers?", r"affordab\w+", r"cost of living",
+                        r"(?:child|earned income|working families|renters?|property) tax(?: credits?| relief| exemptions?)?", r"property tax\w*", r"income tax\w*", r"sales tax\w*", r"price gouging", r"(?:junk|hidden) fees?", r"consumer protection", r"consumers?(?! privacy| data)", r"affordab\w+(?! (?:health|housing|homes?|rental|dwelling))", r"cost of living",
                         r"snap", r"supplemental nutrition", r"food (?:assistance|insecurity|banks?)", r"school (?:meals?|breakfasts?|lunch\w*)", r"tuition", r"student loans?", r"public (?:transit|transportation)", r"mass transit", r"(?:auto|automobile|motor vehicle|car) insurance", r"unemployment (?:insurance|benefits|compensation)",
                         r"pre-?kindergarten", r"universal preschool", r"tariffs?", r"groceries", r"grocery"),
     "tech": rx(r"artificial intelligence", r"data cent(?:er|re)s?", r"(?:data|consumer|digital|online) privacy", r"personal data", r"social media", r"chat ?bots?", r"deep ?fakes?", r"synthetic media", r"algorithm\w*", r"automated decision\w*", r"surveillance pricing", r"broadband", r"facial recognition", r"biometric\w*",
@@ -49,7 +49,7 @@ TOPICS = {
     "housing": rx(r"housing", r"landlords?", r"tenants?", r"tenanc\w+", r"rent(?:s|ers?|al)?", r"evict\w*", r"zoning", r"land use", r"mortgages?", r"foreclosures?", r"homeless\w*", r"accessory dwelling\w*", r"(?:manufactured|mobile) homes?", r"home ?(?:buyers?|owners?|ownership)", r"residential (?:propert\w+|development|building)"),
 }
 JUNK = re.compile(r"(?i)\b(?:commemorat\w*|memoriali[sz]\w*|in memory|congratulat\w*|honoring|recogni[sz]ing|designat\w+ (?:the|a|an|as|\w+ (?:day|week|month))|awareness (?:day|week|month)|special license plates?|specialty (?:license )?plates?|renam\w+|naming|technical (?:corrections?|changes?|amendments?)|"
-                  r"nonsubstantive|proclaim\w*|urging congress|conveyance of|state (?:song|bird|dessert|holiday)|revisor|rental (?:cars?|vehicles?|equipment)|vehicle rentals?|sunset (?:review|date)|restorative housing|isolated confinement|electric personal|bicycles?|commending|celebrating the life|(?:city|town|village|county|township) of)\b")
+                  r"nonsubstantive|proclaim\w*|urging congress|conveyance of|state (?:song|bird|dessert|holiday)|revisor|rental (?:cars?|vehicles?|equipment)|vehicle rentals?|sunset (?:review|date)|restorative housing|isolated confinement|electric personal|bicycles?|commending|celebrating the life|criminal history|background checks?|public adjusters?|(?:city|town|village|county|township) of)\b")
 KIND = re.compile(r"^(?:[HSA]|[HSA]B|LD|[HS]F|HP|SP|[HSA]JR|[HS]CA|[AS]CA|HD|SD)\d")  # bills and constitutional amendments, not resolutions
 GOVERNOR = re.compile(r"(?i)\b(?:by|at|on) (?:the )?(?:request|behalf) (?:of|-) ?(?:the )?(?:office of the )?(?:governor|administration)|governor['’]s (?:bill|budget|proposal|recommend\w+)")
 MOVING = re.compile(r"(?i)\breport(?:ed)? (?:out|favorabl\w*|from|with|do pass|and)|\bdo pass|favorabl[ey] report|ought to pass|(?:second|third|2nd|3rd) read(?:ing)?(?! referred)|(?:placed|put) on (?:the )?(?:calendar|consent)|recommended (?:for )?(?:passage|to pass)|passed (?:out of )?committee")
@@ -178,7 +178,7 @@ def find(state, entry, bills, session, news, api, bill_key):
             break
         if same(b["title"]) in titles:
             continue
-        mine = [x for x in entry["inProgress"] if x.get("auto") and x["issue"] == t]
+        mine = [x for x in entry["inProgress"] if "auto" in x and x["issue"] == t]
         if len(mine) >= PER_TOPIC:  # make room only for a bill with clearly more going for it
             weakest = min(mine, key=lambda x: x["auto"])
             if weakest["auto"] + 2 > score or weakest["status"] not in ("Filed for 2027", "In committee"):

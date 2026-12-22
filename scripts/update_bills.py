@@ -322,7 +322,7 @@ def update_state(state, entry, today, stories=()):
         except Exception as e:  # often just that LegiScan hasn't opened the 2027 session yet
             notes.append(f"  ! {state} search: {type(e).__name__}")
     for b in entry["inProgress"]:
-        own = state in STATES and not b.get("auto")  # read from the legislature's own site
+        own = state in STATES and "auto" not in b  # read from the legislature's own site
         if not b.get("track") or (not own and b.get("checked") == today):
             keep.append(b)
             continue
@@ -355,6 +355,8 @@ def update_state(state, entry, today, stories=()):
             continue  # only laws from the 2027 sessions are listed
         if now == SIGNED:
             entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date")} | {"source": name, "url": link(ref)})
+        elif now == DIED and "auto" in b:
+            continue  # most bills die quietly; only the hand-picked ones are worth reporting
         elif now in FINAL:
             entry.setdefault("stopped", []).insert(0, b)
         else:

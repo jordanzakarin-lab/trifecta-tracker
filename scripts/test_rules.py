@@ -229,6 +229,20 @@ class Bills(unittest.TestCase):
                           ("An act to amend the public health law, in relation to prescription drug prices", "Prescription drug prices")]:
             self.assertEqual(find_bills.tidy(raw), nice)
 
+    def test_new_bill_keeps_its_source(self):
+        import update_bills as U
+        old, U.LISTS = U.LISTS, {("NY", 2027): (dict(year_start=2027), {"A22": dict(number="A00022", bill_id=5, change_hash="x")})}
+        calls, before = [], U.legiscan
+        U.legiscan = lambda state, ref: calls.append(ref) or ("In committee", "2027-01-09", "https://nysenate.gov/a22")
+        try:
+            e = dict(completed=[], searched="2027-01-10", inProgress=[dict(issue="tech", title="AI", bill="A 22", summary="", status="Filed for 2027", date="2027-01-05", source="LegiScan", url="https://l", track=["legiscan:2027/A00022"], auto=0)])
+            for day in ("2027-01-10", "2027-01-11"):  # the second day nothing has changed, so LegiScan isn't asked again
+                update_state("NY", e, day)
+                b = e["inProgress"][0]
+                self.assertEqual((b["official"], b["status"], b["checked"], len(calls)), ("https://nysenate.gov/a22", "In committee", day, 1))
+        finally:
+            U.LISTS, U.legiscan = old, before
+
     def test_finished_bills_move(self):
         def entry():
             return dict(completed=[], inProgress=[dict(issue="tech", title="T", bill="A 1", summary="S", status="Awaiting governor", date="2026-12-01", source="X", url="https://x", track=["2026/A1"])])
