@@ -105,6 +105,10 @@ class Rules(unittest.TestCase):
                   s("NJ panel votes to double special marijuana tax", "The Cannabis Regulatory Commission voted to raise a fee", 2)]
         kept = [x["title"] for x in one_per_subject(sorted(same + others, key=lambda x: x["date"], reverse=True), {"NJ": STATES["NJ"]})]
         self.assertEqual(len(kept), 3, kept)
+        ruling = [dict(state="HI", cats=["democracy"], title=t, summary=x, date=dt.datetime(2026, 12, d)) for t, x, d in [
+            ("Grassroot Institute wins ruling in challenge to Hawaii’s ‘dark money’ law", "The Grassroot Institute of Hawaii won a partial victory in federal court when it received a preliminary injunction that protects it against a new state law aimed at getting “dark…", 22),
+            ("Hawaiʻi's Citizens United law partially blocked, though enthusiasm remains", "A Hawaiʻi district judge partially blocked the state's historic law aimed at curbing \"dark money\" spending in political campaigns.", 19)]]
+        self.assertEqual(len(one_per_subject(ruling, {"HI": STATES["HI"]})), 1)
         self.assertNotIn(same[0]["title"], kept)
 
 

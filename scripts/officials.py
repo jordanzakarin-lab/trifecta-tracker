@@ -167,7 +167,8 @@ january february march april june july august september october november decembe
 
 
 def stems(text):
-    text = re.sub(r"[’']s\b", "", text.lower()).replace("’", "'").replace("health care", "healthcare").replace("citizens united", "dark money")
+    text = re.sub(r"[ʻ‘]|[’'](?!\w)|(?<!\w)'", "", text.lower())  # quotation marks and okinas
+    text = re.sub(r"[’']s\b", "", text).replace("’", "'").replace("health care", "healthcare").replace("citizens united", "dark money")
     return {re.sub(r"(?:ing|ed|es|s|ly|ion|ions)$", "", w)[:7] for w in re.findall(r"[a-z][a-z'-]{2,}|\d[\d,.]*\d", text) if w not in STOP}
 
 
@@ -178,7 +179,7 @@ COMMON = stems("budget request data center county council city health healthcare
 
 def words(title, summary, state="", name=""):
     """What a story is about, as word stems: the headline's, then all of them. Officials' and the state's names don't count."""
-    skip = stems(re.sub(r"[^\w\s'’-]", " ", NAMES.get(state, "")) + f" {name} {name}s")
+    skip = stems(re.sub(r"[^\w\s'’-]", " ", NAMES.get(state, "")) + f" {name} {name}s {name}'s")
     t = stems(title) - skip
     return t, t | (stems(summary) - skip)
 

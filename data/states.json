@@ -166,9 +166,19 @@
     "paged": true
    },
    {
-    "name": "Chalkbeat Colorado",
-    "url": "https://www.chalkbeat.org/colorado/",
-    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/colorado/?outputType=xml"
+    "name": "The Denver Gazette",
+    "url": "https://denvergazette.com/",
+    "feed": "https://denvergazette.com/feed/"
+   },
+   {
+    "name": "Westword",
+    "url": "https://www.westword.com/",
+    "feed": "https://www.westword.com/feed/"
+   },
+   {
+    "name": "Aurora Sentinel",
+    "url": "https://sentinelcolorado.com/",
+    "feed": "https://sentinelcolorado.com/feed/"
    }
   ]
  },
@@ -631,9 +641,14 @@
     "feed": "https://www.wkar.org/wkar-news.rss"
    },
    {
-    "name": "Chalkbeat Detroit",
-    "url": "https://www.chalkbeat.org/detroit/",
-    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/detroit/?outputType=xml"
+    "name": "Detroit Metro Times",
+    "url": "https://www.metrotimes.com/",
+    "feed": "https://www.metrotimes.com/feed/"
+   },
+   {
+    "name": "Lansing City Pulse",
+    "url": "https://www.lansingcitypulse.com/",
+    "feed": "https://www.lansingcitypulse.com/rss/"
    }
   ]
  },
@@ -770,9 +785,19 @@
     "paged": true
    },
    {
-    "name": "Chalkbeat Newark",
-    "url": "https://www.chalkbeat.org/newark/",
-    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/newark/?outputType=xml"
+    "name": "Jersey City Times",
+    "url": "https://jcitytimes.com/",
+    "feed": "https://jcitytimes.com/feed/"
+   },
+   {
+    "name": "Hudson County View",
+    "url": "https://hudsoncountyview.com/",
+    "feed": "https://hudsoncountyview.com/feed/"
+   },
+   {
+    "name": "Trenton Journal",
+    "url": "https://trentonjournal.com/",
+    "feed": "https://trentonjournal.com/feed/"
    }
   ]
  },
@@ -910,9 +935,24 @@
     "feed": "https://www.wxxinews.org/local-news.rss"
    },
    {
-    "name": "Chalkbeat New York",
-    "url": "https://www.chalkbeat.org/newyork/",
-    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/newyork/?outputType=xml"
+    "name": "Brooklyn Paper",
+    "url": "https://www.brooklynpaper.com/",
+    "feed": "https://www.brooklynpaper.com/feed/"
+   },
+   {
+    "name": "Bronx Times",
+    "url": "https://www.bxtimes.com/",
+    "feed": "https://www.bxtimes.com/feed/"
+   },
+   {
+    "name": "Queens Daily Eagle",
+    "url": "https://queenseagle.com/",
+    "feed": "https://queenseagle.com/all?format=rss"
+   },
+   {
+    "name": "Central Current",
+    "url": "https://centralcurrent.org/",
+    "feed": "https://centralcurrent.org/feed/"
    }
   ]
  },
