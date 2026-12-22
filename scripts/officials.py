@@ -98,6 +98,29 @@ def money(title, summary, state, local):
     return bool(re.search(where, f"{title}. {summary}"))
 
 
+# Healthcare is wider than what officials did this week: insurance, benefits, disease, Medicaid,
+# hospitals, vaccines and drug prices all count when the story is about this state's policy or public health.
+HEALTH_TOPIC = re.compile(r"(?i)\b(?:health (?:insurance|insurers?|coverage|plans?|premiums?|costs?|benefits|centers?|system|department|officials|agency|link|exchange|connector)|health ?care|public health|mental health|behavioral health|university health|health inspectors?|medicaid|medicare|masshealth|mainecare|badgercare|husky|medi-cal|"
+                          r"insurers?|open enrollment|work (?:requirements?|rules)|medical (?:debts?|bills|schools?|aid)|retiree health\w*|hospitals?|nursing homes?|long-term care|assisted living|home care|caregivers?|psychiatric|clinics?|doctors?|physicians?|nurses?|midwi\w+|maternity|birth(?:ing)? centers?|"
+                          r"measles|vaccin\w+|immuniz\w+|mmr|flu|covid\S*|tuberculosis|outbreaks?|diseases?|hiv\S*|cancer|overdose\w*|opioids?|fentanyl|naloxone|addiction|abortions?|reproductive|mifepristone|contracepti\w+|gender-affirming|prescriptions?|drug (?:pric\w+|costs?)|pharmac\w+|drugmakers?|insulin|340b|glp-1s?|autism|dementia)\b")
+HEALTH_POLICY = re.compile(r"(?i)\b(?:medicaid|medicare|masshealth|mainecare|badgercare|husky|insurers?|insurance|coverage|premiums?|open enrollment|uninsured|laws?|legislat\w+|lawmakers?|bills?(?! gates)|gov|governor|medical debts?|340b|drug pricing|prisons?|inspectors?|state(?:wide)?(?:['’]s)? (?:officials|program|agency|department|health|law|data|regulators|report|funding|budget|board|project|initiative|\w+ facility)|"
+                           r"(?:health|human|public|social|children|insurance|developmental) (?:services|department|commissioner|officials|advocate|authority|agency)|department of|dhs|idph|dph|county health|city health|health district|county officials|regulators?|"
+                           r"measles|outbreaks?|vaccinations?|vaccine (?:rates?|requirements?|mandates?|exemptions?)|cases (?:statewide|climb|rise|confirmed)|funding|federal cuts|medicaid cuts|closures?|closing|merger|acquisition|layoffs|shortages?|staffing|reimbursement|report (?:found|finds|shows)|attorney general|lawsuit|ban)\b")
+NOT_POLICY = re.compile(r"(?i)\b(?:commentary|opinion|op-ed|poll|gift|donat\w+|awards?|honored|ribbon|grand opening|recipe|steakhouse|tavern|food inspections?|inspection scores?|sentenced|charged|charges|arrest\w*|guilty|killed|killing|shot|crash\w*|died|dies|death of|obituary|transplant|marathon|fundrais\w+|volunteers? of|"
+                        r"americans|u\.s\.|us|nation(?:al|wide|['’]s)?|(?:majority of|some|most|more|many|other) states|states (?:look|seek|move|race|weigh)|state medicaid (?:spending|agencies)|(?:trump|rfk|kennedy|vance)\S*|how to|what to (?:know|do)|here.s (?:what|how)|tips|classes|dogs?|cats?|pets?|zoo|animals?|bird flu|flock|deer|cattle|dancing|morning (?:briefing|memo)|daily news|politics news|"
+                        r"thank (?:a|the|you)|books?|can you|brings|bird flu|federal legislation|names? new|new (?:ceo|president)|appoints?|joins|podcast|video|photos|home insurance|property insurance|auto insurance|car insurance|crop insurance|challenge of|meet the|q&a|quiz)\b")
+
+
+def health_policy(title, summary, state, local):
+    """True for a story about this state's health coverage, hospitals, disease or drugs, whoever is acting in it."""
+    text = f"{title}. {summary}"
+    if re.search(r"\(\w+\.? \d+, 20\d\d\)", title):  # a radio show's episode
+        return False
+    if not HEALTH_TOPIC.search(title) or not HEALTH_POLICY.search(text) or NOT_POLICY.search(title) or FEDERAL.search(title) or RACE.search(title):
+        return False
+    return bool(re.search(rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", text))
+
+
 def by_official(author, title, summary, state):
     """True when an opinion piece was written by one of the officials we follow."""
     names = NAMES.get(state, "zzz")

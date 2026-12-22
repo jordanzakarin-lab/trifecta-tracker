@@ -21,6 +21,9 @@ CATEGORIES = {
         r"hospitals?", r"nursing homes?", r"doctors?", r"physicians?", r"patients?", r"clinics?", r"medical (?:debt|care|board|aid)",
         r"abortions?", r"reproductive", r"planned parenthood", r"mifepristone", r"contracepti\w+", r"vaccin\w+", r"measles", r"immuniz\w+",
         r"opioids?", r"fentanyl", r"overdoses?", r"addiction", r"prescription drugs?", r"drug prices?", r"pharmac\w+", r"insulin",
+        r"health insurers?", r"insurers?", r"medical debts?", r"medicines?", r"medications?", r"drug (?:pricing|costs?)", r"drugmakers?", r"340b", r"glp-1s?", r"covid\S*", r"(?<!bird )flu", r"influenza", r"outbreaks?", r"epidemics?", r"diseases?", r"tuberculosis",
+        r"hiv\S*", r"cancer", r"dementia", r"alzheimer\S*", r"autism", r"caregivers?", r"long-term care", r"assisted living", r"home care", r"nurses?", r"nursing", r"emergency rooms?", r"ambulances?", r"medical (?:schools?|costs?|coverage|bills?|providers?)", r"university health", r"health inspectors?",
+        r"open enrollment", r"work requirements?", r"retiree (?:health\w*|benefits)", r"disability benefits", r"ivf", r"suicide", r"substance (?:use|abuse)", r"naloxone", r"narcan", r"husky", r"tenncare|medi-?caid", r"covered california", r"access health ct", r"nevada health link",
         r"gender-affirming", r"maternal", r"midwi\w+", r"dental", r"hospice", r"medical aid in dying", r"psychiatric"),
     # What things cost families, and the public services that keep those costs down.
     "affordability": rx(
@@ -63,7 +66,7 @@ NATIONAL = re.compile(
 
 # Things that share keywords with a section but are never state political news.
 JUNK = re.compile(
-    r"\b(?:headlines from|viewpoint|ayotte|notice of|holiday (?:season|hours|schedule|closures?|closings?)|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
+    r"\b(?:headlines from|viewpoint|ayotte|notice of|icy roads|hour delay|snow day|one-on-one|opens \S+ registration|holiday (?:season|hours|schedule|closures?|closings?)|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
     r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|tax deductions: you win|holiday lights|"
     r"more headlines|headlines from|things to know|weekly download|get involved|morning (?:report|memo|briefing)|open thread|live coverage|happy holidays|santa|christmas|homicide|murder\w*|shooting|stabb\w+|crash|robbery)\b", re.I)
 

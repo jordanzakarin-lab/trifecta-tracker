@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import NAMES, acted, by_official, involved, leads, money, same_subject, weights, words
+from officials import NAMES, acted, by_official, health_policy, involved, leads, money, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -102,7 +102,7 @@ def sort_story(it, st, must, loose=False):
     if not title or JUNK.search(title):
         return []
     opinion = (re.match(r"(?i)(op-ed|opinion|editorial|letters?|column|commentary|(?:lopez|arellano|barabak|chabria|skelton|shaikin):)(?!\w)", title)
-               or re.search(r"(?i)\b(opinion|commentary|editorials?|columnists?)\b", tags) or re.search(r"/(?:opinion|commentary|editorials?|letters)/", it["url"]))
+               or re.search(r"(?i)\b(opinion|commentary|editorials?|columnists?|viewpoints?|student voice)\b", tags) or re.search(r"/(?:opinion|commentary|editorials?|letters)/", it["url"]))
     if re.search(r"(?i)\b(sports|obituaries|sponsored)\b", tags) or re.search(r"/(?:sports|obituaries|entertainment|video|repub)/", it["url"]):
         return []
     # Opinion pieces count only when an official wrote them.
@@ -119,7 +119,8 @@ def sort_story(it, st, must, loose=False):
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
     if not (opinion or money(title, summary, st["code"], st["local"]) or (involved if loose else acted)(title, summary, st["code"], st["local"])):
-        return []
+        cats = classify(title, summary, tags) if loose and health_policy(title, summary, st["code"], st["local"]) else []
+        return ["healthcare"] if "healthcare" in cats else []
     return classify(title, summary, tags)
 
 

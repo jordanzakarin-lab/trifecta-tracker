@@ -113,6 +113,21 @@ class Rules(unittest.TestCase):
 
 
 class Bills(unittest.TestCase):
+    def test_health_policy(self):
+        def sort(state, title, summary):
+            return sort_story(dict(title=title, summary=summary, tags="", url="https://x.org/a"), dict(STATES[state], code=state), None, loose=True)
+        for state, title, summary in [
+            ("CT", "CT canceled $637M in medical debt for over 300,000 residents", "The Office of the Healthcare Advocate also launched a new tool."),
+            ("AZ", "Another $140M in medical debt forgiven", "Arizonans will see another $140 million in medical debts erased, Gov. Katie Hobbs said."),
+            ("CT", "CT ‘volunteer hub’ aims to help Medicaid recipients keep coverage", "The platform will serve as a statewide resource."),
+            ("WI", "Wisconsin Measles Vaccinations Rise as Outbreak Continues", "State officials report 80,040 MMR doses since Aug. 1.")]:
+            self.assertEqual(sort(state, title, summary), ["healthcare"], title)
+        for state, title, summary in [
+            ("CT", "Most Americans favor single-payer health system, poll finds", "A majority of Americans now favor it."),
+            ("GA", "Cobb County tavern and steakhouse earns 73 on health inspection", "A Cobb County tavern received a C."),
+            ("CT", "Every Baby Born In A CT Hospital To Go Home With New Original Book", "If state officials have their way, every child in Connecticut can read.")]:
+            self.assertEqual(sort(state, title, summary), [], title)
+
     def test_refusals(self):
         no, n = "HTTPError: HTTP Error 403: Forbidden", {}
         for _ in range(3):

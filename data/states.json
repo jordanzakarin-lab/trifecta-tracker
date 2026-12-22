@@ -235,6 +235,11 @@
     "name": "CT by the Numbers",
     "url": "https://ctbythenumbers.news/",
     "feed": "https://ctbythenumbers.news/ctnews?format=rss"
+   },
+   {
+    "name": "Hartford Business Journal",
+    "url": "https://hartfordbusiness.com/",
+    "feed": "https://hartfordbusiness.com/feed/"
    }
   ]
  },
@@ -382,7 +387,10 @@
    {
     "name": "Chicago Sun-Times",
     "url": "https://chicago.suntimes.com/politics",
-    "feed": "https://chicago.suntimes.com/rss/politics/index.xml"
+    "feed": "https://chicago.suntimes.com/rss/politics/index.xml",
+    "more": [
+     "https://chicago.suntimes.com/rss/health/index.xml"
+    ]
    },
    {
     "name": "Capitol News Illinois",
@@ -422,6 +430,11 @@
     "name": "Illinois Answers Project",
     "url": "https://illinoisanswers.org/",
     "feed": "https://illinoisanswers.org/feed/"
+   },
+   {
+    "name": "Health News Illinois",
+    "url": "https://healthnewsillinois.com/",
+    "feed": "https://healthnewsillinois.com/feed/"
    }
   ]
  },
@@ -651,7 +664,10 @@
    {
     "name": "Michigan Public",
     "url": "https://www.michiganpublic.org/",
-    "feed": "https://www.michiganpublic.org/politics-government.rss"
+    "feed": "https://www.michiganpublic.org/politics-government.rss",
+    "more": [
+     "https://www.michiganpublic.org/health.rss"
+    ]
    },
    {
     "name": "BridgeDetroit",
@@ -679,6 +695,21 @@
     "name": "Lansing City Pulse",
     "url": "https://www.lansingcitypulse.com/",
     "feed": "https://www.lansingcitypulse.com/rss/"
+   },
+   {
+    "name": "WWMT",
+    "url": "https://wwmt.com/",
+    "feed": "https://wwmt.com/news/state.rss"
+   },
+   {
+    "name": "WCMU",
+    "url": "https://radio.wcmu.org/",
+    "feed": "https://radio.wcmu.org/local-regional-news.rss"
+   },
+   {
+    "name": "FOX 17 West Michigan",
+    "url": "https://www.fox17online.com/",
+    "feed": "https://www.fox17online.com/news/local-news.rss"
    }
   ]
  },
@@ -701,7 +732,10 @@
    {
     "name": "MPR News",
     "url": "https://www.mprnews.org/politics",
-    "feed": "https://www.mprnews.org/feed/politics"
+    "feed": "https://www.mprnews.org/feed/politics",
+    "more": [
+     "https://www.mprnews.org/feed/health"
+    ]
    },
    {
     "name": "MinnPost",
@@ -743,7 +777,10 @@
     "name": "Las Vegas Review-Journal",
     "url": "https://www.reviewjournal.com/",
     "feed": "https://www.reviewjournal.com/news/politics-and-government/feed/",
-    "paged": true
+    "paged": true,
+    "more": [
+     "https://www.reviewjournal.com/life/health/feed/"
+    ]
    },
    {
     "name": "The Nevada Independent",
@@ -777,6 +814,24 @@
     "name": "The Sierra Nevada Ally",
     "url": "https://sierranevadaally.org/",
     "feed": "https://sierranevadaally.org/feed/"
+   },
+   {
+    "name": "News 3 Las Vegas",
+    "url": "https://news3lv.com/",
+    "feed": "https://news3lv.com/news/local.rss"
+   },
+   {
+    "name": "KRNV News 4 Reno",
+    "url": "https://mynews4.com/",
+    "feed": "https://mynews4.com/news/local.rss"
+   },
+   {
+    "name": "8 News Now",
+    "url": "https://www.8newsnow.com/",
+    "feed": "https://www.8newsnow.com/news/politics/feed/",
+    "more": [
+     "https://www.8newsnow.com/news/health/feed/"
+    ]
    }
   ]
  },
@@ -904,7 +959,7 @@
  "NY": {
   "name": "New York",
   "since": 2019,
-  "local": "New York|NYC|N\\.Y\\.|Hochul|Mamdani|Albany|Brooklyn|Queens|Bronx|Manhattan|Buffalo|Long Island|Con Ed|Plattsburgh|Chazy|East Fishkill|Syracuse|Westchester",
+  "local": "New York|NYC|N\\.Y\\.|Hochul|Mamdani|Albany|Brooklyn|Queens|Bronx|Manhattan|Buffalo|Long Island|Con Ed|Plattsburgh|Chazy|East Fishkill|Syracuse|Westchester|Staten Island",
   "also": [
    {
     "name": "Times Union",
@@ -940,7 +995,10 @@
     "name": "THE CITY",
     "url": "https://www.thecity.nyc/",
     "feed": "https://www.thecity.nyc/feed/",
-    "paged": true
+    "paged": true,
+    "more": [
+     "https://www.thecity.nyc/category/health/feed/"
+    ]
    },
    {
     "name": "WAMC",
