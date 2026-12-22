@@ -3,13 +3,13 @@ const TOPICS = [
   ['healthcare', 'Healthcare'],
   ['affordability', 'Affordability'],
   ['tech', 'Tech'],
-  ['democracy', 'Democracy & civil rights'],
+  ['democracy', 'Democracy & Rights'],
   ['housing', 'Housing'],
 ];
 const COVERS = {
   affordability: 'Prices, utility bills, public services and efforts to bring down costs for families.',
   tech: 'AI, data centers, privacy, social media and other technology policy.',
-  democracy: 'Voting, elections, ethics, equal rights and immigrants’ rights.',
+  democracy: 'Voting, elections, money in politics, ethics, civil rights and immigrants’ rights.',
 };
 const MAX_AGE = 14; // days
 // Tile map, [column, row] for each state.

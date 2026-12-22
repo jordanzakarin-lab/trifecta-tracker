@@ -10,6 +10,9 @@ def rx(*words):
     return re.compile(r"\b(?:" + "|".join(words) + r")\b", re.I)
 
 
+MONEY_IN_POLITICS = (
+    r"(?:campaign (?:financ\w+|cash|contributions?|donat\w+|fund\w*|spending|money|accounts?)|dark money|super pacs?|pacs?|political action committees?|(?:political|midterm|big|mega|major|corporate) ?-?donors?|"
+    r"lobby(?:ing|ists?)|citizens united|public financing|political (?:spending|money|donations?|contributions?)|war chest|big money|independent expenditures?|pay-to-play|(?:identify|disclos\w+) donors)")
 CATEGORIES = {
     "healthcare": rx(
         r"health ?care", r"health insurance", r"health plans?", r"public health", r"mental health", r"behavioral health",
@@ -38,7 +41,7 @@ CATEGORIES = {
     "democracy": rx(
         r"elections? (?:officials?|law|laws|security|integrity|results?|board|commission|administration|clerks?|workers?|deniers?|systems?|rules)",
         r"voting", r"voters?", r"voter (?:id|rolls?|registration)", r"ballots?", r"recounts?", r"turnout", r"gerrymander\w*", r"redistrict\w+", r"congressional maps?",
-        r"ranked[- ]choice", r"campaign finance", r"dark money", r"ethics", r"lobby(?:ing|ists?)", r"public records", r"open meetings", r"transparency",
+        r"ranked[- ]choice", r"ethics", MONEY_IN_POLITICS, r"public records", r"open meetings", r"transparency",
         r"sworn in", r"inaugurat\w+", r"trifecta", r"majority leader", r"(?:house|senate|assembly) speaker", r"speaker of the", r"legislative leaders?", r"committee (?:chairs?|assignments)",
         r"supreme court (?:nomin\w+|race|election|seat|candidates?|vacancy|pick)", r"constitutional amendment", r"civil rights", r"first amendment", r"free speech", r"press freedom", r"national guard", r"corruption", r"bribery",
         r"special election", r"secretary of state", r"term limits", r"filibuster", r"supermajority", r"primary (?:election|race|challenge\w*|ballot|voters?)", r"primaries", r"certif\w+ (?:the )?election", r"immigration enforcement", r"sanctuary", r"(?-i:ICE)", r"ice agents?", r"due process",

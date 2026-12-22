@@ -42,6 +42,11 @@
     "url": "https://ktar.com/",
     "feed": "https://ktar.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Inside Climate News",
+    "url": "https://insideclimatenews.org/tags/arizona/",
+    "feed": "https://insideclimatenews.org/tags/arizona/feed/"
    }
   ]
  },
@@ -113,6 +118,16 @@
     "url": "https://missionlocal.org/",
     "feed": "https://missionlocal.org/feed/",
     "paged": true
+   },
+   {
+    "name": "Capitol Weekly",
+    "url": "https://capitolweekly.net/",
+    "feed": "https://capitolweekly.net/feed/"
+   },
+   {
+    "name": "EdSource",
+    "url": "https://edsource.org/",
+    "feed": "https://edsource.org/feed"
    }
   ]
  },
@@ -149,6 +164,11 @@
     "url": "https://coloradonewsline.com/",
     "feed": "https://coloradonewsline.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Chalkbeat Colorado",
+    "url": "https://www.chalkbeat.org/colorado/",
+    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/colorado/?outputType=xml"
    }
   ]
  },
@@ -200,6 +220,11 @@
     "name": "WSHU",
     "url": "https://www.wshu.org/",
     "feed": "https://www.wshu.org/connecticut-news.rss"
+   },
+   {
+    "name": "CT by the Numbers",
+    "url": "https://ctbythenumbers.news/",
+    "feed": "https://ctbythenumbers.news/ctnews?format=rss"
    }
   ]
  },
@@ -261,6 +286,11 @@
     "url": "https://delawarelive.com/",
     "feed": "https://delawarelive.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Town Square Delaware",
+    "url": "https://townsquaredelaware.com/",
+    "feed": "https://townsquaredelaware.com/feed/"
    }
   ]
  },
@@ -320,6 +350,11 @@
     "url": "https://kauainownews.com/",
     "feed": "https://kauainownews.com/feed/",
     "paged": true
+   },
+   {
+    "name": "UHERO",
+    "url": "https://uhero.hawaii.edu/",
+    "feed": "https://uhero.hawaii.edu/feed/"
    }
   ]
  },
@@ -372,6 +407,11 @@
     "url": "https://www.illinoistimes.com/",
     "feed": "https://www.illinoistimes.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Illinois Answers Project",
+    "url": "https://illinoisanswers.org/",
+    "feed": "https://illinoisanswers.org/feed/"
    }
   ]
  },
@@ -414,6 +454,11 @@
     "name": "WGME",
     "url": "https://wgme.com/",
     "feed": "https://wgme.com/news/local.rss"
+   },
+   {
+    "name": "Mainebiz",
+    "url": "https://www.mainebiz.biz/",
+    "feed": "https://www.mainebiz.biz/feed"
    }
   ]
  },
@@ -449,6 +494,11 @@
     "url": "https://bethesdamagazine.com/",
     "feed": "https://bethesdamagazine.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Maryland Reporter",
+    "url": "https://marylandreporter.com/",
+    "feed": "https://marylandreporter.com/feed/"
    }
   ]
  },
@@ -513,6 +563,16 @@
     "url": "https://bankerandtradesman.com/",
     "feed": "https://bankerandtradesman.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Massachusetts Municipal Association",
+    "url": "https://www.mma.org/",
+    "feed": "https://www.mma.org/feed/"
+   },
+   {
+    "name": "MASSterList",
+    "url": "https://massterlist.com/",
+    "feed": "https://massterlist.com/feed/"
    }
   ]
  },
@@ -569,6 +629,11 @@
     "name": "WKAR",
     "url": "https://www.wkar.org/",
     "feed": "https://www.wkar.org/wkar-news.rss"
+   },
+   {
+    "name": "Chalkbeat Detroit",
+    "url": "https://www.chalkbeat.org/detroit/",
+    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/detroit/?outputType=xml"
    }
   ]
  },
@@ -615,6 +680,11 @@
     "name": "Bring Me The News",
     "url": "https://bringmethenews.com/",
     "feed": "https://bringmethenews.com/.rss/full/"
+   },
+   {
+    "name": "Session Daily",
+    "url": "https://www.house.mn.gov/sessiondaily/",
+    "feed": "https://www.house.mn.gov/rss/sdaily.asp"
    }
   ]
  },
@@ -657,6 +727,11 @@
     "url": "https://thisisreno.com/",
     "feed": "https://thisisreno.com/feed/",
     "paged": true
+   },
+   {
+    "name": "The Sierra Nevada Ally",
+    "url": "https://sierranevadaally.org/",
+    "feed": "https://sierranevadaally.org/feed/"
    }
   ]
  },
@@ -693,6 +768,11 @@
     "url": "https://newjerseyglobe.com/",
     "feed": "https://newjerseyglobe.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Chalkbeat Newark",
+    "url": "https://www.chalkbeat.org/newark/",
+    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/newark/?outputType=xml"
    }
   ]
  },
@@ -758,6 +838,11 @@
     "url": "https://citydesk.org/",
     "feed": "https://citydesk.org/feed/",
     "paged": true
+   },
+   {
+    "name": "Inside Climate News",
+    "url": "https://insideclimatenews.org/tags/new-mexico/",
+    "feed": "https://insideclimatenews.org/tags/new-mexico/feed/"
    }
   ]
  },
@@ -823,6 +908,11 @@
     "name": "WXXI",
     "url": "https://www.wxxinews.org/",
     "feed": "https://www.wxxinews.org/local-news.rss"
+   },
+   {
+    "name": "Chalkbeat New York",
+    "url": "https://www.chalkbeat.org/newyork/",
+    "feed": "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/newyork/?outputType=xml"
    }
   ]
  },
@@ -868,6 +958,11 @@
     "name": "Jefferson Public Radio",
     "url": "https://www.ijpr.org/",
     "feed": "https://www.ijpr.org/politics-government.rss"
+   },
+   {
+    "name": "The Lund Report",
+    "url": "https://www.thelundreport.org/",
+    "feed": "https://www.thelundreport.org/rss.xml"
    }
   ]
  },
@@ -914,6 +1009,11 @@
     "url": "https://www.publicsource.org/",
     "feed": "https://www.publicsource.org/feed/",
     "paged": true
+   },
+   {
+    "name": "City & State PA",
+    "url": "https://www.cityandstatepa.com/",
+    "feed": "https://www.cityandstatepa.com/rss/all/"
    }
   ]
  },
@@ -959,6 +1059,11 @@
     "name": "WJAR",
     "url": "https://turnto10.com/",
     "feed": "https://turnto10.com/politics.rss"
+   },
+   {
+    "name": "Providence Business News",
+    "url": "https://pbn.com/",
+    "feed": "https://pbn.com/feed/"
    }
   ]
  },
@@ -1004,6 +1109,11 @@
     "url": "https://www.arlnow.com/",
     "feed": "https://www.arlnow.com/feed/",
     "paged": true
+   },
+   {
+    "name": "Virginia Scope",
+    "url": "https://www.virginiascope.com/",
+    "feed": "https://www.virginiascope.com/rss/"
    }
   ]
  },
@@ -1068,6 +1178,11 @@
     "url": "https://publicola.com/",
     "feed": "https://publicola.com/feed/",
     "paged": true
+   },
+   {
+    "name": "The Urbanist",
+    "url": "https://www.theurbanist.org/",
+    "feed": "https://www.theurbanist.org/feed/"
    }
   ]
  },
@@ -1108,6 +1223,11 @@
     "name": "Urban Milwaukee",
     "url": "https://urbanmilwaukee.com/",
     "feed": "https://urbanmilwaukee.com/feed/"
+   },
+   {
+    "name": "The Badger Project",
+    "url": "https://thebadgerproject.org/",
+    "feed": "https://thebadgerproject.org/feed/"
    }
   ]
  },
@@ -1149,6 +1269,11 @@
     "url": "https://thecurrentga.org/",
     "feed": "https://thecurrentga.org/feed/",
     "paged": true
+   },
+   {
+    "name": "Inside Climate News",
+    "url": "https://insideclimatenews.org/tags/georgia/",
+    "feed": "https://insideclimatenews.org/tags/georgia/feed/"
    }
   ]
  },
@@ -1210,6 +1335,11 @@
     "name": "BPR",
     "url": "https://www.bpr.org/",
     "feed": "https://www.bpr.org/bpr-news.rss"
+   },
+   {
+    "name": "North Carolina Health News",
+    "url": "https://www.northcarolinahealthnews.org/",
+    "feed": "https://www.northcarolinahealthnews.org/feed/"
    }
   ]
  },
@@ -1260,6 +1390,11 @@
     "name": "Texas Standard",
     "url": "https://www.texasstandard.org/",
     "feed": "https://www.texasstandard.org/feed/"
+   },
+   {
+    "name": "Inside Climate News",
+    "url": "https://insideclimatenews.org/tags/texas/",
+    "feed": "https://insideclimatenews.org/tags/texas/feed/"
    }
   ]
  }

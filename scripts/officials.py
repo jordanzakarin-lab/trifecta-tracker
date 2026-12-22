@@ -9,6 +9,8 @@ legislators, city and county governments, and government agencies.
 import math
 import re
 
+from categories import MONEY_IN_POLITICS
+
 # Statewide officials by state, including those elected in November 2026. Update after elections.
 NAMES = {
     "AZ": "Hobbs|Mayes|Fontes|Sundareshan", "CA": "Newsom|Becerra|Bonta|Weber|Bass|Lurie|Mahan",
@@ -85,6 +87,17 @@ OFFICE = (r"(?:governor|lieutenant governor|attorney general|secretary of state|
           r"(?:commissioner|secretary|director|superintendent) of (?:the )?(?:\w+ ){0,4}(?:department|agency|education|health|labor|insurance))")
 
 
+MONEY = re.compile(rf"(?i)\b{MONEY_IN_POLITICS}\b")
+
+
+def money(title, summary, state, local):
+    """True for state and local money in politics: donors, PACs, lobbying and the rules on them."""
+    if not MONEY.search(title) or FEDERAL.search(title) or re.search(r"(?i)white house|trump|lobbyist moves|\bhires?\b|tool helps|^track ", title):
+        return False
+    where = rf"(?<!\w)(?:{local}|{NAMES.get(state, 'zzz')})(?!\w)|(?i:\b(?:state|lawmakers?|legislat\w+|governor|gov\.|mayor|council|statehouse|capitol)\b)"
+    return bool(re.search(where, f"{title}. {summary}"))
+
+
 def by_official(author, title, summary, state):
     """True when an opinion piece was written by one of the officials we follow."""
     names = NAMES.get(state, "zzz")
@@ -154,7 +167,7 @@ january february march april june july august september october november decembe
 
 
 def stems(text):
-    text = re.sub(r"[’']s\b", "", text.lower()).replace("’", "'").replace("health care", "healthcare")
+    text = re.sub(r"[’']s\b", "", text.lower()).replace("’", "'").replace("health care", "healthcare").replace("citizens united", "dark money")
     return {re.sub(r"(?:ing|ed|es|s|ly|ion|ions)$", "", w)[:7] for w in re.findall(r"[a-z][a-z'-]{2,}|\d[\d,.]*\d", text) if w not in STOP}
 
 

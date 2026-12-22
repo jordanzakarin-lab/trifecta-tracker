@@ -22,7 +22,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import NAMES, acted, by_official, involved, leads, same_subject, weights, words
+from officials import NAMES, acted, by_official, involved, leads, money, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -116,7 +116,7 @@ def sort_story(it, st, must, loose=False):
     other = set(STATE_NAMES.findall(title)) - {st["name"]} or {g for g in GOVERNORS.findall(title) if g not in NAMES[st["code"]]}
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
-    if not (opinion or (involved if loose else acted)(title, summary, st["code"], st["local"])):
+    if not (opinion or money(title, summary, st["code"], st["local"]) or (involved if loose else acted)(title, summary, st["code"], st["local"])):
         return []
     return classify(title, summary, tags)
 

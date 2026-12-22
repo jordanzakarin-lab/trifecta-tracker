@@ -30,6 +30,8 @@ class Rules(unittest.TestCase):
             ("affordability", "MD", "Maryland regulators reject BGE rate hike"),
             ("affordability", "RI", "Rhode Island transit board restores bus service"),
             ("tech", "CO", "Colorado lawmakers want new rules for driverless cars"),
+            ("democracy", "NY", "Lawmaker PACs hack campaign contribution limits"),
+            ("democracy", "HI", "Hawaiʻi's Citizens United law partially blocked, though enthusiasm remains"),
             ("democracy", "OR", "Oregon attorney general sues over warrantless ICE arrests"),
             ("housing", "WA", "Seattle City Council moves to slash developer fees to spur apartments"),
             ("housing", "NJ", "New Jersey lawmakers advance bill to limit rent increases"),
@@ -38,6 +40,7 @@ class Rules(unittest.TestCase):
 
     def test_lookalikes(self):
         self.assertNotIn("housing", sections("NJ", "New Jersey lawmakers vote to ban jails from housing ICE detainees"))
+        self.assertEqual(sections("ME", "White House violated lobbying ban in push for voting bill, watchdog finds"), [])
         self.assertEqual(sections("OR", "Newsom’s homelessness task force clears an encampment"), [])
         self.assertNotIn("tech", sections("HI", "Maui officials approve 300-drone show for New Year’s Eve"))
         self.assertNotIn("democracy", sections("WA", "Seattle official pitches primary care overhaul bill"))
