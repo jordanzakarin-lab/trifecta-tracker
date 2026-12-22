@@ -18,21 +18,21 @@ NAMES = {
     "MI": "Whitmer|Nessel|Benson|Gilchrist|Sheffield", "MN": "Walz|Klobuchar|Ellison|Flanagan|Frey", "NV": "Lombardo|Ford|Aguilar",
     "NJ": "Sherrill|Davenport", "NM": "Lujan Grisham|Haaland|Torrez|Toulouse Oliver|Keller", "NY": "Hochul|Letitia James|AG James|Mamdani|DiNapoli",
     "OR": "Kotek|Rayfield|Keith Wilson", "PA": "Shapiro|Sunday|Davis|Parker", "RI": "McKee|Foulkes|Neronha|Smiley",
-    "VA": "Spanberger|Hashmi|Jay Jones|AG Jones", "WA": "Ferguson|Nick Brown|Hobbs|Katie Wilson", "WI": "Evers|Crowley|Kaul|Neubauer|Hesselbein",
+    "VA": "Spanberger|Hashmi|Jay Jones|AG Jones", "WA": "Ferguson|Upthegrove|Nick Brown|Hobbs|Katie Wilson", "WI": "Evers|Crowley|Kaul|Neubauer|Hesselbein",
     "GA": "Kemp|Bottoms|Raffensperger|Carr|Dickens|Reynolds", "NC": "Stein|Jeff Jackson|Berger|Destin Hall", "TX": "Abbott|Hinojosa|Paxton|Dan Patrick|Hancock",
 }
 
 ACTOR = (
     r"(?i:gov\.|governors?|governor-elect|lt\. gov\.|lieutenant governor|attorney general|ag|a\.g\.|secretary of state|treasurer|comptroller|controller|auditors?|"
     r"insurance commissioner|labor commissioner|agriculture commissioner|superintendent|"
-    r"lawmakers?|legislators?|legislatures?|legislative \w+|senators?|assembly ?(?:man|woman|member|members)|delegates?|state reps?\.?|state sens?\.?|"
+    r"lawmakers?|legislators?|legislatures?|legislative \w+|senators?|assembly ?(?:man|woman|member|members)|delegates?|state reps?\.?|state sens?\.?|representatives?|dep|deq|dmv|"
     r"general assembly|state (?:senate|house|assembly)|statehouse|(?:house|senate|assembly) (?:democrats|republicans|gop|dems|speaker|panel|committee|leaders?)|assembly|senate|committee|panel|"
     r"mayors?|city|cities|town|towns|council\w*|commission(?:ers?)?|supervisors|county|counties|board|aldermen|alders|selectmen|"
     r"officials?|leadership|regulators?|agency|agencies|department|dept\.|division|bureau|authority|administration|admin|state police|task force|"
     r"the state|bills?|legislation|law|measure|ordinance|moratorium|budget|resolution|executive order|proposal|settlement)")
 
 DOES = (
-    r"(?i:signs?|signed|vetoe?s?|vetoed|approves?|approved|pass(?:es|ed)?|advances?|advanced|proposes?|proposed|proposing|unveils?|unveiled|announces?|announced|introduces?|introduced|"
+    r"(?i:signs?|signed|breaks? ground|vetoe?s?|vetoed|approves?|approved|pass(?:es|ed)?|advances?|advanced|proposes?|proposed|proposing|unveils?|unveiled|announces?|announced|introduces?|introduced|"
     r"files?|filed|sues?|sued|suing|orders?|ordered|launch(?:es|ed)?|bans?|banned|imposes?|imposed|delays?|delayed|extends?|extended|opts?|opted|seeks?|sought|push(?:es|ed|ing)?|"
     r"asks?|asked|urges?|urged|calls? (?:on|for|to)|called (?:on|for)|rejects?|rejected|blocks?|blocked|adopts?|adopted|certif(?:y|ies|ied)|considers?|considered|considering|weighs?|weighed|weighing|"
     r"votes?|voted|investigates?|investigating|charges?|charged|fines?|fined|awards?|awarded|invests?|invested|expands?|expanded|cuts?|cutting|raises?|raised|plans?|planned|planning|eyes?|eyeing|"
@@ -118,6 +118,18 @@ def acted(title, summary, state, local):
     if "?" in title or not re.search(who, title) or RACE.search(first) or FEDERAL.search(first):
         return False
     return bool(re.search(rf"{who}(?: \w+){{0,2}} {DOES}(?!\w)", first))
+
+
+def involved(title, summary, state, local):
+    """A looser acted(), used only to fill thin sections: an official does something anywhere in the headline or summary."""
+    if RACE.search(title) or FEDERAL.search(title) or COURT.search(title) or "?" in title \
+            or re.search(r"(?i)\b(?:advocates|activists|residents|protest\w*|rally|commentary|opinion|charged|arrest\w*|deputy|jail\w*|killed|dead|died|exit interview|survival guide|dispatch|morning notes|daily news|clergy|families|business owners|owners|holiday ads|women|asking|testify|renames?|trump administration (?:sues|challenges)|needs?|hurricanes?)\b", title):
+        return False
+    who = (rf"(?:(?<!\w)(?:{NAMES.get(state, 'zzz')})(?!\w)|(?i:\b(?:gov\.|governor|attorney general|secretary of state|treasurer|comptroller|lawmakers|legislators?|legislature|state (?:senators?|rep\w*|senate|house|officials|agency|regulators|department)|"
+           rf"general assembly|mayor|city council\w*|council(?:members?|ors?)?|commissioners?|county (?:board|council|officials|commission\w*)|supervisors|city officials|town board|public (?:utilities|service) commission|department of \w+)))")
+    if not re.search(rf"{who}|(?<!\w)(?:{local}|[Ss]tate)(?!\w)", title):
+        return False
+    return bool(re.search(rf"{who}(?:(?![.?!;] ).){{0,40}}?\s(?:has |have |is |are |will )?{DOES}(?!\w)", f"{title}. {summary}"))
 
 
 COMPANIES = r"\|?(?:Xcel|Eversource|BGE|ComEd|Ameren|DTE|Consumers Energy|NV Energy|PSE&G|PNM|Con Ed|PGE|PECO|PPL|Dominion|Puget|We Energies|Duke Energy|CPS Energy|ERCOT)(?=\||$)"

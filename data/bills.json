@@ -4,7 +4,7 @@
   "AZ": {
    "inProgress": [
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Bring back the permanent early voting list",
      "bill": "SB 1001",
      "summary": "Voters could sign up once to get a mail ballot for every election. It was the first bill Senate Democrats filed.",
@@ -19,7 +19,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "Ask Congress to undo Medicaid and SNAP cuts",
      "bill": "SCM 1001",
      "summary": "A formal message to Congress urging it to reverse last year’s federal cuts to Medicaid and food aid. It would not change state law.",
@@ -34,7 +34,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Make data centers pay for their own power costs",
      "summary": "Senate Democrats say they are preparing a proposal so that residents don’t cover the cost of serving data centers.",
      "status": "Planned for 2027",
@@ -64,7 +64,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Keeping Human Control of AI Act",
      "bill": "SB 27",
      "summary": "Would let the state’s emergency services office limit how fast AI companies build self-improving systems, and require a minimum share of computing power for safety work.",
@@ -79,7 +79,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Lower the bar for AI “catastrophic risk”",
      "summary": "Assemblymember Rebecca Bauer-Kahan’s bill would count a single death or serious injury as catastrophic, so safety plans and incident reports kick in sooner.",
      "status": "Filed for 2027",
@@ -93,7 +93,7 @@
   "CO": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Data center rules paired with tax breaks",
      "summary": "Two lawmakers laid out a bill with clean energy minimums, water standards and a requirement that developers pay for power, with a sales tax break for projects that comply.",
      "status": "Planned for 2027",
@@ -102,7 +102,7 @@
      "url": "https://coloradonewsline.com/2026/12/18/colorado-lawmakers-lay-out-plan-for-data-center-tax-incentives/"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Stricter data center regulation",
      "summary": "Sponsors of a bill that failed in 2026 will try again, and another lawmaker is drafting a moratorium on the largest centers. Gov.-elect Phil Weiser wants to sign a data center law early in his term.",
      "status": "Planned for 2027",
@@ -116,7 +116,7 @@
   "CT": {
    "inProgress": [
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "Free school lunch for every student",
      "summary": "The Lamont administration says it wants universal free lunch, building on the free breakfast program passed in 2026. It hasn’t released a proposal or a cost.",
      "status": "Planned for 2027",
@@ -130,7 +130,7 @@
   "DE": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "AI chatbot safeguards",
      "bill": "HB 42",
      "summary": "Chatbots would have to say they are AI and have a plan for responding to signs of suicidal thoughts.",
@@ -145,7 +145,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Same-day voter registration amendment",
      "bill": "HB 30",
      "summary": "Would change the state constitution to allow registering and voting on the same day. It has to pass two General Assemblies in a row.",
@@ -160,7 +160,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Voting rights after prison",
      "bill": "HB 180",
      "summary": "Would limit the loss of voting rights for a felony to time spent in prison. This is the second of two required votes on the constitutional amendment.",
@@ -180,7 +180,7 @@
   "HI": {
    "inProgress": [
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "State money to cover SNAP and Medicaid costs",
      "summary": "Gov. Josh Green’s two-year budget proposal asks lawmakers for more money to cover costs the federal government is shifting to states.",
      "status": "Planned for 2027",
@@ -194,7 +194,7 @@
   "IL": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "New rules for data centers",
      "summary": "Would make data centers report water use and pay for their own power needs. The POWER Act stalled this fall, and lawmakers hope for a deal on a slimmer version in January.",
      "status": "Planned for 2027",
@@ -223,7 +223,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Pause on large data centers",
      "summary": "Sen. Nicole Grohoski has resubmitted the temporary statewide moratorium that Gov. Janet Mills vetoed in 2026.",
      "status": "Filed for 2027",
@@ -246,7 +246,7 @@
   "MD": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Ban secret data center deals",
      "summary": "Companion bills in the House and Senate would bar nondisclosure agreements for data center projects.",
      "status": "Planned for 2027",
@@ -274,7 +274,7 @@
   "MI": {
    "inProgress": [
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Michigan Voting Rights Act",
      "summary": "Four bills to fill gaps in the federal Voting Rights Act. Gov.-elect Jocelyn Benson calls it her top priority.",
      "status": "Planned for 2027",
@@ -311,7 +311,7 @@
   "NV": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Limits on AI companions",
      "bill": "SB 31",
      "summary": "Sets rules for AI companion chatbots and bars grocery stores from using protected personal data for certain purposes.",
@@ -326,7 +326,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "Food aid for seniors and veterans",
      "bill": "AB 111",
      "summary": "State money for the two big food banks to expand anti-hunger programs for older residents and veterans.",
@@ -386,7 +386,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "State AI office",
      "bill": "SB 99",
      "summary": "Creates an Office of Artificial Intelligence under the attorney general to register and regulate AI companies.",
@@ -416,7 +416,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Changes to mail and in-person voting",
      "bill": "SB 72",
      "summary": "Would let voters request a mail ballot in some emergencies and cast mail ballots in person at certain polling places.",
@@ -451,7 +451,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Online voter registration",
      "bill": "HB 150",
      "summary": "Texas is one of eight states where people can’t register to vote online.",
@@ -481,7 +481,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "End data center tax breaks",
      "bill": "HB 167",
      "summary": "Repeals the sales tax exemptions for data centers and large data center projects.",
@@ -496,7 +496,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "SNAP for more college students",
      "bill": "HB 1436",
      "summary": "Changes the rules on when college students can get food assistance.",
@@ -541,7 +541,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Human oversight of high-risk AI",
      "bill": "HB 510",
      "summary": "Requires that people can oversee and override certain high-risk AI systems, with fines for violations.",
@@ -561,7 +561,7 @@
   "NJ": {
    "inProgress": [
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Election Integrity and Voter Protection Act",
      "summary": "Bars federal agents and military personnel from intimidating voters at polling places.",
      "status": "Awaiting governor",
@@ -591,7 +591,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "Feed to Succeed Act",
      "bill": "A 5658",
      "summary": "Would expand free school breakfast to every student.",
@@ -606,7 +606,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Privacy rules for AI chatbots",
      "bill": "A 5607",
      "summary": "Limits how chatbot companies use and keep people’s chats, and bans selling them.",
@@ -635,7 +635,7 @@
   "NM": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Frontier AI Safety and Accountability Act",
      "summary": "Would make the largest AI developers assess and disclose catastrophic risks, backed by independent audits. Announced by Attorney General Raúl Torrez and Rep. Linda Serrato.",
      "status": "Planned for 2027",
@@ -672,7 +672,7 @@
   "NC": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "End subsidies for data centers",
      "summary": "Gov. Josh Stein says he will work with the new legislature so taxpayers stop subsidizing data centers.",
      "status": "Planned for 2027",
@@ -686,7 +686,7 @@
   "OR": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Statewide rules for data centers",
      "summary": "Gov. Tina Kotek says she’ll introduce a bill on water, energy and disclosure when the session opens and wants it passed within 60 days.",
      "status": "Planned for 2027",
@@ -728,7 +728,7 @@
   "VA": {
    "inProgress": [
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Pause on new data centers",
      "bill": "SB 843",
      "summary": "A moratorium on data centers with new state permits and local approval.",
@@ -773,7 +773,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Limits on AI in therapy",
      "bill": "SB 877",
      "summary": "Covers how mental health providers may use AI, with civil penalties.",
@@ -788,7 +788,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Public hearings on data centers",
      "bill": "SB 841",
      "summary": "Sets public hearing and notice requirements for data center projects.",
@@ -866,7 +866,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "End data center tax breaks",
      "bill": "SB 5010",
      "summary": "Ends the state’s sales tax exemptions for data centers.",
@@ -881,7 +881,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "ai",
+     "issue": "tech",
      "title": "Chatbot protections for kids",
      "bill": "SB 5004",
      "summary": "Adds protections for minors who use AI companion chatbots.",
@@ -911,7 +911,7 @@
      "checked": "2026-12-22"
     },
     {
-     "issue": "voting-rights",
+     "issue": "democracy",
      "title": "Voter registration at high schools",
      "bill": "SB 5013",
      "summary": "A pilot grant program for mobile voter registration services for high school seniors.",
@@ -946,7 +946,7 @@
   "WI": {
    "inProgress": [
     {
-     "issue": "social-services",
+     "issue": "affordability",
      "title": "Free school meals for all students",
      "summary": "Senate Majority Leader Dianne Hesselbein says it will be one of the first bills the Senate passes.",
      "status": "Planned for 2027",

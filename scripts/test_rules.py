@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-from fetch_news import one_per_subject, sort_story
+from fetch_news import one_per_subject, pick, sort_story
 from update_bills import STATES as STATE_READERS, combine, legiscan, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
@@ -21,12 +21,16 @@ class Rules(unittest.TestCase):
     def test_sections(self):
         for want, state, title in [
             ("healthcare", "CT", "Appeals court upholds Connecticut's school vaccine requirement"),
-            ("economy", "MN", "Minnesota lawmakers approve a two-year state budget"),
-            ("ai", "CO", "Colorado lawmakers lay out plan for data center tax incentives"),
-            ("ai", "NY", "Hochul plans to soften New York anti-deepfake bill"),
-            ("ai", "CT", "Connecticut Senate passes AI regulation bill"),
+            ("affordability", "MN", "Minnesota lawmakers approve a two-year state budget"),
+            ("tech", "CO", "Colorado lawmakers lay out plan for data center tax incentives"),
+            ("tech", "NY", "Hochul plans to soften New York anti-deepfake bill"),
+            ("tech", "CT", "Connecticut Senate passes AI regulation bill"),
             ("democracy", "NM", "New Mexico certifies Nov. 3 election results"),
-            ("economy", "CA", "California lawmakers approve a higher minimum wage"),
+            ("affordability", "CA", "California lawmakers approve a higher minimum wage"),
+            ("affordability", "MD", "Maryland regulators reject BGE rate hike"),
+            ("affordability", "RI", "Rhode Island transit board restores bus service"),
+            ("tech", "CO", "Colorado lawmakers want new rules for driverless cars"),
+            ("democracy", "OR", "Oregon attorney general sues over warrantless ICE arrests"),
             ("housing", "WA", "Seattle City Council moves to slash developer fees to spur apartments"),
             ("housing", "NJ", "New Jersey lawmakers advance bill to limit rent increases"),
         ]:
@@ -34,6 +38,7 @@ class Rules(unittest.TestCase):
 
     def test_lookalikes(self):
         self.assertNotIn("housing", sections("NJ", "New Jersey lawmakers vote to ban jails from housing ICE detainees"))
+        self.assertNotIn("tech", sections("HI", "Maui officials approve 300-drone show for New Year’s Eve"))
         self.assertNotIn("democracy", sections("WA", "Seattle official pitches primary care overhaul bill"))
 
     def test_dropped(self):
@@ -76,6 +81,14 @@ class Rules(unittest.TestCase):
         self.assertTrue(sections("NJ", title, summary="Joe Vitale is a state senator from Middlesex County."))
         self.assertEqual(sections("NJ", title, summary="Joe Smith is a former state senator."), [])
 
+    def test_age(self):
+        now = dt.datetime(2026, 12, 22)
+        def s(days, loose=False, state="NJ"):
+            return dict(state=state, cats=["tech"], date=now - dt.timedelta(days=days), loose=loose)
+        ages = lambda found: [(now - s["date"]).days for s in pick(found, now)]
+        self.assertEqual(ages([s(d) for d in (1, 2, 3, 4, 5, 6, 9)]), [1, 2, 3, 4, 5, 6])  # enough from this week
+        self.assertEqual(ages([s(1), s(2, True), s(9), s(10), s(11), s(12)]), [1, 2, 9, 10, 11])  # filled up to five
+
     def test_one_per_subject(self):
         def s(title, summary, day):
             return dict(state="NJ", title=title, summary=summary, date=dt.datetime(2026, 12, day))
@@ -96,7 +109,7 @@ class Bills(unittest.TestCase):
         bills = json.loads((Path(__file__).resolve().parent.parent / "data/bills.json").read_text())
         self.assertRegex(bills["checked"], r"^\d{4}-\d\d-\d\d$")
         self.assertEqual(set(bills["states"]), set(STATES))
-        issues = {"healthcare", "voting-rights", "affordability", "ai", "social-services", "housing"}
+        issues = {"healthcare", "affordability", "tech", "democracy", "housing"}
         statuses = {"Awaiting governor", "In conference committee", "Passed one chamber", "In committee", "Awaiting a vote", "Filed for 2027", "Planned for 2027", "Passed both chambers", "Sent back by governor", "Vetoed", "Died", "Partly signed"}
         for state, entry in bills["states"].items():
             stopped = entry.get("stopped", [])
@@ -145,7 +158,7 @@ class Bills(unittest.TestCase):
 
     def test_finished_bills_move(self):
         def entry():
-            return dict(completed=[], inProgress=[dict(issue="ai", title="T", bill="A 1", summary="S", status="Awaiting governor", date="2026-12-01", source="X", url="https://x", track=["2026/A1"])])
+            return dict(completed=[], inProgress=[dict(issue="tech", title="T", bill="A 1", summary="S", status="Awaiting governor", date="2026-12-01", source="X", url="https://x", track=["2026/A1"])])
         old = STATE_READERS["NJ"]
         try:
             for line, home in (("Approved P.L.2026, c.99.", "completed"), ("Absolute Veto", "stopped"), ("Referred to committee", "inProgress")):

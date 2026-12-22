@@ -19,23 +19,32 @@ CATEGORIES = {
         r"abortions?", r"reproductive", r"planned parenthood", r"mifepristone", r"contracepti\w+", r"vaccin\w+", r"measles", r"immuniz\w+",
         r"opioids?", r"fentanyl", r"overdoses?", r"addiction", r"prescription drugs?", r"drug prices?", r"pharmac\w+", r"insulin",
         r"gender-affirming", r"maternal", r"midwi\w+", r"dental", r"hospice", r"medical aid in dying", r"psychiatric"),
-    "economy": rx(
-        r"econom\w+", r"budgets?", r"deficits?", r"shortfalls?", r"tax(?:es|payers?|ation)?", r"tariffs?", r"inflation", r"affordability",
-        r"tolls?", r"minimum wage", r"wages?", r"unemployment", r"layoffs?", r"pensions?", r"workforce",
-        r"cost of living", r"revenues?", r"spending plan", r"jobs report", r"job growth", r"small business\w*", r"business climate",
-        r"tourism", r"manufacturing", r"farm(?:ers?|ing)", r"agricultur\w+", r"utility (?:bills?|rates?|costs?)", r"(?:electric|energy|power) (?:bills?|rates?|costs?|prices?)",
-        r"child ?care", r"snap benefits", r"snap", r"food stamps", r"poverty", r"credit rating", r"recession", r"investments?", r"bond (?:measure|sale|bill)"),
-    "ai": rx(
+    # What things cost families, and the public services that keep those costs down.
+    "affordability": rx(
+        r"affordab\w+", r"cost of living", r"(?:lower|cut|cutting|reduce|rising|high|higher|soaring|living|family|consumer|household) (?:costs?|prices?)", r"inflation", r"pric(?:es|ing)", r"price (?:goug\w+|hikes?|caps?|fixing)", r"overcharg\w+", r"junk fees?", r"(?:hidden|late|overdraft|service) fees?",
+        r"tariffs?", r"grocer(?:y|ies)", r"consumers?", r"consumer protection", r"refunds?", r"rebates?", r"debt (?:relief|collect\w+)", r"student (?:loans?|debt)", r"payday lend\w+", r"scams?", r"antitrust", r"monopol\w+",
+        r"utilit(?:y|ies)", r"(?:electric\w*|energy|power|heating|water|gas|sewer|internet) (?:bills?|rates?|costs?|prices?|assistance|shutoffs?)", r"rate (?:hikes?|increases?|cases?)", r"ratepayers?", r"gas(?:oline)? tax", r"heating (?:oil|aid)", r"public power", r"power grid", r"utility regulators?", r"public (?:utilit\w+|service) commission", r"electricity",
+        r"(?:auto|car) insurance", r"insurance (?:rates?|premiums?|costs?)", r"minimum wage", r"wages?", r"overtime", r"paid (?:family |sick |medical )*leave", r"unemployment (?:benefits|insurance)",
+        r"tax(?:es|payers?|ation)?", r"budgets?", r"deficits?", r"shortfalls?", r"spending plan", r"tolls?", r"poverty", r"guaranteed income", r"baby bonds?",
+        r"child ?care", r"day ?cares?", r"pre-?k", r"preschools?", r"snap", r"food (?:stamps|banks?|assistance|aid|insecurity|benefits)", r"hunger", r"(?:school|free) (?:meals?|lunch(?:es)?|breakfasts?)", r"wic", r"tuition", r"community colleges?", r"free college",
+        r"(?:public|mass|rapid) (?:transit|transportation)", r"transit", r"(?:bus|train|rail|subway|ferry) (?:service|fares?|lines?|routes?|riders?|system)", r"fares?", r"ferr(?:y|ies)", r"light rail", r"public (?:schools?|libraries|library|parks?|works|goods|services|pools?)", r"school (?:funding|budgets?|districts?)", r"librar(?:y|ies)", r"drinking water", r"water (?:systems?|supply|infrastructure)", r"parks department", r"roads?", r"infrastructure"),
+    # AI and data centers, plus the rest of technology policy.
+    "tech": rx(
         r"(?-i:AI)", r"(?-i:A\.I)", r"artificial intelligence", r"generative ai", r"chat ?bots?", r"chatgpt", r"openai", r"anthropic", r"deep ?fakes?",
-        r"machine learning", r"facial recognition", r"algorithmic \w+", r"surveillance pricing",
-        r"data[ -]cent(?:er|re)s?", r"hyperscal\w+", r"server farms?", r"stargate"),
+        r"machine learning", r"facial recognition", r"algorithm\w*", r"surveillance pricing", r"data[ -]cent(?:er|re)s?", r"hyperscal\w+", r"server farms?", r"stargate",
+        r"tech(?:nology|nologies)?", r"big tech", r"social media", r"tiktok", r"instagram", r"snapchat", r"roblox", r"meta platforms", r"google", r"amazon", r"online (?:safety|privacy|platforms?|age)", r"kids online", r"age verification", r"(?:data|digital|consumer|online) privacy", r"data (?:breach\w*|brokers?)",
+        r"cyber\w*", r"hack(?:ed|ers?|ing)", r"ransomware", r"broadband", r"internet access", r"high-speed internet", r"crypto\w*", r"bitcoin", r"semiconductors?", r"chip(?:maker|making| plants?| factor\w+)", r"quantum", r"drones?(?!\W+shows?)", r"license[- ]plate (?:readers?|cameras?)", r"flock(?: safety| cameras?)", r"surveillance (?:cameras?|tech\w*)",
+        r"self-driving", r"driverless", r"autonomous vehicles?", r"robotaxis?", r"waymo", r"robots?", r"cell ?phones?", r"smart ?phones?", r"phone bans?", r"software", r"apps?", r"digital (?:id|equity|services?)", r"startups?"),
     "democracy": rx(
         r"elections? (?:officials?|law|laws|security|integrity|results?|board|commission|administration|clerks?|workers?|deniers?|systems?|rules)",
         r"voting", r"voters?", r"voter (?:id|rolls?|registration)", r"ballots?", r"recounts?", r"turnout", r"gerrymander\w*", r"redistrict\w+", r"congressional maps?",
         r"ranked[- ]choice", r"campaign finance", r"dark money", r"ethics", r"lobby(?:ing|ists?)", r"public records", r"open meetings", r"transparency",
         r"sworn in", r"inaugurat\w+", r"trifecta", r"majority leader", r"(?:house|senate|assembly) speaker", r"speaker of the", r"legislative leaders?", r"committee (?:chairs?|assignments)",
         r"supreme court (?:nomin\w+|race|election|seat|candidates?|vacancy|pick)", r"constitutional amendment", r"civil rights", r"first amendment", r"free speech", r"press freedom", r"national guard", r"corruption", r"bribery",
-        r"special election", r"secretary of state", r"term limits", r"filibuster", r"supermajority", r"primary (?:election|race|challenge\w*|ballot|voters?)", r"primaries", r"certif\w+ (?:the )?election", r"immigration enforcement", r"sanctuary", r"ice agents?", r"due process"),
+        r"special election", r"secretary of state", r"term limits", r"filibuster", r"supermajority", r"primary (?:election|race|challenge\w*|ballot|voters?)", r"primaries", r"certif\w+ (?:the )?election", r"immigration enforcement", r"sanctuary", r"(?-i:ICE)", r"ice agents?", r"due process",
+        r"discriminat\w+", r"segregat\w+", r"racis[mt]", r"racial", r"racially", r"hate crimes?", r"antisemiti\w+", r"islamophobi\w+", r"lgbtq?\S*", r"transgender", r"trans (?:students?|athletes?|people|youth|rights)", r"same-sex", r"marriage equality", r"gay", r"pride flags?",
+        r"equal (?:rights|pay|protection)", r"(?:human|disability|immigrants?|tribal|parental|women[’']s|constitutional|workers?[’']?|tenant) rights", r"immigrants?", r"immigration", r"deport\w+", r"detention (?:centers?|facilit\w+)", r"detainees?", r"asylum", r"diversity", r"dei", r"reparations", r"religious (?:freedom|liberty)", r"book bans?", r"banned books",
+        r"police (?:oversight|reform|accountability|misconduct)", r"use of force", r"solitary confinement", r"wrongful\w* convict\w+", r"clemency", r"pardons?", r"executions?", r"death penalty", r"tribal sovereignty", r"accessib\w+", r"disabilit(?:y|ies)", r"title ix", r"title vi", r"attorney general.s office sues", r"elections?", r"legislative session", r"special session"),
     "housing": rx(
         r"housing(?! (?:ice|immigra\w+|migrants?|inmates?|detainees?|communit\w+)\b)", r"rents?", r"rental (?:assistance|fees?|registry|units?|homes?|propert\w+)", r"renters?", r"tenants?", r"landlords?", r"evict\w*",
         r"(?<!center )zoning", r"home ?buyers?", r"home ?owners?", r"homeownership", r"home ?build\w+", r"(?:new|starter|affordable|manufactured|mobile|vacant|single-family|modular|tiny) homes?", r"home (?:prices?|sales?|repairs?|insurance)",
@@ -51,7 +60,7 @@ NATIONAL = re.compile(
 
 # Things that share keywords with a section but are never state political news.
 JUNK = re.compile(
-    r"\b(?:headlines from|viewpoint|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
+    r"\b(?:headlines from|viewpoint|ayotte|flavor|burrito|obituar\w+|horoscope|recipes?|crossword|quiz|photos of the day|things to do|weather forecast|box score|nfl|nba|mlb|nhl|touchdown|quarterback|coach|playoffs?|bowl game|"
     r"tonight's lottery|lottery numbers|concerts?|movie|album|restaurants?|podcast|newsletter|sponsored|letters? to the editor|gift guide|tax deductions: you win|holiday lights|"
     r"more headlines|headlines from|things to know|weekly download|get involved|morning (?:report|memo|briefing)|open thread|live coverage|happy holidays|santa|christmas|homicide|murder\w*|shooting|stabb\w+|crash|robbery)\b", re.I)
 
@@ -65,12 +74,12 @@ def classify(title, summary, tags):
         b = len({m.lower() for m in pattern.findall(summary)})
         if t:
             scores[cat] = (3 + t + min(g, 1) + min(b, 2), True)
-        elif g and b or (b >= 3 and cat != "ai"):
+        elif g and b or (b >= 3 and cat != "tech"):
             scores[cat] = (1 + min(g, 1) + min(b, 3), False)
     if not scores:
         return []
-    # A headline about a data center always goes to the AI section first.
+    # A headline about a data center always goes to the tech section first.
     center = bool(DATA_CENTER.search(title))
-    order = sorted(scores, key=lambda c: (c == "ai" and center, scores[c][0]), reverse=True)
+    order = sorted(scores, key=lambda c: (c == "tech" and center, scores[c][0]), reverse=True)
     best = order[0]
     return [best] + [c for c in order[1:2] if scores[c][1] and scores[c][0] >= 4]

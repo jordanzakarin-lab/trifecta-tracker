@@ -18,8 +18,7 @@
     "name": "Arizona Mirror",
     "url": "https://azmirror.com/",
     "feed": "https://azmirror.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Arizona Capitol Times",
@@ -31,6 +30,18 @@
     "name": "KJZZ",
     "url": "https://www.kjzz.org/",
     "feed": "https://www.kjzz.org/news.rss"
+   },
+   {
+    "name": "Arizona Luminaria",
+    "url": "https://azluminaria.org/",
+    "feed": "https://azluminaria.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "KTAR",
+    "url": "https://ktar.com/",
+    "feed": "https://ktar.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -79,6 +90,29 @@
     "url": "https://www.mercurynews.com/",
     "feed": "https://www.mercurynews.com/tag/data-centers/feed/",
     "must": true
+   },
+   {
+    "name": "LAist",
+    "url": "https://laist.com/",
+    "feed": "https://laist.com/index.rss"
+   },
+   {
+    "name": "Voice of San Diego",
+    "url": "https://voiceofsandiego.org/",
+    "feed": "https://voiceofsandiego.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Times of San Diego",
+    "url": "https://timesofsandiego.com/",
+    "feed": "https://timesofsandiego.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Mission Local",
+    "url": "https://missionlocal.org/",
+    "feed": "https://missionlocal.org/feed/",
+    "paged": true
    }
   ]
  },
@@ -97,8 +131,7 @@
     "name": "The Colorado Sun",
     "url": "https://coloradosun.com/",
     "feed": "https://coloradosun.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Colorado Politics",
@@ -115,8 +148,7 @@
     "name": "Colorado Newsline",
     "url": "https://coloradonewsline.com/",
     "feed": "https://coloradonewsline.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    }
   ]
  },
@@ -151,6 +183,23 @@
     "name": "Connecticut Public",
     "url": "https://www.ctpublic.org/",
     "feed": "https://www.ctpublic.org/news.rss"
+   },
+   {
+    "name": "New Haven Independent",
+    "url": "https://www.newhavenindependent.org/",
+    "feed": "https://www.newhavenindependent.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "CT Examiner",
+    "url": "https://ctexaminer.com/",
+    "feed": "https://ctexaminer.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "WSHU",
+    "url": "https://www.wshu.org/",
+    "feed": "https://www.wshu.org/connecticut-news.rss"
    }
   ]
  },
@@ -183,8 +232,7 @@
     "url": "https://whyy.org/",
     "feed": "https://whyy.org/feed/",
     "paged": true,
-    "must": true,
-    "search": true
+    "must": true
    },
    {
     "name": "Delaware Public Media",
@@ -207,6 +255,12 @@
     "url": "https://www.wboc.com/",
     "feed": "https://www.wboc.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc",
     "must": true
+   },
+   {
+    "name": "Delaware Live",
+    "url": "https://delawarelive.com/",
+    "feed": "https://delawarelive.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -248,6 +302,24 @@
     "name": "The Garden Island",
     "url": "https://www.thegardenisland.com/",
     "feed": "https://www.thegardenisland.com/?s=%22data+center%22&feed=rss2"
+   },
+   {
+    "name": "Maui Now",
+    "url": "https://mauinow.com/",
+    "feed": "https://mauinow.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Big Island Now",
+    "url": "https://bigislandnow.com/",
+    "feed": "https://bigislandnow.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Kauai Now",
+    "url": "https://kauainownews.com/",
+    "feed": "https://kauainownews.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -271,8 +343,7 @@
     "name": "Capitol News Illinois",
     "url": "https://capitolnewsillinois.com/",
     "feed": "https://capitolnewsillinois.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Capitol Fax",
@@ -284,6 +355,23 @@
     "name": "WTTW",
     "url": "https://news.wttw.com/",
     "feed": "https://news.wttw.com/rss.xml"
+   },
+   {
+    "name": "Block Club Chicago",
+    "url": "https://blockclubchicago.org/",
+    "feed": "https://blockclubchicago.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "WGLT",
+    "url": "https://www.wglt.org/",
+    "feed": "https://www.wglt.org/local-news.rss"
+   },
+   {
+    "name": "Illinois Times",
+    "url": "https://www.illinoistimes.com/",
+    "feed": "https://www.illinoistimes.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -314,8 +402,18 @@
     "name": "Maine Morning Star",
     "url": "https://mainemorningstar.com/",
     "feed": "https://mainemorningstar.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
+   },
+   {
+    "name": "The Maine Monitor",
+    "url": "https://themainemonitor.org/",
+    "feed": "https://themainemonitor.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "WGME",
+    "url": "https://wgme.com/",
+    "feed": "https://wgme.com/news/local.rss"
    }
   ]
  },
@@ -339,13 +437,18 @@
     "name": "Maryland Matters",
     "url": "https://marylandmatters.org/",
     "feed": "https://marylandmatters.org/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "WYPR",
     "url": "https://www.wypr.org/",
     "feed": "https://www.wypr.org/wypr-news.rss"
+   },
+   {
+    "name": "Bethesda Today",
+    "url": "https://bethesdamagazine.com/",
+    "feed": "https://bethesdamagazine.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -379,7 +482,6 @@
     "url": "https://commonwealthbeacon.org/",
     "feed": "https://commonwealthbeacon.org/feed/",
     "paged": true,
-    "search": true,
     "more": [
      "https://commonwealthbeacon.org/tag/labor/feed/"
     ]
@@ -388,6 +490,29 @@
     "name": "GBH News",
     "url": "https://www.wgbh.org/news/politics",
     "feed": "https://www.wgbh.org/news/politics.rss"
+   },
+   {
+    "name": "New Bedford Light",
+    "url": "https://newbedfordlight.org/",
+    "feed": "https://newbedfordlight.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "NEPM",
+    "url": "https://www.nepm.org/",
+    "feed": "https://www.nepm.org/regional-news.rss"
+   },
+   {
+    "name": "Boston.com",
+    "url": "https://www.boston.com/",
+    "feed": "https://www.boston.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Banker & Tradesman",
+    "url": "https://bankerandtradesman.com/",
+    "feed": "https://bankerandtradesman.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -421,13 +546,29 @@
     "name": "Michigan Advance",
     "url": "https://michiganadvance.com/",
     "feed": "https://michiganadvance.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Michigan Public",
     "url": "https://www.michiganpublic.org/",
     "feed": "https://www.michiganpublic.org/politics-government.rss"
+   },
+   {
+    "name": "BridgeDetroit",
+    "url": "https://www.bridgedetroit.com/",
+    "feed": "https://www.bridgedetroit.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Planet Detroit",
+    "url": "https://planetdetroit.org/",
+    "feed": "https://planetdetroit.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "WKAR",
+    "url": "https://www.wkar.org/",
+    "feed": "https://www.wkar.org/wkar-news.rss"
    }
   ]
  },
@@ -462,8 +603,18 @@
     "name": "Minnesota Reformer",
     "url": "https://minnesotareformer.com/",
     "feed": "https://minnesotareformer.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
+   },
+   {
+    "name": "Sahan Journal",
+    "url": "https://sahanjournal.com/",
+    "feed": "https://sahanjournal.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "Bring Me The News",
+    "url": "https://bringmethenews.com/",
+    "feed": "https://bringmethenews.com/.rss/full/"
    }
   ]
  },
@@ -489,13 +640,23 @@
     "name": "Nevada Current",
     "url": "https://nevadacurrent.com/",
     "feed": "https://nevadacurrent.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Las Vegas Sun",
     "url": "https://lasvegassun.com/",
     "feed": "https://lasvegassun.com/feeds/headlines/news/"
+   },
+   {
+    "name": "KUNR",
+    "url": "https://www.kunr.org/",
+    "feed": "https://www.kunr.org/local-stories.rss"
+   },
+   {
+    "name": "This Is Reno",
+    "url": "https://thisisreno.com/",
+    "feed": "https://thisisreno.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -519,15 +680,13 @@
     "name": "NJ Spotlight News",
     "url": "https://www.njspotlightnews.org/",
     "feed": "https://www.njspotlightnews.org/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "New Jersey Monitor",
     "url": "https://newjerseymonitor.com/",
     "feed": "https://newjerseymonitor.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "New Jersey Globe",
@@ -557,15 +716,13 @@
     "name": "Source New Mexico",
     "url": "https://sourcenm.com/",
     "feed": "https://sourcenm.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "New Mexico Political Report",
     "url": "https://nmpoliticalreport.com/",
     "feed": "https://nmpoliticalreport.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "KUNM",
@@ -643,13 +800,29 @@
     "name": "THE CITY",
     "url": "https://www.thecity.nyc/",
     "feed": "https://www.thecity.nyc/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "WAMC",
     "url": "https://www.wamc.org/",
     "feed": "https://www.wamc.org/tags/data-centers.rss"
+   },
+   {
+    "name": "amNewYork",
+    "url": "https://www.amny.com/",
+    "feed": "https://www.amny.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "City Limits",
+    "url": "https://citylimits.org/",
+    "feed": "https://citylimits.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "WXXI",
+    "url": "https://www.wxxinews.org/",
+    "feed": "https://www.wxxinews.org/local-news.rss"
    }
   ]
  },
@@ -678,8 +851,23 @@
     "name": "Oregon Capital Chronicle",
     "url": "https://oregoncapitalchronicle.com/",
     "feed": "https://oregoncapitalchronicle.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
+   },
+   {
+    "name": "Salem Reporter",
+    "url": "https://www.salemreporter.com/",
+    "feed": "https://www.salemreporter.com/feed/",
+    "paged": true
+   },
+   {
+    "name": "KLCC",
+    "url": "https://www.klcc.org/",
+    "feed": "https://www.klcc.org/politics-government.rss"
+   },
+   {
+    "name": "Jefferson Public Radio",
+    "url": "https://www.ijpr.org/",
+    "feed": "https://www.ijpr.org/politics-government.rss"
    }
   ]
  },
@@ -708,13 +896,24 @@
     "name": "Pennsylvania Capital-Star",
     "url": "https://penncapital-star.com/",
     "feed": "https://penncapital-star.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "WESA",
     "url": "https://www.wesa.fm/",
     "feed": "https://www.wesa.fm/politics-government.rss"
+   },
+   {
+    "name": "WITF",
+    "url": "https://www.witf.org/",
+    "feed": "https://www.witf.org/feed/",
+    "paged": true
+   },
+   {
+    "name": "Pittsburgh's Public Source",
+    "url": "https://www.publicsource.org/",
+    "feed": "https://www.publicsource.org/feed/",
+    "paged": true
    }
   ]
  },
@@ -743,8 +942,7 @@
     "name": "Rhode Island Current",
     "url": "https://rhodeislandcurrent.com/",
     "feed": "https://rhodeislandcurrent.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Ocean State Media",
@@ -755,8 +953,12 @@
     "name": "ecoRI News",
     "url": "https://ecori.org/",
     "feed": "https://ecori.org/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
+   },
+   {
+    "name": "WJAR",
+    "url": "https://turnto10.com/",
+    "feed": "https://turnto10.com/politics.rss"
    }
   ]
  },
@@ -779,8 +981,7 @@
     "name": "Virginia Mercury",
     "url": "https://virginiamercury.com/",
     "feed": "https://virginiamercury.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Cardinal News",
@@ -792,6 +993,17 @@
     "name": "WVTF / Radio IQ",
     "url": "https://www.wvtf.org/",
     "feed": "https://www.wvtf.org/news.rss"
+   },
+   {
+    "name": "WHRO",
+    "url": "https://www.whro.org/",
+    "feed": "https://www.whro.org/news.rss"
+   },
+   {
+    "name": "ARLnow",
+    "url": "https://www.arlnow.com/",
+    "feed": "https://www.arlnow.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -820,8 +1032,7 @@
     "name": "Washington State Standard",
     "url": "https://washingtonstatestandard.com/",
     "feed": "https://washingtonstatestandard.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "The Spokesman-Review",
@@ -851,6 +1062,12 @@
     "url": "https://www.heraldnet.com/",
     "feed": "https://www.heraldnet.com/feed/",
     "paged": true
+   },
+   {
+    "name": "PubliCola",
+    "url": "https://publicola.com/",
+    "feed": "https://publicola.com/feed/",
+    "paged": true
    }
   ]
  },
@@ -879,8 +1096,7 @@
     "name": "Wisconsin Examiner",
     "url": "https://wisconsinexaminer.com/",
     "feed": "https://wisconsinexaminer.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Wisconsin Watch",
@@ -920,15 +1136,13 @@
     "name": "Georgia Recorder",
     "url": "https://georgiarecorder.com/",
     "feed": "https://georgiarecorder.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Capitol Beat",
     "url": "https://capitol-beat.org/",
     "feed": "https://capitol-beat.org/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "The Current GA",
@@ -970,8 +1184,7 @@
     "name": "NC Newsline",
     "url": "https://ncnewsline.com/",
     "feed": "https://ncnewsline.com/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "Carolina Public Press",
@@ -992,6 +1205,11 @@
     "more": [
      "https://www.wfae.org/energy-environment.rss"
     ]
+   },
+   {
+    "name": "BPR",
+    "url": "https://www.bpr.org/",
+    "feed": "https://www.bpr.org/bpr-news.rss"
    }
   ]
  },
@@ -1025,8 +1243,7 @@
     "name": "Houston Public Media",
     "url": "https://www.houstonpublicmedia.org/",
     "feed": "https://www.houstonpublicmedia.org/feed/",
-    "paged": true,
-    "search": true
+    "paged": true
    },
    {
     "name": "San Antonio Report",

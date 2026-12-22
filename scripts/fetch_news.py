@@ -3,7 +3,7 @@
 
 Standard library only.  Usage:
     python3 scripts/fetch_news.py               # routine update (merges with existing stories)
-    python3 scripts/fetch_news.py --backfill 6  # also read older feed pages, for first run
+    python3 scripts/fetch_news.py --backfill 6  # read more feed pages, for first run
     python3 scripts/fetch_news.py --reclassify  # re-run the rules without the network
 """
 import argparse
@@ -22,17 +22,13 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import acted, by_official, leads, same_subject, weights, words
+from officials import acted, by_official, involved, leads, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
-KEEP_DAYS = 60       # normal window
-STRETCH_DAYS = 180   # a thin section may reach back this far...
-MIN_SECTION = 6      # ...until it holds this many stories
-FLOOR_DAYS = 540     # and further still, so every section has...
-FLOOR = 2            # ...at least this many stories
-EARLIEST = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)  # never show anything older than this
-SEARCH_TOPICS = ("data center", "artificial intelligence", "affordable housing", "homelessness", "medicaid")  # first-run top-up
+KEEP_DAYS = 14   # nothing older is ever shown
+PREFER_DAYS = 7  # older or looser matches only fill a section up to...
+FILL_TO = 5      # ...this many stories
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
 US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
@@ -96,8 +92,8 @@ def parse(raw):
                        author=clean(f("creator", "author") or next((n.text for a in it.findall("author") for n in a if n.tag == "name" and n.text), "")))
 
 
-def sort_story(it, st, must):
-    """Return the sections a story belongs in, or [] to drop it."""
+def sort_story(it, st, must, loose=False):
+    """Return the sections a story belongs in, or [] to drop it. `loose` is for filling thin sections."""
     title, summary, tags = it["title"], it["summary"], it["tags"]
     if not title or JUNK.search(title):
         return []
@@ -118,7 +114,7 @@ def sort_story(it, st, must):
     other = set(STATE_NAMES.findall(title)) - {st["name"]}
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
-    if not (opinion or acted(title, summary, st["code"], st["local"])):
+    if not (opinion or (involved if loose else acted)(title, summary, st["code"], st["local"])):
         return []
     return classify(title, summary, tags)
 
@@ -145,15 +141,6 @@ def read_source(job):
                 out += list(parse(get(url)))
         except Exception as e:
             print(f"  ! {code} {src['name']} extra feed: {e}", file=sys.stderr)
-    if src.get("search") and pages > 2:
-        for topic in SEARCH_TOPICS:
-            url = src["url"] + "?" + urllib.parse.urlencode({"s": f'"{topic}"', "feed": "rss2"})
-            try:
-                if allowed(url):
-                    out += list(parse(get(url)))
-            except Exception:
-                pass  # optional extra; the main feed already worked
-            time.sleep(0.4)
     return code, src["name"], [dict(i, outlet=src["name"]) for i in out], note
 
 
@@ -173,6 +160,22 @@ def one_per_subject(found, states):
     return sorted(out, key=lambda s: s["date"], reverse=True)
 
 
+def pick(found, now):
+    """This week's solid stories first. Older ones, then looser matches, only fill sections that are still thin."""
+    week, counts, kept = now - dt.timedelta(days=PREFER_DAYS), {}, []
+    tiers = [[], [], [], []]
+    for s in found:
+        tiers[2 * s["loose"] + (s["date"] < week)].append(s)
+    for tier, limit in zip((tiers[0], tiers[2], tiers[1], tiers[3]), (PER_SECTION, FILL_TO, FILL_TO, FILL_TO)):
+        for s in tier:  # newest first
+            cats = [c for c in s["cats"] if counts.get((s["state"], c), 0) < limit]
+            for c in cats:
+                counts[s["state"], c] = counts.get((s["state"], c), 0) + 1
+            if cats:
+                kept.append(dict(s, cats=cats))
+    return sorted(kept, key=lambda s: s["date"], reverse=True)
+
+
 def key(title):
     return re.sub(r"\W+", "", title.lower())[:80]
 
@@ -185,8 +188,6 @@ def main():
     args = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     CUTOFF = now - dt.timedelta(days=KEEP_DAYS)
-    stretch = now - dt.timedelta(days=STRETCH_DAYS)
-    oldest = max(EARLIEST, now - dt.timedelta(days=FLOOR_DAYS))
     states = json.loads((DATA / "states.json").read_text())
     for code, st in states.items():
         st["code"] = code
@@ -197,7 +198,7 @@ def main():
     pool = {}  # (state, url) -> raw story
     for s in old["stories"]:
         if s["state"] in states:
-            pool[s["state"], s["url"]] = dict(s, date=when(s["date"]), tags="", kept=s["cats"])
+            pool[s["state"], s["url"]] = dict(s, date=when(s["date"]), tags="", kept=s["cats"] if set(s["cats"]) <= set(CATEGORIES) else None)
     if args.reclassify:
         for s in pool.values():
             s["kept"] = None
@@ -221,30 +222,32 @@ def main():
     found, titles = [], set()
     for (code, url), s in sorted(pool.items(), key=lambda kv: kv[1]["date"], reverse=True):
         k = key(s["title"])
-        if not oldest <= s["date"] <= now + dt.timedelta(hours=2) or len(seen_in[k]) > 1 or (code, k) in titles:
+        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or len(seen_in[k]) > 1 or (code, k) in titles:
             continue
-        cats = s.get("kept") or sort_story(s, states[code], must.get((code, s["outlet"])))
+        st, m, loose = states[code], must.get((code, s["outlet"])), s.get("loose", False)
+        cats = s.get("kept")
+        if not cats:
+            cats = sort_story(s, st, m)
+            if not cats:
+                cats, loose = sort_story(s, st, m, loose=True), True
         if cats:
             titles.add((code, k))
-            found.append(dict(s, state=code, url=url, cats=cats))
-    stories, counts = [], {}
-    for s in one_per_subject(found, states):
-        code, url = s["state"], s["url"]
-        limit = PER_SECTION if s["date"] >= CUTOFF else MIN_SECTION if s["date"] >= stretch else FLOOR
-        cats = [c for c in s["cats"] if counts.get((code, c), 0) < limit]
-        if not cats:
-            continue
-        for c in cats:
-            counts[code, c] = counts.get((code, c), 0) + 1
+            found.append(dict(s, state=code, url=url, cats=cats, loose=loose))
+    stories, counts = pick(one_per_subject(found, states), now), {}
+    for s in stories:
+        for c in s["cats"]:
+            counts[s["state"], c] = counts.get((s["state"], c), 0) + 1
+    out = []
+    for s in stories:
         text = s["summary"]
         if len(text) > EXCERPT:
             text = text[:EXCERPT].rsplit(" ", 1)[0].rstrip(",;:—- ") + "…"
-        stories.append(dict(state=code, cats=cats, title=s["title"], url=url, outlet=s["outlet"],
-                            date=s["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), summary=text))
+        out.append(dict(state=s["state"], cats=s["cats"], title=s["title"], url=s["url"], outlet=s["outlet"],
+                            date=s["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), summary=text, **({"loose": True} if s["loose"] else {})))
 
     updated = old.get("updated") if args.reclassify else now.strftime("%Y-%m-%dT%H:%M:%SZ")
     head = json.dumps({"updated": updated, "failed": failed}, ensure_ascii=False)[:-1]
-    path.write_text(head + ', "stories": [\n' + ",\n".join(json.dumps(s, ensure_ascii=False) for s in stories) + "\n]}\n")
+    path.write_text(head + ', "stories": [\n' + ",\n".join(json.dumps(s, ensure_ascii=False) for s in out) + "\n]}\n")
     print(f"{len(stories)} stories from {len({s['outlet'] for s in stories})} outlets")
     print("      " + "".join(f"{c[:10]:>12}" for c in CATEGORIES))
     for c in states:

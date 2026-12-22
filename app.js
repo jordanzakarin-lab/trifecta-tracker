@@ -1,19 +1,17 @@
 {
 const TOPICS = [
   ['healthcare', 'Healthcare'],
-  ['economy', 'Economy'],
-  ['ai', 'AI'],
-  ['democracy', 'Democracy'],
-  ['housing', 'Housing'],
-];
-const BILLS = [
-  ['healthcare', 'Healthcare'],
-  ['voting-rights', 'Voting rights'],
   ['affordability', 'Affordability'],
-  ['ai', 'AI'],
-  ['social-services', 'Social services'],
+  ['tech', 'Tech'],
+  ['democracy', 'Democracy & civil rights'],
   ['housing', 'Housing'],
 ];
+const COVERS = {
+  affordability: 'Prices, utility bills, public services and efforts to bring down costs for families.',
+  tech: 'AI, data centers, privacy, social media and other technology policy.',
+  democracy: 'Voting, elections, ethics, equal rights and immigrants’ rights.',
+};
+const MAX_AGE = 14; // days
 // Tile map, [column, row] for each state.
 const GRID = {AK:[0,0],ME:[11,0],WI:[6,1],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],MI:[7,2],NY:[9,2],MA:[10,2],RI:[11,2],
   OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],
@@ -25,7 +23,7 @@ const view = $('view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const href = u => /^https?:\/\//.test(u) ? esc(u) : '#home';
 const slug = name => name.toLowerCase().replace(/ /g, '-');
-const topicName = id => TOPICS.find(t => t[0] === id)[1];
+const topicName = id => esc(TOPICS.find(t => t[0] === id)[1]);
 const pending = st => st.since >= TAKES_OFFICE && new Date().getFullYear() < TAKES_OFFICE;
 const badge = st => st.twoThirds ? ' <span class="two">2/3 state</span>' : pending(st) ? ' <span class="key">New in January</span>' : '';
 // Full trifectas first, then 2/3 states: [[code, state], ...]
@@ -51,14 +49,13 @@ function dated(date) {
   return !m ? String(y) : new Date(y, m - 1, d || 1).toLocaleDateString('en-US', {month: d ? 'short' : 'long', year: 'numeric', ...(d && {day: 'numeric'})});
 }
 const signed = date => (date.length > 4 ? 'Signed ' : 'Enacted in ') + dated(date);
-const issueName = id => BILLS.find(b => b[0] === id)[1];
 
 const law = (b, st) => `<li class="story"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
   ${b.status ? `<p class="status">${esc(b.status)}</p>` : ''}<p>${esc(b.summary)}</p>
   <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `${b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : `<b>${esc(b.bill)}</b>`} · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
 
-const byIssue = bills => `<div class="grid">${BILLS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
-  `<div><h4>${name}</h4><ul>${bills.filter(b => b.issue === id).map(b => law(b)).join('')}</ul></div>`).join('')}</div>`;
+const byIssue = bills => `<div class="grid">${TOPICS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
+  `<div><h4>${esc(name)}</h4><ul>${bills.filter(b => b.issue === id).map(b => law(b)).join('')}</ul></div>`).join('')}</div>`;
 
 // The full list on a state page
 function legislation(code) {
@@ -93,14 +90,14 @@ function legislationShort(code, url) {
   const done = [...l.completed].sort((a, b) => b.date.localeCompare(a.date));
   const open = take(l.inProgress, Math.max(4, 8 - done.length));
   const item = b => `<li><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
-    <p><b>${issueName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${b.status ? esc(b.status) : signed(b.date)}</span></p></li>`;
+    <p><b>${topicName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${b.status ? esc(b.status) : signed(b.date)}</span></p></li>`;
   return `<div class="leg"><div class="head"><h3>2027 legislation</h3>${l.completed.length ? '<p><span class="going">In progress</span> <span class="done">Completed</span></p>' : ''}<a href="${url}/legislation">${n === 1 ? 'See the bill' : n ? `All ${n} bills` : 'Legislation'}</a></div>
     ${n ? `<ul>${[...open, ...take(done, 8 - open.length)].map(item).join('')}</ul>` : '<p>Nothing filed or announced yet on these issues.</p>'}</div>`;
 }
 
 // A list that shows `n` stories and a button for the rest.
 function list(items, n, opts) {
-  if (!items.length) return '<p class="empty">Nothing in the past few months from the outlets we follow.</p>';
+  if (!items.length) return '<p class="empty">Nothing in the past two weeks from the outlets we follow.</p>';
   const rest = items.length - n;
   return `<ul>${items.slice(0, n).map((s, i) => story(s, {...opts, summary: opts.summary || i === 0})).join('')}</ul>` +
     (rest > 0 ? `<button type="button" data-more>Show ${rest} more</button>` : '');
@@ -146,7 +143,7 @@ function home() {
       return `<section class="state"><div class="head"><h2><a href="${url}">${esc(st.name)}</a>${badge(st)}</h2><a href="${url}">All ${esc(st.name)} news</a></div>
         <div class="cats">${TOPICS.map(([id, name]) => {
           const top = picks[id] || [];
-          return `<div><h3><a href="#${id}">${name}</a></h3>${top.length ? `<ul>${top.map(s => story(s)).join('')}</ul>` : '<p class="empty">No recent stories.</p>'}</div>`;
+          return `<div><h3><a href="#${id}">${esc(name)}</a></h3>${top.length ? `<ul>${top.map(s => story(s)).join('')}</ul>` : '<p class="empty">No recent stories.</p>'}</div>`;
         }).join('')}</div>${legislationShort(c, url)}</section>`;
     }).join('')).join('')}</div>`);
 }
@@ -156,8 +153,8 @@ function statePage(code) {
   draw(`<div class="band hero short"><div><h1>${esc(st.name)}</h1>
     <p>${st.twoThirds ? `<span class="two">2/3 state</span> ${pending(st) ? 'As of January 2027, Democrats will hold' : 'Democrats hold'} the governor’s office and the state House. Republicans hold the state Senate.` : pending(st) ? `<span class="key">New trifecta</span> Won in November 2026, takes effect in January 2027.` : `Democratic trifecta since ${st.since}.`}</p>${laws[code] ? `<a class="jump" href="#${slug(st.name)}/legislation">Legislation</a>` : ''}</div></div>
     <div class="band sections">${TOPICS.map(([id, name], i) => {
-      lists.push([mine.filter(s => s.cats.includes(id)), i < 2 ? 5 : 4, {}]);
-      return `<section><div class="head"><h2>${name}</h2><a href="#${id}">All states</a></div><div data-list="${i}"></div></section>`;
+      lists.push([mine.filter(s => s.cats.includes(id)), 5, {}]);
+      return `<section><div class="head"><h2>${esc(name)}</h2><a href="#${id}">All states</a></div><div data-list="${i}"></div></section>`;
     }).join('')}</div>
     ${legislation(code)}
     <div class="band outlets"><h2>Where ${esc(st.name)} stories come from</h2>
@@ -169,14 +166,14 @@ function issuesPage() {
   draw(`<div class="band hero short"><div><h1>Browse by issue</h1><p>Pick an issue to read its news from all ${Object.keys(states).length} states.</p></div></div>
     <div class="band">${TOPICS.map(([id, name]) => {
       const seen = new Set(), top = stories.filter(s => s.cats[0] === id && !seen.has(s.state) && seen.add(s.state)).slice(0, 6);
-      return `<section class="state"><div class="head"><h2><a href="#${id}">${name}</a></h2><a href="#${id}">All ${id === 'ai' ? name : name.toLowerCase()} news</a></div>
+      return `<section class="state"><div class="head"><h2><a href="#${id}">${esc(name)}</a></h2><a href="#${id}">All ${esc(name.toLowerCase())} news</a></div>
         <ul class="six">${top.map(s => story(s, {state: true})).join('')}</ul></section>`;
     }).join('')}</div>`);
 }
 
 function issuePage(id) {
   const items = stories.filter(s => s.cats.includes(id)), lists = [];
-  draw(`<div class="band hero short"><div><h1>${topicName(id)}</h1><p>The latest from every state${id === 'ai' ? ', including data centers' : ''}.</p></div></div>
+  draw(`<div class="band hero short"><div><h1>${topicName(id)}</h1><p>${COVERS[id] || 'The latest from every state.'}</p></div></div>
     <div class="band duo">${grouped().flat().map(([c, st], i) => {
       lists.push([items.filter(s => s.state === c), 2, {}]);
       return `<section><div class="head"><h2>${esc(st.name)}${badge(st)}</h2><a href="#${slug(st.name)}">All ${esc(st.name)} news</a></div><div data-list="${i}"></div></section>`;
@@ -195,7 +192,7 @@ function results(q) {
 }
 
 function route(scroll = true) {
-  const [page, part] = location.hash.slice(1).split('/'), id = ({'data-centers': 'ai', 'workers-rights': 'housing'})[page] || page; // old addresses still work
+  const [page, part] = location.hash.slice(1).split('/'), id = ({'data-centers': 'tech', ai: 'tech', economy: 'affordability', 'workers-rights': 'housing'})[page] || page; // old addresses still work
   const code = Object.keys(states).find(c => slug(states[c].name) === id);
   $('state-pick').value = code ? id : 'home';
   const issue = TOPICS.some(t => t[0] === id), onIssues = issue || id === 'issues';
@@ -204,7 +201,7 @@ function route(scroll = true) {
   $('strip').innerHTML = links.map(([h, n]) => `<a href="#${h}"${h === id ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('');
   $('by-state').toggleAttribute('aria-current', !onIssues);
   $('by-issue').toggleAttribute('aria-current', onIssues);
-  document.title = code ? `${states[code].name} | Trifecta Tracker` : issue ? `${topicName(id)} | Trifecta Tracker` : 'Trifecta Tracker';
+  document.title = code ? `${states[code].name} | Trifecta Tracker` : issue ? `${TOPICS.find(t => t[0] === id)[1]} | Trifecta Tracker` : 'Trifecta Tracker';
   if (code) statePage(code); else if (issue) issuePage(id); else if (onIssues) issuesPage(); else home();
   const tab = document.querySelector('#strip [aria-current]');
   $('strip').scrollLeft = tab ? tab.offsetLeft - $('strip').clientWidth / 2 : 0;
@@ -217,14 +214,14 @@ $('q').addEventListener('input', e => { const q = e.target.value.trim(); q.lengt
 $('search').addEventListener('submit', e => e.preventDefault());
 addEventListener('hashchange', () => { $('q').value = ''; route(); });
 addEventListener('claude:export', e => e.detail.setRows('#view', stories.map(s => (
-  {State: states[s.state].name, Topic: s.cats.map(topicName).join(', '), Headline: s.title, Outlet: s.outlet, Date: s.date.slice(0, 10), Link: s.url}))));
+  {State: states[s.state].name, Topic: s.cats.map(c => TOPICS.find(t => t[0] === c)[1]).join(', '), Headline: s.title, Outlet: s.outlet, Date: s.date.slice(0, 10), Link: s.url}))));
 
 const load = f => fetch(f, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 Promise.all([load('data/states.json'), load('data/news.json'), load('data/bills.json').catch(() => ({}))]).then(([a, b, c]) => {
   states = a;
   laws = c.states || {};
   checked = c.checked;
-  stories = b.stories;
+  stories = b.stories.filter(s => Date.now() - new Date(s.date) < MAX_AGE * 864e5);
   $('state-pick').insertAdjacentHTML('beforeend', grouped().map((g, i) => `<optgroup label="${i ? '2/3 states' : 'Trifectas'}">${g.map(([, s]) => `<option value="${slug(s.name)}">${esc(s.name)}</option>`).join('')}</optgroup>`).join(''));
   $('updated').textContent = 'Last updated ' + new Date(b.updated).toLocaleString('en-US', {dateStyle: 'long', timeStyle: 'short'}) + '.';
   route(false);
