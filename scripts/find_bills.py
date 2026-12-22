@@ -2,7 +2,9 @@
 
 Legislatures file thousands of bills and most go nowhere, so a bill is added only when it is moving
 (out of committee or past a chamber), a legislative leader is its lead sponsor, the governor asked
-for it, or an outlet we follow mentions it by number. update_bills.py runs this once a day for each state.
+for it, or an outlet we follow mentions it by number. While a state has fewer than eight bills listed,
+newly filed ones on the core issues fill the gap if a member of the majority party leads them; bills with
+more going for them take those places later. update_bills.py runs this once a day for each state.
 """
 import html
 import re
@@ -11,6 +13,7 @@ SESSION_START = "2027-01-01"
 PREFILING = "2026-07-01"  # nothing done before this belongs to a 2027 session
 PER_TOPIC = 3   # bills added automatically for each state and topic
 ENOUGH = 2      # points a bill needs to be added; see points()
+FILL_TO = 8     # bills in progress to aim for in each state
 SPONSOR_CHECKS = 8  # bills a day in each state whose lead sponsor we look up
 
 # Top leaders for the 2027 sessions (MultiState, Dec. 7, 2026, and later local reports). Update when they change.
@@ -48,9 +51,16 @@ TOPICS = {
 JUNK = re.compile(r"(?i)\b(?:commemorat\w*|memoriali[sz]\w*|in memory|congratulat\w*|honoring|recogni[sz]ing|designat\w+ (?:the|a|an|as|\w+ (?:day|week|month))|awareness (?:day|week|month)|special license plates?|specialty (?:license )?plates?|renam\w+|naming|technical (?:corrections?|changes?|amendments?)|"
                   r"nonsubstantive|proclaim\w*|urging congress|conveyance of|state (?:song|bird|dessert|holiday)|revisor|rental (?:cars?|vehicles?|equipment)|vehicle rentals?|sunset (?:review|date)|restorative housing|isolated confinement|electric personal|bicycles?|commending|celebrating the life|(?:city|town|village|county|township) of)\b")
 KIND = re.compile(r"^(?:[HSA]|[HSA]B|LD|[HS]F|HP|SP|[HSA]JR|[HS]CA|[AS]CA|HD|SD)\d")  # bills and constitutional amendments, not resolutions
-GOVERNOR = re.compile(r"(?i)\b(?:by|at|on) (?:the )?(?:request|behalf) (?:of|-) ?(?:the )?(?:office of the )?(?:governor|administration)|governor['’]s (?:bill|budget|proposal|recommend\w+)|executive budget")
+GOVERNOR = re.compile(r"(?i)\b(?:by|at|on) (?:the )?(?:request|behalf) (?:of|-) ?(?:the )?(?:office of the )?(?:governor|administration)|governor['’]s (?:bill|budget|proposal|recommend\w+)")
 MOVING = re.compile(r"(?i)\breport(?:ed)? (?:out|favorabl\w*|from|with|do pass|and)|\bdo pass|favorabl[ey] report|ought to pass|(?:second|third|2nd|3rd) read(?:ing)?(?! referred)|(?:placed|put) on (?:the )?(?:calendar|consent)|recommended (?:for )?(?:passage|to pass)|passed (?:out of )?committee")
 MENTION = re.compile(r"\b([HSA]\.?B\.?|LD|[HS]F|[HSA]JR|[HS]CA)\s?(\d{1,5})\b|\b([HSA])\.?\s?(\d{3,5})\b")
+
+
+DEAD = re.compile(r"(?i)^left in|\bdied\b|\bfailed\b|withdrawn|stricken|indefinitely|\btabled\b|inexpedient")
+CORE = rx(r"medicaid", r"medical debts?", r"health insurance", r"prescription drugs?", r"drug prices?", r"abortions?", r"reproductive health\w*", r"contracepti\w+", r"vaccin\w+", r"hospitals?", r"minimum wage", r"paid (?:family|sick|medical)", r"child ?care",
+          r"(?:electric|utility|energy) (?:rates?|bills?|costs?)", r"ratepayers?", r"price gouging", r"junk fees?", r"child tax credits?", r"school meals?", r"snap", r"affordab\w+", r"artificial intelligence", r"data cent(?:er|re)s?", r"social media", r"chat ?bots?", r"surveillance pricing",
+          r"(?:data|consumer) privacy", r"license plate readers?", r"facial recognition", r"voting rights", r"voter registration", r"early voting", r"campaign financ\w+", r"redistricting", r"immigration enforcement", r"immigrants?", r"civil rights", r"national popular vote",
+          r"rent (?:increases?|stabilization|control|caps?)", r"evictions?", r"affordable housing", r"tenants?", r"zoning", r"homeless\w*", r"accessory dwelling\w*", r"housing")
 
 
 def topic(title, description=""):
@@ -120,6 +130,12 @@ def lead_sponsor(state, bill):
     return any(int(s.get("sponsor_type_id") or 0) == 1 and is_leader(state, s) for s in bill.get("sponsors", []))
 
 
+def majority(bill):
+    """True when a Democrat leads the bill: they run at least one chamber in every state here, so these can move."""
+    lead = [s for s in bill.get("sponsors", []) if int(s.get("sponsor_type_id") or 0) == 1]
+    return bool(lead) and lead[0].get("party") == "D"
+
+
 def find(state, entry, bills, session, news, api, bill_key):
     """Add the bills worth following to entry["inProgress"]; return notes on what changed."""
     listed = entry["inProgress"] + entry["completed"] + entry.get("stopped", [])
@@ -128,13 +144,15 @@ def find(state, entry, bills, session, news, api, bill_key):
     ok = {}
     for key, b in bills.items():
         number = b["number"].replace(" ", "")
-        if key in have or int(b.get("status") or 0) > 3 or not KIND.match(number) or same(b["title"]) in titles:
+        if key in have or int(b.get("status") or 0) > 3 or DEAD.search(b.get("last_action") or "") or not KIND.match(number) or same(b["title"]) in titles:
             continue
         if (b.get("last_action_date") or b.get("status_date") or "") < (SESSION_START if session["year_start"] < 2027 else PREFILING):
             continue  # carried over from 2026 and not touched since
         t = topic(b["title"], b.get("description") or "")
         if t:
             ok[key] = [points(b, key, news), t, b]
+    if not ok:
+        return []
     try:  # what the leaders have signed on to
         people = [p for p in api("getSessionPeople", id=session["session_id"])["sessionpeople"]["people"] if is_leader(state, p)]
         backed = {b["bill_id"] for p in people for b in api("getSponsoredList", id=p["people_id"])["sponsoredbills"]["bills"] if b["session_id"] == session["session_id"]} if people else set()
@@ -145,6 +163,16 @@ def find(state, entry, bills, session, news, api, bill_key):
     except (KeyError, TypeError, RuntimeError, OSError) as e:
         print(f"  ! {state} leaders: {type(e).__name__} {e if isinstance(e, KeyError) else str()}")
     notes = []
+
+    def add(score, t, b):
+        number = re.sub(r"^([A-Z]+)0*", r"\1 ", b["number"].replace(" ", ""))
+        title, about = tidy(b["title"]), tidy(b.get("description") or "", 220)
+        entry["inProgress"].append(dict(issue=t, title=title, full=b["title"][:400], bill=number, summary="" if about.rstrip("…")[:40].lower() == title.rstrip("…")[:40].lower() or len(about) < 60 else about,
+                                        status="Filed for 2027", date=next((d for d in (b.get("status_date"), b.get("last_action_date")) if re.match(r"20(?:2[6-9]|[3-9]\d)-(?:0[1-9]|1[0-2])-[0-3]\d$", d or "")), SESSION_START), source="LegiScan", url=b["url"],
+                                        track=[f"legiscan:2027/{b['number'].replace(' ', '')}"], auto=score))
+        titles.add(same(b["title"]))
+        notes.append(f"  + {state} {number} ({t}, {score}): {title}")
+
     for score, t, b in sorted(ok.values(), key=lambda x: (x[0], x[2].get("last_action_date") or ""), reverse=True):
         if score < ENOUGH:
             break
@@ -157,11 +185,19 @@ def find(state, entry, bills, session, news, api, bill_key):
                 continue
             entry["inProgress"].remove(weakest)
             notes.append(f"  - {state} {weakest['bill']}: replaced")
-        number = re.sub(r"^([A-Z]+)0*", r"\1 ", b["number"].replace(" ", ""))
-        title, about = tidy(b["title"]), tidy(b.get("description") or "", 220)
-        entry["inProgress"].append(dict(issue=t, title=title, full=b["title"][:400], bill=number, summary="" if about.rstrip("…")[:60].lower() == title.rstrip("…")[:60].lower() else about,
-                                        status="Filed for 2027", date=next((d for d in (b.get("status_date"), b.get("last_action_date")) if re.match(r"20(?:2[6-9]|[3-9]\d)-(?:0[1-9]|1[0-2])-[0-3]\d$", d or "")), SESSION_START), source="LegiScan", url=b["url"],
-                                        track=[f"legiscan:2027/{b['number'].replace(' ', '')}"], auto=score))
-        titles.add(same(b["title"]))
-        notes.append(f"  + {state} {number} ({t}, {score}): {title}")
+        add(score, t, b)
+    # Fill what's left, the topic with the fewest bills first.
+    spare = {k: x for k, x in ok.items() if x[0] < ENOUGH and same(x[2]["title"]) not in titles and CORE.search(x[2]["title"])}
+    for _ in range(SPONSOR_CHECKS * 2):
+        count = {t: sum(b["issue"] == t for b in entry["inProgress"]) for t in TOPICS}
+        open_to = {k: x for k, x in spare.items() if count[x[1]] < PER_TOPIC and same(x[2]["title"]) not in titles}
+        if len(entry["inProgress"]) >= FILL_TO or not open_to:
+            break
+        k = min(open_to, key=lambda k: (count[open_to[k][1]], -len(CORE.findall(open_to[k][2]["title"])), int(re.sub(r"\D", "", k))))
+        score, t, b = spare.pop(k)
+        try:
+            if majority(api("getBill", id=b["bill_id"])["bill"]):
+                add(score, t, b)
+        except (KeyError, RuntimeError, OSError):
+            break
     return notes
