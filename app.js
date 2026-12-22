@@ -2,12 +2,14 @@
 const TOPICS = [
   ['healthcare', 'Healthcare'],
   ['affordability', 'Affordability'],
+  ['education', 'Education & Kids'],
   ['tech', 'Tech'],
   ['democracy', 'Democracy & Rights'],
   ['housing', 'Housing'],
 ];
 const COVERS = {
   affordability: 'Prices, utility bills, public services and efforts to bring down costs for families.',
+  education: 'Schools, colleges, child care, school meals and services for children.',
   tech: 'AI, data centers, privacy, social media and other technology policy.',
   democracy: 'Voting, elections, money in politics, ethics, civil rights and immigrants’ rights.',
 };

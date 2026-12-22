@@ -39,6 +39,21 @@ class Rules(unittest.TestCase):
         ]:
             self.assertEqual(sections(state, title)[:1], [want], title)
 
+    def test_education_is_not_affordability(self):
+        for state, title, summary in [
+            ("NJ", "Assembly passes universal free school breakfast bill with bipartisan support", ""),
+            ("NY", "Hochul plans to spend billions on universal child care", "The governor would raise taxes to lower costs for families."),
+            ("CA", "State budget review committee recommends rejecting Sac City Unified school budget", "California officials"),
+            ("NJ", "Gov. Sherrill opts NJ into Trump-backed tax credit program", "Donors to scholarship groups get a federal tax credit; teachers unions object."),
+            ("WI", "Wisconsin public school property taxes up again this year", "State lawmakers")]:
+            got = sections(state, title, summary) or sort_story(dict(title=title, summary=summary, tags="", url="https://x.org/a"), dict(STATES[state], code=state), None, loose=True)
+            self.assertEqual(got[:1], ["education"], title)
+            self.assertNotIn("affordability", got, title)
+        self.assertEqual(sections("HI", "Gov. Green signs state budget", "The plan includes money for schools."), ["affordability"])
+        for state, title in [("CT", "Stamford activates automated speed cameras in school zones"), ("WA", "Edmonds City Council bans kratom sales after local teenager’s death"), ("NM", "New Mexico Superintendent of Insurance to hold public comment period for insurance rates")]:
+            self.assertNotIn("education", sections(state, title), title)
+        self.assertEqual(sections("CT", "Connecticut lawmakers back a new child tax credit")[:1], ["affordability"])
+
     def test_lookalikes(self):
         self.assertNotIn("housing", sections("NJ", "New Jersey lawmakers vote to ban jails from housing ICE detainees"))
         self.assertEqual(sections("ME", "White House violated lobbying ban in push for voting bill, watchdog finds"), [])
@@ -189,7 +204,7 @@ class Bills(unittest.TestCase):
         bills = json.loads((Path(__file__).resolve().parent.parent / "data/bills.json").read_text())
         self.assertRegex(bills["checked"], r"^\d{4}-\d\d-\d\d$")
         self.assertEqual(set(bills["states"]), set(STATES))
-        issues = {"healthcare", "affordability", "tech", "democracy", "housing"}
+        issues = {"healthcare", "affordability", "education", "tech", "democracy", "housing"}
         statuses = {"Awaiting governor", "In conference committee", "Passed one chamber", "In committee", "Awaiting a vote", "Filed for 2027", "Planned for 2027", "Passed both chambers", "Sent back by governor", "Vetoed", "Died", "Partly signed"}
         for state, entry in bills["states"].items():
             stopped = entry.get("stopped", [])

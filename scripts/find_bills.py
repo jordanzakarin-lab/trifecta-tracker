@@ -1,4 +1,4 @@
-"""Find new 2027 bills on LegiScan that fit the site's five topics and are worth following.
+"""Find new 2027 bills on LegiScan that fit the site's six topics and are worth following.
 
 Legislatures file thousands of bills and most go nowhere, so a bill is added only when it is moving
 (out of committee or past a chamber), a legislative leader is its lead sponsor, the governor asked
@@ -38,10 +38,12 @@ TOPICS = {
     "healthcare": rx(r"health (?:insurance|insurers?|coverage|benefit\w*|plans?|carriers?|care|facilit\w+|services|equity)", r"healthcare", r"(?:public|mental|behavioral|maternal|reproductive) health\w*", r"medicaid", r"medicare", r"medi-cal", r"masshealth",
                      r"hospitals?", r"nursing (?:homes?|facilit\w+)", r"long-term care", r"home care", r"abortions?", r"contracepti\w+", r"vaccin\w+", r"immuniz\w+", r"prescription drugs?", r"drug (?:pric\w+|costs?|affordability)", r"pharmac\w+", r"insulin",
                      r"opioids?", r"overdoses?", r"medical (?:debts?|bills?|aid in dying|records)", r"gender-affirming", r"midwi\w+", r"infectious diseases?", r"cancer"),
-    "affordability": rx(r"(?:public )?utilit(?:y|ies)", r"electric(?:ity)?(?! (?:vehicles?|bicycles?|bikes?|scooters?))", r"ratepayers?", r"energy (?:costs?|assistance|affordability|bills?|rates?)", r"minimum wage", r"wages", r"overtime", r"paid (?:family|sick|medical|leave)[\w ]*", r"child ?care",
+    "affordability": rx(r"(?:public )?utilit(?:y|ies)", r"electric(?:ity)?(?! (?:vehicles?|bicycles?|bikes?|scooters?))", r"ratepayers?", r"energy (?:costs?|assistance|affordability|bills?|rates?)", r"minimum wage", r"wages", r"overtime", r"paid (?:family|sick|medical|leave)[\w ]*",
                         r"(?:child|earned income|working families|renters?|property) tax(?: credits?| relief| exemptions?)?", r"property tax\w*", r"income tax\w*", r"sales tax\w*", r"price gouging", r"(?:junk|hidden) fees?", r"consumer protection", r"consumers?(?! privacy| data)", r"affordab\w+(?! (?:health|housing|homes?|rental|dwelling))", r"cost of living",
-                        r"snap", r"supplemental nutrition", r"food (?:assistance|insecurity|banks?)", r"school (?:meals?|breakfasts?|lunch\w*)", r"tuition", r"student loans?", r"public (?:transit|transportation)", r"mass transit", r"(?:auto|automobile|motor vehicle|car) insurance", r"unemployment (?:insurance|benefits|compensation)",
-                        r"pre-?kindergarten", r"universal preschool", r"tariffs?", r"groceries", r"grocery"),
+                        r"snap", r"supplemental nutrition", r"food (?:assistance|insecurity|banks?)", r"public (?:transit|transportation)", r"mass transit", r"(?:auto|automobile|motor vehicle|car) insurance", r"unemployment (?:insurance|benefits|compensation)",
+                        r"tariffs?", r"groceries", r"grocery"),
+    "education": rx(r"educat\w+", r"schools?", r"school (?:meals?|breakfasts?|lunch\w*|districts?|boards?|funding|vouchers?)", r"teachers?", r"students?", r"tuition", r"student loans?", r"colleges?", r"universit(?:y|ies)", r"scholarships?", r"literacy", r"pre-?kindergarten", r"(?:universal )?preschool", r"early childhood",
+                    r"child ?care", r"day ?care", r"foster (?:care|children|youth|parents?)", r"child welfare", r"children", r"minors?(?! league)", r"youth", r"juveniles?"),
     "tech": rx(r"artificial intelligence", r"data cent(?:er|re)s?", r"(?:data|consumer|digital|online) privacy", r"personal data", r"social media", r"chat ?bots?", r"deep ?fakes?", r"synthetic media", r"algorithm\w*", r"automated decision\w*", r"surveillance pricing", r"broadband", r"facial recognition", r"biometric\w*",
                r"license plate readers?", r"age verification", r"app stores?", r"autonomous vehicles?", r"cyber ?security", r"crypto ?currenc\w+", r"digital assets?", r"(?:cell|smart) ?phones?", r"wireless communication devices?", r"data brokers?", r"drones?", r"unmanned aircraft"),
     "democracy": rx(r"voting", r"voters?", r"elections?", r"ballots?", r"redistricting", r"gerrymander\w*", r"campaign (?:financ\w+|contributions?|funds?|spending)", r"political (?:contributions?|spending|committees?|advertis\w+)", r"lobby\w*", r"ethics", r"public records", r"open meetings", r"freedom of information",
@@ -60,7 +62,7 @@ DEAD = re.compile(r"(?i)^left in|\bdied\b|\bfailed\b|withdrawn|stricken|indefini
 CORE = rx(r"medicaid", r"medical debts?", r"health insurance", r"prescription drugs?", r"drug prices?", r"abortions?", r"reproductive health\w*", r"contracepti\w+", r"vaccin\w+", r"hospitals?", r"minimum wage", r"paid (?:family|sick|medical)", r"child ?care",
           r"(?:electric|utility|energy) (?:rates?|bills?|costs?)", r"ratepayers?", r"price gouging", r"junk fees?", r"child tax credits?", r"school meals?", r"snap", r"affordab\w+", r"artificial intelligence", r"data cent(?:er|re)s?", r"social media", r"chat ?bots?", r"surveillance pricing",
           r"(?:data|consumer) privacy", r"license plate readers?", r"facial recognition", r"voting rights", r"voter registration", r"early voting", r"campaign financ\w+", r"redistricting", r"immigration enforcement", r"immigrants?", r"civil rights", r"national popular vote",
-          r"rent (?:increases?|stabilization|control|caps?)", r"evictions?", r"affordable housing", r"tenants?", r"zoning", r"homeless\w*", r"accessory dwelling\w*", r"housing")
+          r"rent (?:increases?|stabilization|control|caps?)", r"evictions?", r"affordable housing", r"school funding", r"universal preschool", r"pre-?kindergarten", r"teacher (?:pay|salar\w+|shortage\w*)", r"tuition", r"special education", r"school vouchers?", r"foster care", r"tenants?", r"zoning", r"homeless\w*", r"accessory dwelling\w*", r"housing")
 
 
 def topic(title, description=""):

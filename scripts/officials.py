@@ -151,22 +151,27 @@ NOT_POLICY_NEWS = re.compile(r"(?i)\b(?:commentary|opinion|op-ed|sponsored|top (
                             r"visit|playlist|film|students|teens|churches|faith|rally|protest\w*|vigil|clergy|ap (?:analysis|finds)|takeaways|census|business owners|won the|wins)\b")
 
 
-def news_policy(topic, marker):
+def news_policy(topic, marker, allow=r"trump\S*"):
     """Build a housing_policy() for another subject."""
     def test(title, summary, state, local):
         named = re.search(rf"(?<!\w)(?:{NAMES.get(state, 'zzz')})(?!\w)", title)  # a governor's answer to Trump is state news
-        if not topic.search(title) or not marker.search(f"{title}. {summary}") or NOT_POLICY_NEWS.search(re.sub(r"(?i)trump\S*", "", title) if named else title) or FEDERAL.search(title) or re.search(r"(?i)\b(?:recounts?|midterms?|polls?|candidates?|endorse\w*|q&a|explained|roundup)\b", title):
+        if not topic.search(title) or not marker.search(f"{title}. {summary}") or NOT_POLICY_NEWS.search(re.sub(rf"(?i)\b(?:{allow})\b", "", title) if named or allow != r"trump\S*" else title) or FEDERAL.search(title) or re.search(r"(?i)\b(?:recounts?|midterms?|polls?|candidates?|endorse\w*|q&a|explained|roundup)\b", title):
             return False
         return bool(re.search(rf"(?<!\w)(?:{re.sub(COMPANIES, '', local)}|{NAMES.get(state, 'zzz')}|{state})(?!\w)", f"{title}. {summary}"))
     return test
 
 
 COST_TOPIC = re.compile(r"(?i)\b(?:affordab\w+|cost of living|(?:utility|electric\w*|energy|heating|water|gas|sewer|power) (?:bills?|rates?|costs?|prices?|assistance|shutoffs?)|rate (?:hikes?|increases?|cases?)|ratepayers?|electricity|minimum wage|paid (?:family |sick |medical )*leave|price goug\w+|junk fees?|"
-                        r"child ?care|day ?cares?|pre-?k|preschools?|snap|food (?:stamps|assistance|insecurity|aid|banks?)|(?:school|free) (?:meals?|lunch(?:es)?|breakfasts?)|tuition|free (?:community )?college|student (?:loans?|debt)|(?:property|income|sales|gas|millionaires?) tax(?:es)?|tax (?:relief|cuts?|credits?|hikes?|rebates?|bills?)|"
-                        r"(?:public|mass) trans(?:it|portation)|transit|mbta|septa|(?:bus|train|rail|subway|ferry) (?:service|fares?|lines?|routes?|riders?)|fares?|tolls?|(?:public )?libraries|public (?:schools?|parks?|works)|school (?:funding|budgets?|closures?)|drinking water|(?:state|city|town|county|school) budgets?|budget (?:gap|deficit|shortfall|cuts?)|"
-                        r"unemployment (?:benefits|insurance)|(?:auto|car|home|property) insurance|insurance (?:rates?|premiums?)|municipal grocery|grocery stores?|pricing change|wealth tax|tax on|infrastructure|school tax credit)\b")
+                        r"snap|food (?:stamps|assistance|insecurity|aid|banks?)|(?:property|income|sales|gas|millionaires?) tax(?:es)?|tax (?:relief|cuts?|credits?|hikes?|rebates?|bills?)|"
+                        r"(?:public|mass) trans(?:it|portation)|transit|mbta|septa|(?:bus|train|rail|subway|ferry) (?:service|fares?|lines?|routes?|riders?)|fares?|tolls?|(?:public )?libraries|public (?:parks?|works)|drinking water|(?:state|city|town|county) budgets?|budget (?:gap|deficit|shortfall|cuts?)|"
+                        r"unemployment (?:benefits|insurance)|(?:auto|car|home|property) insurance|insurance (?:rates?|premiums?)|municipal grocery|grocery stores?|pricing change|wealth tax|tax on|infrastructure)\b")
 COST_POLICY = re.compile(r"(?i)\b(?:laws?|legislat\w+|lawmakers?|bills? (?:would|to)|gov|governor|mayor|council\w*|commission\w*|supervisors|officials|regulators?|public utilit\w+|(?:state|city|town|county|school|transit) (?:budget|board|funding|program|agency|department|leaders|officials|aid)|"
                          r"school districts?|voters (?:approved|rejected)|override|ballot|subsid\w+|department of|attorney general|taxpayers?|mbta|septa|authority|federal (?:cuts|funding|aid)|municipal|nv energy|utility)\b")
+SCHOOL_TOPIC = re.compile(r"(?i)\b(?:educat\w+|schools?|superintendents?|classrooms?|teachers?|students|literacy|k-12|colleges?|universit(?:y|ies)|tuition|scholarships?|student (?:loans?|debt)|child ?care|day ?cares?|pre-?k|preschools?|early childhood|head start|after-?school|(?:free|summer) (?:meals?|lunch(?:es)?|breakfasts?)|"
+                          r"foster (?:care|children|kids|youth)|child (?:welfare|poverty|protective)|juvenile justice|children[’']s services|kids|children)\b")
+SCHOOL_POLICY = re.compile(r"(?i)\b(?:laws?|legislat\w+|lawmakers?|bills? (?:would|to)|gov|governor|mayor|council\w*|commission\w*|supervisors|regents|trustees|superintendents?|school (?:boards?|districts?|committee|funding|budgets?|closures?|officials|leaders)|public schools?|state (?:budget|board|funding|program|agency|department|officials|leaders|aid|data)|"
+                           r"department of|education department|subsid\w+|taxpayers?|voters|ballot|enrollment|federal (?:cuts|funding|aid)|(?:teachers?|faculty) unions?|collective bargaining|policy|policies)\b")
+education_policy = news_policy(SCHOOL_TOPIC, SCHOOL_POLICY, r"students|teens|books")
 affordability_policy = news_policy(COST_TOPIC, COST_POLICY)
 tech_policy = news_policy(TECH_TOPIC, TECH_POLICY)
 democracy_policy = news_policy(DEMOCRACY_TOPIC, DEMOCRACY_POLICY)
@@ -243,6 +248,8 @@ january february march april june july august september october november decembe
 def stems(text):
     text = re.sub(r"[ʻ‘]|[’'](?!\w)|(?<!\w)'", "", text.lower())  # quotation marks and okinas
     # A change of speaker gets told many ways: "speaker-apparent", "to step down as House speaker", "run for House speaker".
+    # So does joining the federal school tax credit: "opts into Trump's voucher program", "says no to education tax credit".
+    text = re.sub(r"(?:federal |trump\S* |school |education |private |scholarship |freedom |tuition )+(?:tax[- ]credits?|scholarships?|vouchers?|education)(?: tax[- ]credits?)?(?: program| scheme| decision)?|trump\S* tax[- ]credits?(?: program)?", " schvouc optfed credfed scholfed ", text)
     text = re.sub(r"speaker-(?:in-waiting|apparent)|(?:next|run for|step down as|another term as|become the next) (?:\w+\.? )?(?:house )?speaker\b|speaker (?:vote|race|fight)", " speakership successor vacancy handover ", text)
     text = re.sub(r"[’']s\b", "", text).replace("’", "'").replace("health care", "healthcare").replace("citizens united", "dark money")
     return {re.sub(r"(?:ing|ed|es|s|ly|ion|ions)$", "", w)[:7] for w in re.findall(r"[a-z][a-z'-]{2,}|\d[\d,.]*\d", text) if w not in STOP}
