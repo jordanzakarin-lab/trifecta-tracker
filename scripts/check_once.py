@@ -1,14 +1,12 @@
-import json,re
 import update_bills as U
 seen={}
 def api(op,**a):
     x=U.legiscan_api(op,**a)
     if op=="getBill": seen["b"]=x["bill"]
+    if op=="getSessionList": print("CHECK sessions",a,[(s["session_name"],s["special"],s["year_start"]) for s in x["sessions"][:4]])
+    if op=="getMasterList": print("CHECK numbers",[b["number"] for k,b in x["masterlist"].items() if k!="session"][:3])
     return x
-d=json.loads(U.FILE.read_text())["states"]
-jobs=[(s,"2026/"+n.replace(" ",""),b["date"]) for s,e in d.items() if s in ("CT","NC","IL") for b in e["completed"] for n in re.findall(r"\b[A-Z]{1,3} \d+",b.get("bill") or "")]
-jobs+=[("TX","2025/SB3","vetoed 2025-06-22"),("ME","2026/LD2000",""),("ME","2026/LD517",""),("ME","2026/LD1911",""),("ME","2026/LD468",""),("MD","2026/HB447",""),("IL","2026/HB5472",""),("WI","2026/SB23",""),("RI","2026/H8005",""),("OR","2026/HB4018",""),("PA","2026/HB558","")]
-for s,r,x in jobs:
+for s,r in [("CT","2026/SB196"),("CT","2026/HB5001"),("CT","2026/SB83"),("CT","2025/HB5002"),("NC","2026/HB696"),("NC","2026/SB257"),("NC","2026/HB1104"),("NC","2025/HB171"),("CO","2026/SB189"),("CO","2026/HB1001"),("CO","2025/SB5"),("AZ","2025/SB1109"),("ME","2026/LD2000"),("ME","2026/LD1911"),("MN","2026/HF4240"),("GA","2026/HB463"),("HI","2027/HB1"),("CO","2027/HB1001")]:
     try:
-        a=U.legiscan(s,r,api);b=seen["b"];print("CHECK",s,r,a[0],a[1],"| ours",x,"| ev",[(p["date"],p["event"]) for p in b["progress"] if int(p["event"]) in (3,4,5,7,8)],"" if x else [(h["date"],h["action"][:90]) for h in b["history"][-7:]])
-    except Exception as e: print("CHECK",s,r,type(e).__name__,"| ours",x)
+        a=U.legiscan(s,r,api);b=seen["b"];print("CHECK",s,r,a[0],a[1],"| ev",[(p["date"],p["event"]) for p in b["progress"] if int(p["event"])>2 and int(p["event"])<9],[(h["date"],h["action"][:70]) for h in b["history"][-3:]])
+    except Exception as e: print("CHECK",s,r,type(e).__name__)

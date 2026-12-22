@@ -99,7 +99,6 @@ class Bills(unittest.TestCase):
         issues = {"healthcare", "voting-rights", "affordability", "ai", "social-services", "housing"}
         statuses = {"Awaiting governor", "In conference committee", "Passed one chamber", "In committee", "Awaiting a vote", "Filed for 2027", "Planned for 2027", "Passed both chambers", "Sent back by governor", "Vetoed", "Died", "Partly signed"}
         for state, entry in bills["states"].items():
-            self.assertTrue(entry["completed"] or entry["note"], state)
             stopped = entry.get("stopped", [])
             for b in entry["inProgress"] + stopped:
                 self.assertIn(b["status"], statuses, b["title"])
@@ -107,6 +106,8 @@ class Bills(unittest.TestCase):
                 self.assertIn(b["issue"], issues, b["title"])
                 self.assertRegex(b["date"], r"^20\d\d(-(0[1-9]|1[0-2])(-[0-3]\d)?)?$", b["title"])
                 self.assertGreaterEqual(b["date"], "2026", b["title"])
+            for b in entry["completed"]:
+                self.assertGreaterEqual(b["date"], "2027", b["title"])
                 self.assertTrue(re.match("https://", b["url"]) and b["summary"] and b["source"], b["title"])
 
     def test_status(self):
@@ -127,17 +128,19 @@ class Bills(unittest.TestCase):
         self.assertEqual(combine([("Signed", "2026-03-01", "x"), ("Vetoed", "2026-03-02", "y")], False)[0], "Partly signed")
 
     def test_legiscan(self):
-        def read(actions, events):
+        def read(actions, events, state="AZ"):
             def api(op, **args):
                 return {"getSessionList": {"sessions": [dict(session_id=2, year_start=2027, year_end=2028, special=1), dict(session_id=1, year_start=2027, year_end=2028, special=0)]},
                         "getMasterList": {"masterlist": {"session": {}, "0": dict(number="SB1001", bill_id=9)}} if args.get("id") == 1 else {},
                         "getBill": {"bill": dict(url="https://l", state_link="https://s", status_date="2027-01-01", history=[dict(date=d, action=a) for d, a in actions],
                                                  progress=[dict(date=d, event=e) for d, e in events])}}[op]
-            return legiscan("AZ", "2027/SB1001", api, {})
+            return legiscan(state, "2027/SB1001", api, {})
         first = ("2027-01-10", "Prefiled")
         self.assertEqual(read([first], [("2027-01-10", 1)]), ("Filed for 2027", "2027-01-10", "https://s"))
         self.assertEqual(read([first, ("2027-02-01", "Transmitted to Governor")], [("2027-01-10", 1), ("2027-01-20", 2)])[0], "Awaiting governor")
         self.assertEqual(read([first], [("2027-01-10", 1), ("2027-02-01", 8)])[:2], ("Signed", "2027-02-01"))
+        self.assertEqual(read([first], [("2027-02-01", 4)], "ME")[0], "Passed both chambers")
+        self.assertEqual(read([first, ("2027-02-09", "Signed by the Governor")], [("2027-02-01", 4)], "CT")[:2], ("Signed", "2027-02-09"))
 
     def test_finished_bills_move(self):
         def entry():
@@ -145,9 +148,9 @@ class Bills(unittest.TestCase):
         old = STATE_READERS["NJ"]
         try:
             for line, home in (("Approved P.L.2026, c.99.", "completed"), ("Absolute Veto", "stopped"), ("Referred to committee", "inProgress")):
-                STATE_READERS["NJ"] = (lambda ref, line=line: [("2026-12-20", line)], *old[1:])
+                STATE_READERS["NJ"] = (lambda ref, line=line: [("2027-01-20", line)], *old[1:])
                 e = entry()
-                update_state("NJ", e, "2026-12-22")
+                update_state("NJ", e, "2027-01-22")
                 self.assertEqual([k for k in e if e[k]], [home], line)
             self.assertEqual(e["inProgress"][0]["status"], "Awaiting governor")  # never moves backwards
         finally:

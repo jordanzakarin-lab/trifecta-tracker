@@ -65,11 +65,11 @@ function legislation(code) {
   const l = laws[code];
   if (!l) return '';
   const auto = l.inProgress.map(b => b.checked).filter(Boolean).sort()[0], byHand = l.inProgress.some(b => !b.checked);
-  const asOf = [auto && `${byHand ? 'Bills with a linked number are' : 'Bills are'} checked against the legislature’s own record every few hours, last on ${dated(auto)}.`,
+  const asOf = [auto && `${byHand ? 'Bills with a linked number are' : 'Bills are'} checked automatically, last on ${dated(auto)}.`,
     byHand && `${auto ? 'The rest' : 'Bills'} are listed as they stood on ${dated(checked)}.`, l.inProgress.some(b => /^Planned/.test(b.status)) && '“Planned” means lawmakers have announced a bill but not filed it.'].filter(Boolean).join(' ');
-  return `<section class="band bills" id="legislation" tabindex="-1"><h2>Legislation</h2>
-    <h3 class="going">In progress</h3><p>${l.inProgress.length ? asOf : esc(l.pendingNote || 'No major bills are moving right now.')}</p>${l.inProgress.length ? byIssue(l.inProgress) : ''}
-    <h3 class="done">Completed</h3>${l.note ? `<p>${esc(l.note)}</p>` : '<p>Major bills that became law in 2026.</p>'}${l.completed.length ? byIssue(l.completed) : ''}
+  return `<section class="band bills" id="legislation" tabindex="-1"><h2>Legislation for the 2027 session</h2>
+    <h3 class="going">In progress</h3><p>${l.inProgress.length ? asOf : 'No bills on these issues have been filed or announced yet for the 2027 session.'}</p>${l.inProgress.length ? byIssue(l.inProgress) : ''}
+    ${l.completed.length ? `<h3 class="done">Completed</h3><p>Signed into law in the 2027 session.</p>${byIssue(l.completed)}` : ''}
     ${l.stopped?.length ? `<h3>Vetoed or died</h3>${byIssue(l.stopped)}` : ''}</section>`;
 }
 
@@ -78,7 +78,7 @@ function legislation(code) {
 function legislationShort(code, url) {
   const l = laws[code];
   if (!l) return '';
-  const used = {};
+  const used = {}, n = l.inProgress.length + l.completed.length;
   // Furthest along or newest first, spread over the issues
   const take = (bills, n) => {
     const left = [...bills], out = [];
@@ -94,8 +94,8 @@ function legislationShort(code, url) {
   const open = take(l.inProgress, Math.max(4, 8 - done.length));
   const item = b => `<li><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
     <p><b>${issueName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${b.status ? esc(b.status) : signed(b.date)}</span></p></li>`;
-  return `<div class="leg"><div class="head"><h3>Legislation</h3><p><span class="going">In progress</span> <span class="done">Completed</span></p><a href="${url}/legislation">All ${l.inProgress.length + l.completed.length} bills</a></div>
-    <ul>${[...open, ...take(done, 8 - open.length)].map(item).join('')}</ul></div>`;
+  return `<div class="leg"><div class="head"><h3>2027 legislation</h3>${l.completed.length ? '<p><span class="going">In progress</span> <span class="done">Completed</span></p>' : ''}<a href="${url}/legislation">${n === 1 ? 'See the bill' : n ? `All ${n} bills` : 'Legislation'}</a></div>
+    ${n ? `<ul>${[...open, ...take(done, 8 - open.length)].map(item).join('')}</ul>` : '<p>Nothing filed or announced yet on these issues.</p>'}</div>`;
 }
 
 // A list that shows `n` stories and a button for the rest.
