@@ -242,13 +242,13 @@ def legiscan(state, ref, api=legiscan_api, lists={}):
     year, number = int(ref.split("/")[0]), ref.split("/")[1]
     if (state, year) not in lists:
         sessions = [s for s in api("getSessionList", state=state)["sessions"] if s["year_start"] <= year <= s["year_end"] and not s["special"]]
-        session = max(sessions, key=lambda s: "Regular" in s.get("session_name", ""))
+        session = max(sessions, key=lambda s: "Extra" not in s.get("session_name", ""))
         bills = api("getMasterList", id=session["session_id"])["masterlist"]
         lists[state, year] = {bill_key(b["number"]): b["bill_id"] for k, b in bills.items() if k != "session"}
     bill = api("getBill", id=lists[state, year][bill_key(number)])["bill"]
     history = [(h["date"], h["action"]) for h in bill["history"]]
     now, since = status(history, state) if history else (FILED, bill["status_date"])
-    if now in FINAL and state not in EARLY:  # LegiScan's own milestones decide
+    if now in FINAL and state != "CT":  # LegiScan's own milestones decide
         now, since = FILED, history[0][0]
     for p in bill["progress"]:
         step = EVENTS.get(int(p["event"]))

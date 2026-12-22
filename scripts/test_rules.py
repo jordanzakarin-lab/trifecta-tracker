@@ -141,6 +141,7 @@ class Bills(unittest.TestCase):
         self.assertEqual(read([first], [("2027-01-10", 1), ("2027-02-01", 8)])[:2], ("Signed", "2027-02-01"))
         self.assertEqual(read([first], [("2027-02-01", 4)], "ME")[0], "Passed both chambers")
         self.assertEqual(read([first, ("2027-02-09", "Signed by the Governor")], [("2027-02-01", 4)], "CT")[:2], ("Signed", "2027-02-09"))
+        self.assertEqual(read([first, ("2027-02-09", "Shall this Bill become law notwithstanding the objections of the Governor?")], [("2027-02-01", 4), ("2027-02-09", 5)], "ME")[0], "Vetoed")
 
     def test_finished_bills_move(self):
         def entry():

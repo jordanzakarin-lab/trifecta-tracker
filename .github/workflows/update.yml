@@ -33,7 +33,7 @@ jobs:
       - name: Fetch the latest stories
         run: python3 scripts/fetch_news.py
       - name: Check where bills stand
-        run: python3 scripts/update_bills.py; python3 scripts/check_once.py
+        run: python3 scripts/update_bills.py
         env:
           LEGISCAN_KEY: ${{ secrets.LEGISCAN_KEY }}
         continue-on-error: true
