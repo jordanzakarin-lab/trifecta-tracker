@@ -11,6 +11,7 @@ import re
 
 SESSION_START = "2027-01-01"
 PREFILING = "2026-07-01"  # nothing done before this belongs to a 2027 session
+PACKAGE = 10    # most bills to list together as one package
 PER_TOPIC = 3   # bills added automatically for each state and topic
 ENOUGH = 2      # points a bill needs to be added; see points()
 FILL_TO = 8     # bills in progress to aim for in each state
@@ -100,6 +101,27 @@ def same(title):
     return re.sub(r"\W+", " ", tidy(title, 400).lower()).strip()
 
 
+FILLER = set("an act relating to concerning the of and for in on by a or certain provisions requirements regarding revising making various changes relative with from under state law laws bill amend amending".split())
+
+
+def alike(a, b):
+    """True when two different titles are mostly about the same thing."""
+    a, b = ({w for w in re.findall(r"[a-z]{3,}", tidy(x, 400).lower()) if w not in FILLER} for x in (a, b))
+    return len(a & b) >= 2 and len(a & b) >= 0.5 * min(len(a), len(b))
+
+
+def package(key, bills, ok):
+    """The bills filed back to back with this one, on the same subject: [key, ...] in number order."""
+    letters, n = re.match(r"([A-Z]+)(\d+)", key).groups()
+    out = [key]
+    for step in (-1, 1):
+        i = int(n) + step
+        while (k := f"{letters}{i}") in ok and len(out) < PACKAGE and ok[k][1] == ok[key][1] and alike(bills[k]["title"], bills[key]["title"]) and same(bills[k]["title"]) != same(bills[key]["title"]):
+            out.append(k)
+            i += step
+    return sorted(out, key=lambda k: int(re.sub(r"\D", "", k)))
+
+
 def mentioned(stories, state, bill_key):
     """Numbers of the bills named in this state's stories."""
     out = set()
@@ -173,7 +195,11 @@ def find(state, entry, bills, session, news, api, bill_key):
                                         status="Filed for 2027", date=next((d for d in (b.get("status_date"), b.get("last_action_date")) if re.match(r"20(?:2[6-9]|[3-9]\d)-(?:0[1-9]|1[0-2])-[0-3]\d$", d or "")), SESSION_START), source="LegiScan", url=b["url"],
                                         track=[f"legiscan:2027/{b['number'].replace(' ', '')}"], auto=score))
         titles.add(same(b["title"]))
-        notes.append(f"  + {state} {number} ({t}, {score}): {title}")
+        group = package(bill_key(b["number"].replace(" ", "")), bills, ok)
+        if len(group) > 1:  # list a package as one entry, under its strongest bill's title
+            entry["inProgress"][-1].update(bill=", ".join(re.sub(r"^([A-Z]+)0*", r"\1 ", bills[k]["number"].replace(" ", "")) for k in group), track=[f"legiscan:2027/{bills[k]['number'].replace(' ', '')}" for k in group])
+            titles.update(same(bills[k]["title"]) for k in group)
+        notes.append(f"  + {state} {entry['inProgress'][-1]['bill']} ({t}, {score}): {title}")
 
     for score, t, b in sorted(ok.values(), key=lambda x: (x[0], x[2].get("last_action_date") or ""), reverse=True):
         if score < ENOUGH:

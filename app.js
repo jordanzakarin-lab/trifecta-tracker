@@ -50,10 +50,17 @@ function dated(date) {
   const [y, m, d] = date.split('-').map(Number);
   return !m ? String(y) : new Date(y, m - 1, d || 1).toLocaleDateString('en-US', {month: d ? 'short' : 'long', year: 'numeric', ...(d && {day: 'numeric'})});
 }
+// Bills that moved forward stay highlighted for two full days after we see the change.
+const FRESH = 3; // days, counting the day itself
+const fresh = b => b.forward && Date.now() - new Date(b.moved) < FRESH * 864e5;
+// "2 passed one chamber, 1 in committee"
+const tally = parts => Object.entries(parts.reduce((n, p) => ({...n, [p.status]: (n[p.status] || 0) + 1}), {})).map(([s, n]) => `${n} ${s[0].toLowerCase()}${s.slice(1)}`).join(', ');
+const statusOf = b => b.parts?.length > 1 ? `Package of ${b.parts.length} bills: ${tally(b.parts)}` : b.status || signed(b.date);
+const change = b => b.ahead ? `${b.ahead.join(', ')} moved forward ${dated(b.moved)}` : b.was ? `Was: ${b.was[0].toLowerCase()}${b.was.slice(1)}` : '';
 const signed = date => (date.length > 4 ? 'Signed ' : 'Enacted in ') + dated(date);
 
-const law = (b, st) => `<li class="story"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
-  ${b.status ? `<p class="status">${esc(b.status)}</p>` : ''}${b.summary ? `<p>${esc(b.summary)}</p>` : ''}
+const law = (b, st) => `<li class="story${fresh(b) ? ' moved' : ''}"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
+  ${b.status || b.was || b.parts ? `<p class="status">${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}${esc(statusOf(b))}</p>` : ''}${change(b) ? `<p class="was">${esc(change(b))}</p>` : ''}${b.summary ? `<p>${esc(b.summary)}</p>` : ''}
   <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `${b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : `<b>${esc(b.bill)}</b>`} · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
 
 const byIssue = bills => `<div class="grid">${TOPICS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
@@ -65,7 +72,7 @@ function legislation(code) {
   if (!l) return '';
   const auto = l.inProgress.map(b => b.checked).filter(Boolean).sort()[0], byHand = l.inProgress.some(b => !b.checked);
   const asOf = [auto && `${byHand ? 'Bills with a linked number are' : 'Bills are'} checked automatically, last on ${dated(auto)}.`,
-    byHand && `${auto ? 'The rest' : 'Bills'} are listed as they stood on ${dated(checked)}.`, l.inProgress.some(b => /^Planned/.test(b.status)) && '“Planned” means lawmakers have announced a bill but not filed it.'].filter(Boolean).join(' ');
+    byHand && `${auto ? 'The rest' : 'Bills'} are listed as they stood on ${dated(checked)}.`, l.inProgress.some(b => /^Planned/.test(b.status)) && '“Planned” means lawmakers have announced a bill but not filed it.', l.inProgress.some(fresh) && 'Bills that moved forward in the past two days are highlighted.'].filter(Boolean).join(' ');
   return `<section class="band bills" id="legislation" tabindex="-1"><h2>Legislation for the 2027 session</h2>
     <h3 class="going">In progress</h3><p>${l.inProgress.length ? asOf : 'No bills on these issues have been filed or announced yet for the 2027 session.'}</p>${l.inProgress.length ? byIssue(l.inProgress) : ''}
     ${l.completed.length ? `<h3 class="done">Completed</h3><p>Signed into law in the 2027 session.</p>${byIssue(l.completed)}` : ''}
@@ -80,7 +87,8 @@ function legislationShort(code, url) {
   const used = {}, n = l.inProgress.length + l.completed.length;
   // Furthest along or newest first, spread over the issues
   const take = (bills, n) => {
-    const left = [...bills], out = [];
+    const left = bills.filter(b => !fresh(b)), out = bills.filter(fresh).slice(0, n); // bills that just moved come first
+    out.forEach(b => { used[b.issue] = (used[b.issue] || 0) + 1; });
     while (out.length < n && left.length) {
       const least = Math.min(...left.map(b => used[b.issue] || 0));
       const [b] = left.splice(left.findIndex(b => (used[b.issue] || 0) === least), 1);
@@ -91,8 +99,8 @@ function legislationShort(code, url) {
   };
   const done = [...l.completed].sort((a, b) => b.date.localeCompare(a.date));
   const open = take(l.inProgress, Math.max(4, 8 - done.length));
-  const item = b => `<li><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
-    <p><b>${topicName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${b.status ? esc(b.status) : signed(b.date)}</span></p></li>`;
+  const item = b => `<li${fresh(b) ? ' class="moved"' : ''}><h4><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h4>
+    <p><b>${topicName(b.issue)}</b> <span class="${b.status ? 'going' : 'done'}">${esc(statusOf(b))}</span>${change(b) ? `<span class="was">${esc(change(b))}</span>` : ''}</p></li>`;
   return `<div class="leg"><div class="head"><h3>2027 legislation</h3>${l.completed.length ? '<p><span class="going">In progress</span> <span class="done">Completed</span></p>' : ''}<a href="${url}/legislation">${n === 1 ? 'See the bill' : n ? `All ${n} bills` : 'Legislation'}</a></div>
     ${n ? `<ul>${[...open, ...take(done, 8 - open.length)].map(item).join('')}</ul>` : '<p>Nothing filed or announced yet on these issues.</p>'}</div>`;
 }

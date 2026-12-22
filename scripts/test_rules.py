@@ -302,6 +302,45 @@ class Bills(unittest.TestCase):
         finally:
             U.LISTS, U.legiscan = old, before
 
+    def test_status_changes(self):
+        old = STATE_READERS["NJ"]
+        try:
+            day = {}
+            STATE_READERS["NJ"] = (lambda ref: day[ref], *old[1:])
+            def entry(bill, track, **more):
+                return dict(completed=[], inProgress=[dict(issue="tech", title="T", bill=bill, summary="", status="Filed for 2027", date="2027-01-05", source="X", url="https://x", track=track, **more)])
+            e = entry("A 1", ["2026/A1"])
+            day["2026/A1"] = [("2027-01-20", "Referred to committee")]
+            update_state("NJ", e, "2027-01-21")
+            b = e["inProgress"][0]
+            self.assertEqual((b["was"], b["moved"], b["forward"]), ("Filed for 2027", "2027-01-21", True))
+            update_state("NJ", e, "2027-01-25")  # nothing new, so the date stays
+            self.assertEqual(e["inProgress"][0]["moved"], "2027-01-21")
+            day["2026/A1"] += [("2027-01-26", "Absolute Veto")]
+            update_state("NJ", e, "2027-01-26")
+            self.assertEqual((e["stopped"][0]["was"], "forward" in e["stopped"][0]), ("In committee", False))
+            late = entry("A 1", ["2026/A1"])
+            day["2026/A1"] = [("2027-01-06", "Referred to committee")]
+            update_state("NJ", late, "2027-03-01")  # an old step is dated when it happened, so it isn't highlighted
+            self.assertEqual(late["inProgress"][0]["moved"], "2027-01-06")
+            p = entry("A 1, A 2", ["2026/A1", "2026/A2"])
+            day.update({"2026/A1": [("2027-01-06", "Introduced")], "2026/A2": [("2027-01-06", "Introduced")]})
+            update_state("NJ", p, "2027-01-07")
+            self.assertNotIn("moved", p["inProgress"][0])
+            day["2026/A2"] = [("2027-01-06", "Introduced"), ("2027-01-10", "Passed by the Assembly (55-20-0)")]
+            update_state("NJ", p, "2027-01-10")
+            b = p["inProgress"][0]
+            self.assertEqual((b["status"], b["ahead"], b["forward"], [x["status"] for x in b["parts"]]), ("Filed for 2027", ["A 2"], True, ["Filed for 2027", "Passed one chamber"]))
+        finally:
+            STATE_READERS["NJ"] = old
+
+    def test_packages(self):
+        def group(*rows):
+            bills = {bill_key(n): dict(number=n, title=t) for n, t in rows}
+            return find_bills.package("H11", bills, {k: [0, find_bills.topic(b["title"]), b] for k, b in bills.items()})
+        self.assertEqual(group(("HB10", "Prescription drug prices; reporting"), ("HB11", "Prescription drug prices; review board"), ("HB12", "Prescription drug prices; rebates"), ("HB14", "Prescription drug prices; penalties")), ["H10", "H11", "H12"])
+        self.assertEqual(group(("HB11", "Hospital mergers; review"), ("HB12", "Medicaid dental coverage")), ["H11"])
+
     def test_future_date(self):
         old = STATE_READERS["NJ"]
         try:

@@ -78,6 +78,7 @@ button:hover{background:var(--tint)}
 .leg{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}.leg .head{border:0;padding:0;justify-content:flex-start;gap:20px}.leg .head h3{font-size:19px}.leg .head p{font-size:14px;color:var(--soft)}.leg .head p span+span{margin-left:12px}.leg .head a{margin-left:auto}
 .leg ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:6px}.leg h4{font:600 16px/1.25 "Source Serif 4",Georgia,serif;text-wrap:pretty}.leg h4 a{text-decoration:none}.leg h4 a:hover{text-decoration:underline}
 .leg li p{margin-top:3px;font-size:14px;line-height:1.4;color:var(--soft)}.leg li b{color:var(--ink);font-weight:600}.leg li p span{display:block}
+.moved{background:light-dark(#f6ffc2,#2f3a12);box-shadow:inset 4px 0 0 light-dark(#a9bf00,#e8ff5a)}.leg li.moved{padding:10px 12px 10px 16px;border-radius:3px}.story.moved{padding-inline:16px 12px}.moved p{color:var(--ink)}
 .bills .story h3{font-size:18px;line-height:1.28}.bills li:last-child{border:0}
 .hero .jump{display:inline-block;margin-top:18px;padding:9px 16px;border:1px solid #fff;color:#fff;font-weight:700;text-decoration:none}.hero .jump:hover{background:#ffffff26}
 .outlets{background:var(--tint);padding-block:28px}

@@ -312,6 +312,37 @@ def combine(found, companions):
     return max((f for f in found if RANK[f[0]] == low), key=lambda f: f[1])
 
 
+RECENT = 7  # days; an older step we only just learned of isn't news
+
+
+def note_move(b, now, since, found, today):
+    """Remember what changed, before the new status is written: "was", the day we saw it ("moved") and whether it was a step forward."""
+    recent = str(since) >= (dt.date.fromisoformat(today) - dt.timedelta(days=RECENT)).isoformat()
+    ahead = []
+    if len(found) > 1 and not b.get("companions"):  # a package: each bill moves by itself
+        names, before = b["bill"].split(", "), {p["bill"]: p["status"] for p in b.get("parts", [])}
+        parts = [dict(bill=n, status=f[0], date=str(f[1])) for n, f in zip(names, found)] if len(names) == len(found) else []
+        for p in parts:
+            old = before.get(p["bill"])
+            if str(p["date"]) > today:
+                p.update(status=old or FILED, date=today)
+            if old and p["status"] not in (DIED, VETOED) and RANK[p["status"]] > RANK[old]:
+                ahead.append(p["bill"])
+                recent = recent or p["date"] >= (dt.date.fromisoformat(today) - dt.timedelta(days=RECENT)).isoformat()
+        b["parts"] = parts
+    if now == b["status"] and not ahead:
+        return
+    for k in ("was", "moved", "forward", "ahead"):
+        b.pop(k, None)
+    if now != b["status"]:
+        b["was"] = b["status"]
+    b["moved"] = today if recent else str(since)
+    if ahead or now not in (DIED, VETOED) and RANK.get(now, 0) > RANK.get(b["status"], 0):
+        b["forward"] = True
+    if ahead:
+        b["ahead"] = ahead
+
+
 def update_state(state, entry, today, stories=()):
     notes, keep = [], []
     if os.environ.get("LEGISCAN_KEY") and entry.get("searched") != today:
@@ -335,7 +366,8 @@ def update_state(state, entry, today, stories=()):
                 keep.append(b)
                 continue
         try:
-            now, since, ref = combine([look_up(state, r, today) for r in b["track"]], b.get("companions"))
+            found = [look_up(state, r, today) for r in b["track"]]
+            now, since, ref = combine(found, b.get("companions"))
         except Exception as e:  # keep what we have; "checked" shows how old it is
             notes.append(f"  ! {state} {b['bill']}: {type(e).__name__}{f': {e}' if own else ''}")
             keep.append(b)
@@ -351,12 +383,13 @@ def update_state(state, entry, today, stories=()):
             notes.append(f"  {state} {b['bill']}: {b['status']} -> {now} ({since})")
         if own and len(b["track"]) == 1 and ref != b["track"][0]:
             b["track"], b["bill"] = [ref], re.sub(r"^([A-Z]+)", r"\1 ", ref.split("/")[1])
+        note_move(b, now, since, found, today)
         _, name, link = STATES[state] if own else (None, "LegiScan", str)
         b.update(status=now, date=since, official=link(ref), checked=today, **({"mark": mark} if mark else {}))
         if now == SIGNED and since < SESSION:
             continue  # only laws from the 2027 sessions are listed
         if now == SIGNED:
-            entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date")} | {"source": name, "url": link(ref)})
+            entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date", "was", "moved", "forward", "parts") if k in b} | {"source": name, "url": link(ref)})
         elif now == DIED and "auto" in b:
             continue  # most bills die quietly; only the hand-picked ones are worth reporting
         elif now in FINAL:

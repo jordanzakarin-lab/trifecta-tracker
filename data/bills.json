@@ -62,7 +62,19 @@
       "202720280AB7"
      ],
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB4",
-     "checked": "2026-12-22"
+     "checked": "2026-12-22",
+     "parts": [
+      {
+       "bill": "SB 4",
+       "status": "Filed for 2027",
+       "date": "2026-12-07"
+      },
+      {
+       "bill": "AB 7",
+       "status": "Filed for 2027",
+       "date": "2026-12-07"
+      }
+     ]
     },
     {
      "issue": "tech",
@@ -251,7 +263,10 @@
       "143698"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143698",
-     "checked": "2026-12-22"
+     "checked": "2026-12-22",
+     "was": "Filed for 2027",
+     "moved": "2026-12-17",
+     "forward": true
     },
     {
      "issue": "democracy",
@@ -266,7 +281,10 @@
       "143711"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143711",
-     "checked": "2026-12-22"
+     "checked": "2026-12-22",
+     "was": "Filed for 2027",
+     "moved": "2026-12-17",
+     "forward": true
     }
    ],
    "completed": [],
@@ -722,7 +740,10 @@
       "2026/A5607"
      ],
      "official": "https://www.njleg.state.nj.us/bill-search/2026/A5607",
-     "checked": "2026-12-22"
+     "checked": "2026-12-22",
+     "was": "In committee",
+     "moved": "2026-12-17",
+     "forward": true
     },
     {
      "issue": "education",
