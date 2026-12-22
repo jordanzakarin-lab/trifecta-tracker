@@ -38,6 +38,7 @@ class Rules(unittest.TestCase):
 
     def test_lookalikes(self):
         self.assertNotIn("housing", sections("NJ", "New Jersey lawmakers vote to ban jails from housing ICE detainees"))
+        self.assertEqual(sections("OR", "Newsom’s homelessness task force clears an encampment"), [])
         self.assertNotIn("tech", sections("HI", "Maui officials approve 300-drone show for New Year’s Eve"))
         self.assertNotIn("democracy", sections("WA", "Seattle official pitches primary care overhaul bill"))
 
@@ -91,7 +92,7 @@ class Rules(unittest.TestCase):
 
     def test_one_per_subject(self):
         def s(title, summary, day):
-            return dict(state="NJ", title=title, summary=summary, date=dt.datetime(2026, 12, day))
+            return dict(state="NJ", cats=["affordability"], title=title, summary=summary, date=dt.datetime(2026, 12, day))
         same = [
             s("A diverse coalition backs Sherrill’s decision to join federal scholarship tax credit program", "From activists to lawmakers, the governor's decision drew praise", 3),
             s("Gov. Sherrill opts NJ into Trump-backed tax credit program", "A new federal program extends tax credits to residents who give to nonprofits that issue scholarships", 2),

@@ -180,11 +180,13 @@ def weights(pairs):
     return {w: math.log(n / c) * (.4 if w in COMMON else 1) for w, c in seen.items()}
 
 
-def same_subject(a, b, idf):
-    """a and b are words(...) pairs from the same state."""
+def same_subject(a, b, idf, close=False):
+    """a and b are words(...) pairs from the same state. `close`: they are in the same section too, so less overlap will do."""
     def share(x, y):
         small = min(sum(idf[w] for w in x), sum(idf[w] for w in y))
         return sum(idf[w] for w in x & y) / small if small else 0
     n, m = len(a[0] & b[0]), len(a[1] & b[1])
     score = max(share(a[1], b[1]), .8 * share(a[0], b[1]), .8 * share(b[0], a[1]))
+    if close and (score >= .28 and m >= 3 or score >= .23 and n >= 2 and m >= 4 or score >= .4 and n >= 2):
+        return True
     return score >= .42 and m >= 5 or score >= .29 and (n >= 2 and m >= 4 or n >= 3)

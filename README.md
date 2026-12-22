@@ -8,7 +8,7 @@ Also covers "2/3 states", where Democrats hold the governor's office and one cha
 - `data/news.json`: the collected stories, rewritten by the fetcher.
 - `data/bills.json`: in-progress and completed legislation, by state and issue. New bills are added by hand. `checked` at the top is the day statuses were last confirmed by hand; `date` can be a day, a month or a year. A bill with a `track` list updates itself (see below).
 - `scripts/update_bills.py`: looks up each numbered bill that has a `track` list, updates its status, and moves it to `completed` when signed or `stopped` when vetoed or dead. CA, DE, MA, MI, NV, NJ, NY, VA and WA are read from the legislature's records; each reader's comment shows how to write `track`. All other states use LegiScan once a day (`"track": ["2027/HB101"]`; needs the `LEGISCAN_KEY` repository secret). Maine's signings aren't in LegiScan, so move those by hand. Only laws signed in 2027 or later are listed. Add `"companions": true` when the listed bills are versions of one bill.
-- `scripts/fetch_news.py`: reads every outlet's feed (Python standard library only).
+- `scripts/fetch_news.py`: reads every outlet's feed (Python standard library only). Shows the past week first; `KEEP_DAYS` (14) and `FILL_TO` (5) control how far back thin sections reach.
 - `scripts/officials.py`: keeps only stories about what officials and public agencies are doing, relevant court rulings and op-eds written by officials, and finds stories on the same subject. Update the names in `NAMES` when offices change hands.
 - `scripts/categories.py`: the keyword rules that sort stories into topics.
 

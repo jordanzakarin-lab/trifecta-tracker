@@ -22,7 +22,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from categories import CATEGORIES, JUNK, NATIONAL, classify
-from officials import acted, by_official, involved, leads, same_subject, weights, words
+from officials import NAMES, acted, by_official, involved, leads, same_subject, weights, words
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UA = "TrifectaTracker/1.0 (RSS reader)"
@@ -35,6 +35,7 @@ US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut De
              "Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada "
              "New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island "
              "South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia West_Virginia Wisconsin Wyoming").replace("_", "~").split()
+GOVERNORS = re.compile(r"\b(?:Newsom|Becerra|Hochul|Pritzker|Whitmer|Healey|Shapiro|Spanberger|Sherrill|Ayotte|DeSantis|Lombardo|Kotek|Polis|Lamont)\b")  # names that point to one state
 STATE_NAMES = re.compile(r"\b(?:" + "|".join(s.replace("~", " ") for s in US_STATES) + r")\b")
 
 
@@ -59,6 +60,7 @@ def clean(text):
     text = html.unescape(html.unescape(text or ""))
     text = re.sub(r"(?s)<(script|style|figure).*?</\1>|<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"^.{0,80}Get unlimited access to .*", "", text)  # a paywall notice, not a summary
     text = re.sub(r"\s*(?:The post .* appeared first on .*|Continue reading.*|Read more.*|\[(?:…|\.\.\.)\])$", "", text)
     return re.sub(r"\s+([,.;:!?])", r"\1", text)
 
@@ -111,7 +113,7 @@ def sort_story(it, st, must, loose=False):
         return []
     if not local and (NATIONAL.search(text) or STATE_NAMES.search(text)):
         return []
-    other = set(STATE_NAMES.findall(title)) - {st["name"]}
+    other = set(STATE_NAMES.findall(title)) - {st["name"]} or {g for g in GOVERNORS.findall(title) if g not in NAMES[st["code"]]}
     if other and not re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", title):
         return []
     if not (opinion or (involved if loose else acted)(title, summary, st["code"], st["local"])):
@@ -152,7 +154,7 @@ def one_per_subject(found, states):
         pairs = [words(s["title"], s["summary"][:240], code, st["name"]) for s in mine]
         idf, groups = weights(pairs), []
         for w, s in zip(pairs, mine):  # newest first
-            match = next((g for g in groups if 2 * sum(same_subject(w, x, idf) for x, _ in g) >= len(g)), None)
+            match = next((g for g in groups if 2 * sum(same_subject(w, x, idf, bool(set(s["cats"]) & set(y["cats"]))) for x, y in g) >= len(g)), None)
             match.append((w, s)) if match else groups.append([(w, s)])
         for g in groups:
             best = next((s for _, s in g if g[0][1]["date"] - s["date"] <= dt.timedelta(days=3) and leads(s["title"], code, st["local"])), g[0][1])
