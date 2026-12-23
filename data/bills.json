@@ -16,7 +16,8 @@
       "2027/SB1001"
      ],
      "official": "https://apps.azleg.gov/BillStatus/BillOverview/85769",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "9bb45c441266ba931eacbd52691bbfcb"
     },
     {
      "issue": "affordability",
@@ -31,7 +32,8 @@
       "2027/SCM1001"
      ],
      "official": "https://apps.azleg.gov/BillStatus/BillOverview/85773",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "d260a6af761c600bfc50d1febef46c4c"
     },
     {
      "issue": "tech",
@@ -44,7 +46,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "CA": {
    "inProgress": [
@@ -62,7 +64,7 @@
       "202720280AB7"
      ],
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB4",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "parts": [
       {
        "bill": "SB 4",
@@ -89,7 +91,7 @@
       "202720280SB27"
      ],
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB27",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -115,7 +117,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB6",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "fd74983663933b07522da9680dc3f762"
     },
     {
@@ -133,7 +135,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB33",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "5402ea031189bd5c9fb1934c6de38074"
     },
     {
@@ -151,7 +153,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB39",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "f70ca60874de8b282e6c721334de4167"
     },
     {
@@ -169,7 +171,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB3",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "3b483725016934bcdc8de9ffa71bce9e"
     },
     {
@@ -187,12 +189,12 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB28",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "a169e6207c2db071a90326698732ca6e"
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "CO": {
    "inProgress": [
@@ -216,7 +218,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "CT": {
    "inProgress": [
@@ -231,7 +233,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "DE": {
    "inProgress": [
@@ -248,7 +250,7 @@
       "143703"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143703",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "democracy",
@@ -263,7 +265,7 @@
       "143698"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143698",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "was": "Filed for 2027",
      "moved": "2026-12-17",
      "forward": true
@@ -281,14 +283,14 @@
       "143711"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143711",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "was": "Filed for 2027",
      "moved": "2026-12-17",
      "forward": true
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "HI": {
    "inProgress": [
@@ -303,7 +305,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "IL": {
    "inProgress": [
@@ -318,7 +320,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "ME": {
    "inProgress": [
@@ -335,7 +337,8 @@
       "2027/LD1"
      ],
      "official": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=1&snum=133",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "8782b62a808c16814ebf01fee8ac0868"
     },
     {
      "issue": "tech",
@@ -357,7 +360,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "MD": {
    "inProgress": [
@@ -372,7 +375,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "MA": {
    "inProgress": [
@@ -387,7 +390,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "MI": {
    "inProgress": [
@@ -402,7 +405,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "MN": {
    "inProgress": [
@@ -426,7 +429,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "NV": {
    "inProgress": [
@@ -443,7 +446,7 @@
       "84th2027/13076"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13076/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "affordability",
@@ -458,7 +461,7 @@
       "84th2027/13313"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13313/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -473,7 +476,7 @@
       "84th2027/13226"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13226/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -488,7 +491,7 @@
       "84th2027/13291"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13291/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "healthcare",
@@ -503,7 +506,7 @@
       "84th2027/13096"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13096/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -518,7 +521,7 @@
       "84th2027/13302"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13302/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "education",
@@ -533,7 +536,7 @@
       "84th2027/13309"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13309/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "democracy",
@@ -548,11 +551,11 @@
       "84th2027/13236"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13236/Overview",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "TX": {
    "inProgress": [
@@ -569,7 +572,8 @@
       "2027/HB101"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "cfeca961d04e00548013d1b00b5d5991"
     },
     {
      "issue": "democracy",
@@ -584,7 +588,8 @@
       "2027/HB150"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "8cc4ccbd1ba82bfcee0fb92e6b1501d1"
     },
     {
      "issue": "affordability",
@@ -599,7 +604,8 @@
       "2027/HB132"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB132",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "43708ec6eadeae5fb1d780496cbf37cf"
     },
     {
      "issue": "tech",
@@ -614,7 +620,8 @@
       "2027/HB167"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "7e0bc900932785147190f92d5e3ae3c0"
     },
     {
      "issue": "affordability",
@@ -629,7 +636,8 @@
       "2027/HB1436"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "2a490f43d0af0597fdb3fdaa7ae6dac1"
     },
     {
      "issue": "housing",
@@ -644,7 +652,8 @@
       "2027/HB396"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "a1acd31bd4ccc7474db86ff8c3b3e54a"
     },
     {
      "issue": "affordability",
@@ -659,7 +668,8 @@
       "2027/HB489"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "257c7c2d6101e617ea54694210996ec0"
     },
     {
      "issue": "tech",
@@ -674,11 +684,12 @@
       "2027/HB510"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23",
+     "mark": "631d90bc15237d21473afd58c688ebbd"
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "NJ": {
    "inProgress": [
@@ -695,7 +706,7 @@
      ],
      "bill": "S 4863",
      "official": "https://www.njleg.state.nj.us/bill-search/2026/S4863",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "healthcare",
@@ -710,7 +721,7 @@
      ],
      "bill": "S 4395",
      "official": "https://www.njleg.state.nj.us/bill-search/2026/S4395",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "education",
@@ -725,7 +736,7 @@
       "2026/A5658"
      ],
      "official": "https://www.njleg.state.nj.us/bill-search/2026/A5658",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -740,7 +751,7 @@
       "2026/A5607"
      ],
      "official": "https://www.njleg.state.nj.us/bill-search/2026/A5607",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "was": "In committee",
      "moved": "2026-12-17",
      "forward": true
@@ -756,7 +767,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "NM": {
    "inProgress": [
@@ -780,7 +791,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "NY": {
    "inProgress": [
@@ -799,7 +810,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A48",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "democracy",
@@ -816,7 +827,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S81",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "healthcare",
@@ -833,7 +844,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S98",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -850,7 +861,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A22",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "education",
@@ -867,7 +878,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S32",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "healthcare",
@@ -884,7 +895,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S20",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -901,7 +912,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A28",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "education",
@@ -914,7 +925,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "NC": {
    "inProgress": [
@@ -929,7 +940,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "OR": {
    "inProgress": [
@@ -944,7 +955,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "PA": {
    "inProgress": [
@@ -959,7 +970,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "RI": {
    "inProgress": [
@@ -974,7 +985,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "VA": {
    "inProgress": [
@@ -991,7 +1002,7 @@
       "20271/SB843"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB843",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "affordability",
@@ -1006,7 +1017,7 @@
       "20271/SB838"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB838",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -1021,7 +1032,7 @@
       "20271/SB878"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB878",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -1036,7 +1047,7 @@
       "20271/SB877"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB877",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -1051,7 +1062,7 @@
       "20271/SB841"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB841",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -1066,7 +1077,7 @@
       "20271/SB875"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB875",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "education",
@@ -1083,7 +1094,7 @@
      ],
      "auto": 0,
      "official": "https://lis.virginia.gov/bill-details/20271/SB857",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "775094b089351ee54c7f2acd672a073b"
     },
     {
@@ -1097,7 +1108,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "WA": {
    "inProgress": [
@@ -1116,7 +1127,7 @@
      ],
      "companions": true,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1088&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "affordability",
@@ -1133,7 +1144,7 @@
      ],
      "companions": true,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1115&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -1148,7 +1159,7 @@
       "2027-28/5010"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5010&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "tech",
@@ -1163,7 +1174,7 @@
       "2027-28/5004"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5004&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -1178,7 +1189,7 @@
       "2027-28/1097"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1097&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "democracy",
@@ -1193,7 +1204,7 @@
       "2027-28/5013"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5013&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "healthcare",
@@ -1208,7 +1219,7 @@
       "2027-28/5007"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     {
      "issue": "housing",
@@ -1225,12 +1236,12 @@
      ],
      "auto": 0,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1042&Year=2027&Initiative=false",
-     "checked": "2026-12-22",
+     "checked": "2026-12-23",
      "mark": "1c747377479d14f981cb44ae95a86879"
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "WI": {
    "inProgress": [
@@ -1263,7 +1274,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   },
   "GA": {
    "inProgress": [
@@ -1278,7 +1289,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-22"
+   "searched": "2026-12-23"
   }
  }
 }
