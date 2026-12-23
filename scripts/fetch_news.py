@@ -160,22 +160,22 @@ def read_source(job):
     return code, src["name"], [dict(i, outlet=src["name"]) for i in out], note
 
 
-def wire_states(it, states):
-    """Which states an AP story belongs to, and whether it is a roundup of several states."""
+def wire_state(it, states):
+    """The one state an AP story is most about (None if there isn't one), and whether it is a roundup of several states."""
     top, body = f"{it['title']}. {it['summary']}", clean(re.sub(r"(?i)read more|continue reading", "", it.get("body", "")))
     near = [c for c, st in states.items() if re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", top)]
     # City names are ambiguous, so the story must also name the state, or point to only one.
     named = [c for c in near if len(near) == 1 or c == "WA" or states[c]["name"] in top + body]
-    if named or STATE_NAMES.search(it["title"]):
-        return named, False
-    if not STATEHOUSES.search(top) or len(set(STATE_NAMES.findall(body))) < 3:
-        return [], False
-    out = []
-    for c, st in states.items():
-        n = len(re.findall(r"\bWashington state\b" if c == "WA" else r"(?<!West )\b" + st["name"] + r"\b", body))
-        if n > 1 or n and re.search(NAMES[c], body):
-            out.append(c)
-    return out, True
+    roundup = not named and not STATE_NAMES.search(it["title"])
+    if roundup and (not STATEHOUSES.search(top) or len(set(STATE_NAMES.findall(body))) < 3):
+        return None, False
+
+    def weight(c):  # mentions of the state, then of its officials, then whichever comes first
+        name = r"\bWashington state\b" if c == "WA" else r"(?<!West )\b" + states[c]["name"] + r"\b"
+        at = re.search(name, f"{top} {body}")
+        return len(re.findall(name, f"{top} {body}")), len(re.findall(r"\b(?:" + NAMES[c] + r")\b", f"{top} {body}")), -at.start() if at else -1e9
+    best = max(states if roundup else named, key=weight, default=None)
+    return (None if roundup and weight(best)[0] < 2 else best), roundup
 
 
 def wire_topics(it):
@@ -211,10 +211,10 @@ def read_wire(states):
             print(f"  ! {name}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
         for i in items:
-            codes, roundup = wire_states(i, states)
+            code, roundup = wire_state(i, states)
             cats = wire_topics(i) if roundup else None
-            if cats or not roundup:
-                out += [(c, dict(i, outlet=name, wire="roundup" if roundup else "state", kept=cats)) for c in codes]
+            if code and (cats or not roundup):
+                out.append((code, dict(i, outlet=name, wire="roundup" if roundup else "state", kept=cats)))
     return out
 
 
@@ -329,15 +329,15 @@ def main():
     # The same headline in several states is wire copy, not state news.
     seen_in = {}
     for (code, _), s in pool.items():
-        if s.get("wire"):  # already matched to its states
+        if s.get("wire"):  # already matched to its state
             continue
         seen_in.setdefault(key(s["title"]), set()).add(code)
     must = {(c, x["name"]): x.get("must") for c, st in states.items() for x in st["sources"]}
-    found, titles = [], set()
+    found, titles, wired = [], set(), set()
     local = {(code, key(s["title"])) for (code, _), s in pool.items() if not s.get("wire")}
     for (code, url), s in sorted(pool.items(), key=lambda kv: kv[1]["date"], reverse=True):
         k = key(s["title"])
-        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or (not s.get("wire") and len(seen_in[k]) > 1) or (code, k) in titles or s.get("wire") and (code, k) in local:
+        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or (not s.get("wire") and len(seen_in[k]) > 1) or (code, k) in titles or s.get("wire") and ((code, k) in local or k in wired):
             continue
         st, m, loose = states[code], s.get("wire") or must.get((code, s["outlet"])), s.get("loose", False)
         cats = s.get("kept")
@@ -349,6 +349,8 @@ def main():
                 cats = wire_politics(s, st)
         if cats:
             titles.add((code, k))
+            if s.get("wire"):
+                wired.add(k)  # an AP story is listed under one state only
             found.append(dict(s, state=code, url=url, cats=cats, loose=loose))
     stories, counts = pick(one_per_subject(found, states), now), {}
     for s in stories:

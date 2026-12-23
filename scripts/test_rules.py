@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 import find_bills
-from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking, wire_politics, wire_states, wire_topics
+from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking, wire_politics, wire_state, wire_topics
 from update_bills import STATES as STATE_READERS, bill_key, combine, legiscan, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
@@ -115,11 +115,12 @@ class Rules(unittest.TestCase):
         roundup = it("Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing",
                      "After campaigning on affordability, Democrats who recently gained power in state legislatures and governors’ offices now face the challenge of doing something about it",
                      "<p>Ohio Gov.-elect Amy Acton. In Wisconsin, Democrats lead. Wisconsin lawmakers met. Texas will have split control; Gina Hinojosa won. Missouri and Maine too. West Virginia, West Virginia.</p>")
-        self.assertEqual(wire_states(roundup, states), (["WI", "TX"], True))  # Maine is only mentioned; West Virginia isn't Virginia
+        self.assertEqual(wire_state(roundup, states), ("WI", True))  # the most mentioned; West Virginia isn't Virginia
         self.assertEqual(wire_topics(roundup)[0], "affordability")
-        self.assertEqual(wire_states(it("Ohio Supreme Court upholds state ban", body="Maine, Maine, Oregon, Oregon, Ohio"), states), ([], False))
-        self.assertEqual(wire_states(it("Congress passes a farm bill", body="Maine, Maine, Oregon, Oregon, Ohio"), states), ([], False))
-        self.assertEqual(wire_states(it("Portland council votes", "The Oregon city acted"), states), (["OR"], False))  # not Portland, Maine
+        self.assertEqual(wire_state(it("Ohio Supreme Court upholds state ban", body="Maine, Maine, Oregon, Oregon, Ohio"), states), (None, False))
+        self.assertEqual(wire_state(it("Congress passes a farm bill", body="Maine, Maine, Oregon, Oregon, Ohio"), states), (None, False))
+        self.assertEqual(wire_state(it("Portland council votes", "The Oregon city acted"), states), ("OR", False))  # not Portland, Maine
+        self.assertEqual(wire_state(it("Data in 2 state exchanges exposed", "Illinois and Nevada were hit"), states), ("IL", False))
         pick = "Minnesota Gov.-elect Klobuchar names Democratic US Rep. Kelly Morrison to replace her in the Senate"
         self.assertEqual(wire_politics(it(pick), states["MN"]), ["democracy"])
         self.assertEqual(wire_politics(it("Storms in Texas leave at least 1 dead"), states["TX"]), [])
