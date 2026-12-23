@@ -33,6 +33,11 @@ FILL_TO = 10     # ...this many stories
 PER_SECTION = 30  # newest stories kept for each state + section
 EXCERPT = 180
 REFUSALS = 3      # updates in a row an outlet may refuse before we stop checking it
+# The Associated Press doesn't allow automated reading of its own site; these outlets publish its stories in public feeds.
+WIRE = [("AP via U.S. News", "https://www.usnews.com/rss/news/best-states"),
+        ("AP via ClickOnDetroit", "https://www.clickondetroit.com/arc/outboundfeeds/rss/category/news/politics/?outputType=xml&size=50"),
+        ("AP via ClickOnDetroit", "https://www.clickondetroit.com/arc/outboundfeeds/rss/category/news/national/?outputType=xml&size=50")]
+STATEHOUSES = re.compile(r"(?i)\b(?:states|statehouses?|governors?|legislatures?|state (?:legislat\w+|lawmakers?|governments?|laws?|budgets?|officials|agencies))\b")
 US_STATES = ("Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
              "Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada "
              "New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island "
@@ -92,7 +97,7 @@ def parse(raw):
         link = link.strip()
         if link.startswith(("https://", "http://")) and date:
             yield dict(title=clean(f("title")), url=re.sub(r"[?&](?:utm_[^&#]*|partner=[^&#]*|emc=[^&#]*).*$", "", link),
-                       date=date, summary=clean(f("description", "summary", "content"))[:700], tags=clean(tags),
+                       date=date, summary=clean(f("description", "summary", "content"))[:700], tags=clean(tags), body=f("encoded"),
                        author=clean(f("creator", "author") or next((n.text for a in it.findall("author") for n in a if n.tag == "name" and n.text), "")))
 
 
@@ -155,6 +160,64 @@ def read_source(job):
     return code, src["name"], [dict(i, outlet=src["name"]) for i in out], note
 
 
+def wire_states(it, states):
+    """Which states an AP story belongs to, and whether it is a roundup of several states."""
+    top, body = f"{it['title']}. {it['summary']}", clean(re.sub(r"(?i)read more|continue reading", "", it.get("body", "")))
+    near = [c for c, st in states.items() if re.search(r"(?<!\w)(?:" + st["local"] + r")(?!\w)", top)]
+    # City names are ambiguous, so the story must also name the state, or point to only one.
+    named = [c for c in near if len(near) == 1 or c == "WA" or states[c]["name"] in top + body]
+    if named or STATE_NAMES.search(it["title"]):
+        return named, False
+    if not STATEHOUSES.search(top) or len(set(STATE_NAMES.findall(body))) < 3:
+        return [], False
+    out = []
+    for c, st in states.items():
+        n = len(re.findall(r"\bWashington state\b" if c == "WA" else r"(?<!West )\b" + st["name"] + r"\b", body))
+        if n > 1 or n and re.search(NAMES[c], body):
+            out.append(c)
+    return out, True
+
+
+def wire_topics(it):
+    """Topics for an AP roundup. One about affordability goes there first, even when child care is among the examples."""
+    if JUNK.search(it["title"]):
+        return []
+    cats = classify(it["title"], it["summary"], it.get("tags", ""))
+    return (["affordability"] + [c for c in cats if c != "affordability"])[:2] if re.search(r"(?i)\baffordab", it["title"]) else cats
+
+
+def wire_politics(it, st):
+    """Second chance for an AP story about one state: its top officials, a legislative seat or a state program."""
+    title, top = it["title"], f"{it['title']}. {it['summary']}"
+    if JUNK.search(title) or STATE_NAMES.search(title) and st["name"] not in title:
+        return []
+    cats = classify(title, it["summary"], it.get("tags", ""))
+    if cats and re.search(st["name"] + r"(?:[’']s)? (?:[\w$.,]+ ){0,5}(?:program|law|agency)\b|\bstate (?:\w+ ){0,2}(?:exchanges?|programs?|agency|agencies)\b", top):
+        return cats
+    if re.search(r"(?<!\w)(?:Gov\.|Governor|" + NAMES[st["code"]] + r")(?!\w)|\b[Ss]tate (?:House|Senate|Assembly|legislative) (?:candidate|race|seat|district)", title):
+        return cats or ["democracy"]
+    return []
+
+
+def read_wire(states):
+    """Read the Associated Press stories in WIRE: [(state, story), ...]"""
+    out = []
+    for name, url in WIRE:
+        try:
+            if not allowed(url):
+                raise PermissionError("robots.txt disallows")
+            items = [i for i in parse(get(url)) if "associated press" in i["author"].lower()]
+        except Exception as e:
+            print(f"  ! {name}: {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        for i in items:
+            codes, roundup = wire_states(i, states)
+            cats = wire_topics(i) if roundup else None
+            if cats or not roundup:
+                out += [(c, dict(i, outlet=name, wire="roundup" if roundup else "state", kept=cats)) for c in codes]
+    return out
+
+
 def refusals(before, results):
     """Count refusals in a row for each outlet: {"WA The Seattle Times": 2}.  A robots.txt "no" is final at once."""
     out = {}
@@ -184,13 +247,15 @@ def one_per_subject(found, states):
     """Keep one story per subject in each state: the newest whose headline shows the official acting."""
     out = []
     for code, st in states.items():
-        mine = [s for s in found if s["state"] == code]
+        # Local stories are grouped first, so AP is only added where no local outlet has the story.
+        mine = sorted((s for s in found if s["state"] == code), key=lambda s: bool(s.get("wire")))
         pairs = [words(s["title"], s["summary"][:240], code, st["name"]) for s in mine]
         idf, groups = weights(pairs), []
-        for w, s in zip(pairs, mine):  # newest first
+        for w, s in zip(pairs, mine):  # newest first, then AP
             match = next((g for g in groups if 2 * sum(same_subject(w, x, idf, bool(set(s["cats"]) & set(y["cats"]))) for x, y in g) >= len(g)), None)
             match.append((w, s)) if match else groups.append([(w, s)])
         for g in groups:
+            g = [x for x in g if not x[1].get("wire")] or g
             best = next((s for _, s in g if g[0][1]["date"] - s["date"] <= dt.timedelta(days=3) and leads(s["title"], code, st["local"])), g[0][1])
             out.append(best)
     return sorted(out, key=lambda s: s["date"], reverse=True)
@@ -237,7 +302,7 @@ def main():
             pool[s["state"], s["url"]] = dict(s, date=when(s["date"]), tags="", kept=s["cats"] if set(s["cats"]) <= set(CATEGORIES) else None)
     if args.reclassify:
         for s in pool.values():
-            s["kept"] = None
+            s["kept"] = s["cats"] if s.get("wire") == "roundup" else None
     else:
         jobs = [(c, st, src, args.backfill) for c, st in states.items() for src in st["sources"]]
         with cf.ThreadPoolExecutor(32) as ex:
@@ -248,6 +313,8 @@ def main():
                     print(f"  ! {code} {name}: {note}", file=sys.stderr)
                 for i in items:
                     pool[code, i["url"]] = dict(i, state=code)
+        for code, i in read_wire(states):
+            pool.setdefault((code, i["url"]), dict(i, state=code))
         if len(failed) and sum(map(len, failed.values())) > len(jobs) / 2:
             sys.exit("More than half the feeds failed; leaving news.json unchanged.")
         if os.environ.get("GITHUB_ACTIONS"):  # only the site's own updates count
@@ -262,19 +329,24 @@ def main():
     # The same headline in several states is wire copy, not state news.
     seen_in = {}
     for (code, _), s in pool.items():
+        if s.get("wire"):  # already matched to its states
+            continue
         seen_in.setdefault(key(s["title"]), set()).add(code)
     must = {(c, x["name"]): x.get("must") for c, st in states.items() for x in st["sources"]}
     found, titles = [], set()
+    local = {(code, key(s["title"])) for (code, _), s in pool.items() if not s.get("wire")}
     for (code, url), s in sorted(pool.items(), key=lambda kv: kv[1]["date"], reverse=True):
         k = key(s["title"])
-        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or len(seen_in[k]) > 1 or (code, k) in titles:
+        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or (not s.get("wire") and len(seen_in[k]) > 1) or (code, k) in titles or s.get("wire") and (code, k) in local:
             continue
-        st, m, loose = states[code], must.get((code, s["outlet"])), s.get("loose", False)
+        st, m, loose = states[code], s.get("wire") or must.get((code, s["outlet"])), s.get("loose", False)
         cats = s.get("kept")
         if not cats:
             cats = sort_story(s, st, m)
             if not cats:
                 cats, loose = sort_story(s, st, m, loose=True), True
+            if not cats and s.get("wire") == "state":
+                cats = wire_politics(s, st)
         if cats:
             titles.add((code, k))
             found.append(dict(s, state=code, url=url, cats=cats, loose=loose))
@@ -288,7 +360,7 @@ def main():
         if len(text) > EXCERPT:
             text = text[:EXCERPT].rsplit(" ", 1)[0].rstrip(",;:—- ") + "…"
         out.append(dict(state=s["state"], cats=s["cats"], title=s["title"], url=s["url"], outlet=s["outlet"],
-                            date=s["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), summary=text, **({"loose": True} if s["loose"] else {})))
+                            date=s["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), summary=text, **({"loose": True} if s["loose"] else {}), **({"wire": s["wire"]} if s.get("wire") else {})))
 
     updated = old.get("updated") if args.reclassify else now.strftime("%Y-%m-%dT%H:%M:%SZ")
     head = json.dumps({"updated": updated, "failed": failed, "refused": refused}, ensure_ascii=False)[:-1]

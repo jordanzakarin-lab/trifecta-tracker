@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 import find_bills
-from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking
+from fetch_news import one_per_subject, pick, refusals, sort_story, stop_checking, wire_politics, wire_states, wire_topics
 from update_bills import STATES as STATE_READERS, bill_key, combine, legiscan, status, update_state
 
 STATES = json.loads((Path(__file__).resolve().parent.parent / "data/states.json").read_text())
@@ -109,6 +109,21 @@ class Rules(unittest.TestCase):
         self.assertEqual(ages([s(d / 2) for d in range(1, 13)] + [s(9)]), [int(d / 2) for d in range(1, 13)])  # enough from this week
         self.assertEqual(ages([s(1), s(2, True)] + [s(d / 2) for d in range(16, 28)]), [1, 2] + [int(d / 2) for d in range(16, 24)])  # filled up to ten
 
+    def test_wire(self):
+        states = {c: dict(s, code=c) for c, s in STATES.items()}
+        it = lambda title, summary="", body="": dict(title=title, summary=summary, body=body)
+        roundup = it("Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing",
+                     "After campaigning on affordability, Democrats who recently gained power in state legislatures and governors’ offices now face the challenge of doing something about it",
+                     "<p>Ohio Gov.-elect Amy Acton. In Wisconsin, Democrats lead. Wisconsin lawmakers met. Texas will have split control; Gina Hinojosa won. Missouri and Maine too. West Virginia, West Virginia.</p>")
+        self.assertEqual(wire_states(roundup, states), (["WI", "TX"], True))  # Maine is only mentioned; West Virginia isn't Virginia
+        self.assertEqual(wire_topics(roundup)[0], "affordability")
+        self.assertEqual(wire_states(it("Ohio Supreme Court upholds state ban", body="Maine, Maine, Oregon, Oregon, Ohio"), states), ([], False))
+        self.assertEqual(wire_states(it("Congress passes a farm bill", body="Maine, Maine, Oregon, Oregon, Ohio"), states), ([], False))
+        self.assertEqual(wire_states(it("Portland council votes", "The Oregon city acted"), states), (["OR"], False))  # not Portland, Maine
+        pick = "Minnesota Gov.-elect Klobuchar names Democratic US Rep. Kelly Morrison to replace her in the Senate"
+        self.assertEqual(wire_politics(it(pick), states["MN"]), ["democracy"])
+        self.assertEqual(wire_politics(it("Storms in Texas leave at least 1 dead"), states["TX"]), [])
+
     def test_one_per_subject(self):
         def s(title, summary, day):
             return dict(state="NJ", cats=["affordability"], title=title, summary=summary, date=dt.datetime(2026, 12, day))
@@ -126,6 +141,8 @@ class Rules(unittest.TestCase):
             ("Hawaiʻi's Citizens United law partially blocked, though enthusiasm remains", "A Hawaiʻi district judge partially blocked the state's historic law aimed at curbing \"dark money\" spending in political campaigns.", 19)]]
         self.assertEqual(len(one_per_subject(ruling, {"HI": STATES["HI"]})), 1)
         self.assertNotIn(same[0]["title"], kept)
+        both = [dict(ruling[0], wire="state"), ruling[1]]
+        self.assertEqual([x["title"] for x in one_per_subject(both, {"HI": STATES["HI"]})], [ruling[1]["title"]])  # local outlets before AP
 
 
 class Bills(unittest.TestCase):

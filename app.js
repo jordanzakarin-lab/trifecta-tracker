@@ -168,7 +168,7 @@ function statePage(code) {
     }).join('')}</div>
     ${legislation(code)}
     <div class="band outlets"><h2>Where ${esc(st.name)} stories come from</h2>
-    <p>${st.sources.map(o => `<a href="${href(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' ')}</p>
+    <p>${st.sources.map(o => `<a href="${href(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' ')} <a href="https://apnews.com/" target="_blank" rel="noopener">The Associated Press</a></p>
     ${st.also.length ? `<h2 style="margin-top:18px">Read directly</h2><p>${st.also.map(o => `<a href="${href(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' ')}</p>` : ''}</div>`, lists);
 }
 
