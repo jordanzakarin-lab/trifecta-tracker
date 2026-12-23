@@ -122,12 +122,13 @@
      "details": {
       "bill": "AB6",
       "mark": "fd74983663933b07522da9680dc3f762",
+      "version": 2,
       "sponsors": [
        "LaShae Sharp-Collins (D)",
        "Amy Slavensky (D)",
        "Rick Zbur (D)"
       ],
-      "description": "An act to amend Section 50408 of, and to add Chapter 2.7 (commencing with Section 50489) to Part 2 of Division 31 of, the Health and Safety Code, relating to housing."
+      "text": "This bill would, upon appropriation of the Legislature, establish the California Housing Security Program to provide counties with funding to administer a housing subsidy to eligible persons, as specified, to reduce housing insecurity and help Californians meet their basic housing needs. To create the program, the bill would require the Department of Housing and Community Development, by January 1, 2028, to establish a 2-year pilot program, as specified, and to issue suggested guidelines to establish the program that include, among other things, criteria for program eligibility. The bill would specify that the subsidy would not be considered income for purposes of determining eligibility or benefits for any other public assistance program, nor would participation in other benefits exclude a person from eligibility for the subsidy. Under the bill, an undocumented person, as specified, who otherwise qualifies for the subsidy would be eligible for the subsidy. The bill would require the department, by January 1, 2028, to also provide each county selected to participate in the pilot program with a specified amount of funding for purposes of administering the housing subsidies. The bill would require, by July 1, 2028, a county participating in the pilot program, in consultation with specified entities, to perform prescribed duties, including reviewing the department’s suggested guidelines and developing final guidelines to administer the housing subsidies based on the needs of the"
      }
     },
     {
@@ -150,10 +151,11 @@
      "details": {
       "bill": "S33",
       "mark": "5402ea031189bd5c9fb1934c6de38074",
+      "version": 2,
       "sponsors": [
        "Lola Smallwood-Cuevas (D)"
       ],
-      "description": "An act to amend Sections 12903, 12930, and 12935 of the Government Code, relating to civil rights."
+      "text": "This bill would require the Governor, in making appointments to the council, to make reasonable efforts to ensure that, collectively, the council reflects the racial and ethnic diversity of California and individuals of diverse gender identities. The bill would define “racial and ethnic diversity” to include representation of specified communities. The bill would also require the Governor to strive to appoint members with specified experience or expertise relevant to the mission of the Civil Rights Department. This bill would remove the authority of the council to adopt, promulgate, amend, and rescind suitable rules, regulations and standards, as described above, and would instead assign such authority to the department, as modified. The bill would also revise the council’s authority to instead permit technical assistance to be provided where, in its judgment, the assistance will aid in effectuating the purposes of the act or any law enforced by the department. The bill would authorize the council to meet, upon request, with an employer, employment agency, labor organization, and local governments to identify gaps in existing rules, regulations, and standards, and to research best practices that aid in effectuating the purpose of the act. Digest Key Vote: MAJORITY Appropriation: NO Fiscal Committee: YES Local Program: NO Bill Text The people of the State of California do enact as follows: SECTION 1. Section 12903 of the Government Code is amended to read: 12903. There is in t"
      }
     },
     {
@@ -176,10 +178,11 @@
      "details": {
       "bill": "S39",
       "mark": "f70ca60874de8b282e6c721334de4167",
+      "version": 2,
       "sponsors": [
        "Esmeralda Soria (D)"
       ],
-      "description": "An act to add Part 7.5 (commencing with Section 12965) to Division 6 of the Water Code, relating to water, and making an appropriation therefor."
+      "text": "This bill would establish in the State Treasury the Water Affordability and System Stabilization Fund for holding the principal and income of the Water Affordability and System Stabilization Trust, which the bill would create. The bill would designate the Treasurer as trustee of the trust, as specified, and would require the trustee, among other things, to hold, manage, and invest the principal of the trust with the obligation of providing a growing perpetual source of annual funding to the Water Rate Assistance Fund, administered by the state board, and the Community Water Affordability Assistance Fund, administered by the department, beginning 25 years after the Legislature transfers funding from the General Fund to the Water Affordability and System Stabilization Fund. This bill would require, during the first 25 years following the Legislature’s transfer, 45% of the income of the trust to be transferred from the Water Affordability and System Stabilization Fund to each of the Water Rate Assistance Fund and the Community Water Affordability Assistance Fund, and would continuously appropriate the remaining 10% of the income of the trust to be invested as part of the principal of the trust. After the first 25 years, the bill would require 50% of the income of the trust to be transferred from the Water Affordability and System Stabilization Fund to each of the Water Rate Assistance Fund and the Community Water Affordability Assistance Fund. The bill would continuously appropr"
      }
     },
     {
@@ -202,10 +205,11 @@
      "details": {
       "bill": "AB3",
       "mark": "3b483725016934bcdc8de9ffa71bce9e",
+      "version": 2,
       "sponsors": [
        "Alex Lee (D)"
       ],
-      "description": "An act to add Title 6.91 (commencing with Section 64900) to the Government Code, relating to housing."
+      "text": "This bill would enact the Social Housing Act and would create the California Housing Authority as an independent state body, the mission of which would be to ensure that social housing developments that are produced and acquired align with the goals of eliminating the gap between housing production and regional housing needs assessment targets and preserving affordable housing. The bill would prescribe a definition of social housing that would describe, in addition to housing owned by the authority, housing owned by other entities, as specified, provided that all social housing developed or authorized by the authority would be owned by the authority. Digest Key Vote: MAJORITY Appropriation: NO Fiscal Committee: YES Local Program: NO Bill Text The people of the State of California do enact as follows: SECTION 1. The Legislature finds and declares all of the following: (a) The housing crisis has reached unprecedented and unacceptable proportions in the State of California, where more than two in five households spend greater than 30 percent of their income on housing and more than one in five households spend greater than 50 percent of their income on housing. (b) The United States Department of Housing and Urban Development defines cost-burdened families as those who pay more than 30 percent of their income for housing and may have difficulty affording necessities such as food, clothing, transportation, and medical care. Severe rent burden is defined as paying more than 50 per"
      }
     },
     {
@@ -228,14 +232,16 @@
      "details": {
       "bill": "AB28",
       "mark": "a169e6207c2db071a90326698732ca6e",
+      "version": 2,
       "sponsors": [
        "Mia Bonta (D)"
       ],
-      "description": "An act relating to health care."
+      "text": "This bill would state the intent of the Legislature to enact legislation to increase access to affordable health care coverage. Digest Key Vote: MAJORITY Appropriation: NO Fiscal Committee: NO Local Program: NO Bill Text The people of the State of California do enact as follows: SECTION 1. It is the intent of the Legislature to enact legislation to increase access to affordable health care coverage."
      }
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-23"
   },
   "CO": {
    "inProgress": [
@@ -855,10 +861,11 @@
      "details": {
       "bill": "A48",
       "mark": "7f490883a025d0f684eeadd2d0991a38",
+      "version": 2,
       "sponsors": [
        "Jeffrey Dinowitz (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 48 2027-2028 Regular Sessions IN ASSEMBLY (Prefiled) January 6, 2027 ___________ Introduced by M. of A. DINOWITZ, ROSENTHAL, BENEDETTO, DAVILA, BICHOTTE HERMELYN, WALKER, HOOKS -- read once and referred to the Committee on Housing AN ACT to amend the administrative code of the city of New York, the emergency tenant protection act of nineteen seventy-four and the emer- gency housing rent control law, in relation to surcharges for the installation or use of certain appliances in housing accommodations subject to rent control or rent stabilization The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. The administrative code of the city of New York is amended 2 by adding a new section 26-416.1 to read as follows: 3 § 26-416.1 Surcharges for tenant-installed appliances. The imposition 4 of any surcharge for the installation or use of a tenant-installed 5 appliance is prohibited where the tenant pays for electric utility 6 service. 7 § 2. Section 26-512 of the administrative code of the city of New York 8 is amended by adding a new subdivision h to read as follows: 9 h. The imposition of any surcharge for the installation or use of a 10 tenant-installed appliance is prohibited where the tenant pays for elec- 11 tric utility service. 12 § 3. Section 6 of section 4 of chapter 576 of the laws of 1974, 13 constituting the emergency tenant pro"
+      "text": "AN ACT to amend the administrative code of the city of New York, the emergency tenant protection act of nineteen seventy-four and the emer- gency housing rent control law, in relation to surcharges for the installation or use of certain appliances in housing accommodations subject to rent control or rent stabilization The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. The administrative code of the city of New York is amended 2 by adding a new section 26-416.1 to read as follows: 3 § 26-416.1 Surcharges for tenant-installed appliances. The imposition 4 of any surcharge for the installation or use of a tenant-installed 5 appliance is prohibited where the tenant pays for electric utility 6 service. 7 § 2. Section 26-512 of the administrative code of the city of New York 8 is amended by adding a new subdivision h to read as follows: 9 h. The imposition of any surcharge for the installation or use of a 10 tenant-installed appliance is prohibited where the tenant pays for elec- 11 tric utility service. 12 § 3. Section 6 of section 4 of chapter 576 of the laws of 1974, 13 constituting the emergency tenant protection act of nineteen seventy- 14 four, is amended by adding a new subdivision h to read as follows: 15 h. The imposition of any surcharge for the installation or use of a 16 tenant-installed appliance is prohibited where the tenant pays for elec- 17 tric utility service. 18 § 4. Subdivision 4 of section 4 of chapter 2"
      }
     },
     {
@@ -880,10 +887,11 @@
      "details": {
       "bill": "S81",
       "mark": "82c713487e28b36a83314af449d91b3b",
+      "version": 2,
       "sponsors": [
        "James Skoufis (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 81 2027-2028 Regular Sessions IN SENATE (Prefiled) January 6, 2027 ___________ Introduced by Sen. SKOUFIS -- read twice and ordered printed, and when printed to be committed to the Committee on Crime Victims, Crime and Correction AN ACT to amend the executive law, in relation to enacting the voices of immigrant communities empowering survivors (VOICES) act which provides certification to certain immigrant victims of qualifying criminal activity; and to repeal section 483-dd of the social services law relating to law enforcement assistance with respect to immigration The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. This act shall be known and may be cited as the \"Voices of 2 Immigrant Communities Empowering Survivors (VOICES) Act\". 3 § 2. The executive law is amended by adding a new section 642-b to 4 read as follows: 5 § 642-b. Immigrant victim; certification. 1. For the purposes of this 6 section, the term: 7 (a) \"Certification form\" means a law enforcement certification or 8 declaration as established by federal immigration law certifying that a 9 person is a victim of qualifying criminal activity or human trafficking 10 including, but not limited to, the information required by Section 11 1184(p) of Title 8 of the United States Code, including current United 12 States Citizenship and Immigration Services Form I-918, Suppleme"
+      "text": "AN ACT to amend the executive law, in relation to enacting the voices of immigrant communities empowering survivors (VOICES) act which provides certification to certain immigrant victims of qualifying criminal activity; and to repeal section 483-dd of the social services law relating to law enforcement assistance with respect to immigration The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. This act shall be known and may be cited as the \"Voices of 2 Immigrant Communities Empowering Survivors (VOICES) Act\". 3 § 2. The executive law is amended by adding a new section 642-b to 4 read as follows: 5 § 642-b. Immigrant victim; certification. 1. For the purposes of this 6 section, the term: 7 (a) \"Certification form\" means a law enforcement certification or 8 declaration as established by federal immigration law certifying that a 9 person is a victim of qualifying criminal activity or human trafficking 10 including, but not limited to, the information required by Section 11 1184(p) of Title 8 of the United States Code, including current United 12 States Citizenship and Immigration Services Form I-918, Supplement B, or 13 any successor form for purposes of obtaining U nonimmigrant status or by 14 Section 1184(o) of Title 8 of the United States Code, including current 15 United States Citizenship and Immigration Services Form I-914, Supple- 16 ment B, or any successor form for purposes of obtaining T nonimmigrant 17 status. 18"
      }
     },
     {
@@ -905,10 +913,11 @@
      "details": {
       "bill": "S98",
       "mark": "cee2a933b523c7710818ebf57e0ceeb5",
+      "version": 2,
       "sponsors": [
        "Zellnor Myrie (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 98 2027-2028 Regular Sessions IN SENATE (Prefiled) January 6, 2027 ___________ Introduced by Sen. MYRIE -- read twice and ordered printed, and when printed to be committed to the Committee on Insurance AN ACT to amend the insurance law, in relation to investigating critical prescription drug pricing The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. The insurance law is amended by adding a new section 347 to 2 read as follows: 3 § 347. Investigation by the superintendent with respect to critical 4 prescription drugs. (a) Whenever it shall appear to the superintendent, 5 either upon complaint or otherwise, that in the advertisement, purchase 6 or sale within this state of any critical prescription drug, that the 7 price of that critical prescription drug has increased over the course 8 of any twelve months by more than the increase of the cost of living 9 index for the list price of that critical prescription drug, or if it is 10 suspected that any person, partnership, corporation, company, trust or 11 association, or any agent or employee thereof has sold or offered for 12 sale or is attempting to sell or is offering for sale any critical 13 prescription drug for which the price of that drug has increased over 14 the course of any twelve months by more than the increase of the cost of 15 living index for the list price of that dr"
+      "text": "AN ACT to amend the insurance law, in relation to investigating critical prescription drug pricing The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. The insurance law is amended by adding a new section 347 to 2 read as follows: 3 § 347. Investigation by the superintendent with respect to critical 4 prescription drugs. (a) Whenever it shall appear to the superintendent, 5 either upon complaint or otherwise, that in the advertisement, purchase 6 or sale within this state of any critical prescription drug, that the 7 price of that critical prescription drug has increased over the course 8 of any twelve months by more than the increase of the cost of living 9 index for the list price of that critical prescription drug, or if it is 10 suspected that any person, partnership, corporation, company, trust or 11 association, or any agent or employee thereof has sold or offered for 12 sale or is attempting to sell or is offering for sale any critical 13 prescription drug for which the price of that drug has increased over 14 the course of any twelve months by more than the increase of the cost of 15 living index for the list price of that drug, or if the superintendent 16 believes it is to the public interest to investigate, the superintendent 17 shall require such person, partnership, corporation, company, trust or 18 association, or any agent or employee thereof, to file with the depart- 19 ment a statement in writing under oa"
      }
     },
     {
@@ -930,10 +939,11 @@
      "details": {
       "bill": "A22",
       "mark": "ca3302b4669df5c891edd07aa08c6a08",
+      "version": 2,
       "sponsors": [
        "Michaelle Solages (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 22 2027-2028 Regular Sessions IN ASSEMBLY (Prefiled) January 6, 2027 ___________ Introduced by M. of A. SOLAGES -- read once and referred to the Commit- tee on Science and Technology AN ACT to amend the civil rights law and the executive law, in relation to the use of artificial intelligence systems The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. This act shall be known and may be cited as the \"New York 2 artificial intelligence act (New York AI act)\". 3 § 2. Legislative findings and intent. The legislature finds and 4 declares the following: 5 (a) A revolution in artificial intelligence (AI) has advanced to the 6 point that comprehensive regulations must be enacted to protect New 7 Yorkers. 8 (b) Artificial intelligence is already an integral part of New York- 9 ers' daily lives. In the private sector, AI is currently in use in areas 10 such as education, health care, employment, insurance, credit scoring, 11 public safety, retail, banking and financial services, media, and more 12 with little transparency or oversight. A growing body of research shows 13 that AI systems that are deployed without adequate testing, sufficient 14 oversight and robust guardrails can harm consumers and deny historically 15 disadvantaged groups the full measure of their civil rights and liber- 16 ties, thereby further entrenching inequalities. The"
+      "text": "AN ACT to amend the civil rights law and the executive law, in relation to the use of artificial intelligence systems The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. This act shall be known and may be cited as the \"New York 2 artificial intelligence act (New York AI act)\". 3 § 2. Legislative findings and intent. The legislature finds and 4 declares the following: 5 (a) A revolution in artificial intelligence (AI) has advanced to the 6 point that comprehensive regulations must be enacted to protect New 7 Yorkers. 8 (b) Artificial intelligence is already an integral part of New York- 9 ers' daily lives. In the private sector, AI is currently in use in areas 10 such as education, health care, employment, insurance, credit scoring, 11 public safety, retail, banking and financial services, media, and more 12 with little transparency or oversight. A growing body of research shows 13 that AI systems that are deployed without adequate testing, sufficient 14 oversight and robust guardrails can harm consumers and deny historically 15 disadvantaged groups the full measure of their civil rights and liber- 16 ties, thereby further entrenching inequalities. The legislature must act 17 to ensure that all uses of AI, especially those that affect important 18 life chances, are free from harmful biases, protect our privacy, and 19 work for the public good. 20 (c) Safe innovation must remain a priority for the state. New York 21 state"
      }
     },
     {
@@ -955,10 +965,11 @@
      "details": {
       "bill": "S32",
       "mark": "8d5fe2161ab42477ff486fd994712829",
+      "version": 2,
       "sponsors": [
        "Jeremy Cooney (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 32 2027-2028 Regular Sessions IN SENATE (Prefiled) January 6, 2027 ___________ Introduced by Sens. COONEY, BROUK -- read twice and ordered printed, and when printed to be committed to the Committee on Social Services AN ACT to amend the social services law, in relation to exempting certain income for the purpose of determining aid provided pursuant to public assistance programs The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Paragraph (a) of subdivision 8 of section 131-a of the 2 social services law is amended by adding a new subparagraph (xiv) to 3 read as follows: 4 (xiv) all of the income of a head of household or any person in the 5 household, who is receiving such aid or for whom an application for such 6 aid has been made, which is derived from funding from childcare stabili- 7 zation grants, childcare desert funding, or other non-recurring funding, 8 issued by the office of children and family services to childcare 9 providers. 10 § 2. This act shall take effect immediately and shall be deemed to 11 have been in full force and effect on and after January 1, 2027. EXPLANATION--Matter in italics (underscored) is new; matter in brackets [ ] is old law to be omitted. LBD00148-01-7"
+      "text": "AN ACT to amend the social services law, in relation to exempting certain income for the purpose of determining aid provided pursuant to public assistance programs The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Paragraph (a) of subdivision 8 of section 131-a of the 2 social services law is amended by adding a new subparagraph (xiv) to 3 read as follows: 4 (xiv) all of the income of a head of household or any person in the 5 household, who is receiving such aid or for whom an application for such 6 aid has been made, which is derived from funding from childcare stabili- 7 zation grants, childcare desert funding, or other non-recurring funding, 8 issued by the office of children and family services to childcare 9 providers. 10 § 2. This act shall take effect immediately and shall be deemed to 11 have been in full force and effect on and after January 1, 2027. EXPLANATION--Matter in italics (underscored) is new; matter in brackets [ ] is old law to be omitted. LBD00148-01-7"
      }
     },
     {
@@ -980,10 +991,11 @@
      "details": {
       "bill": "S20",
       "mark": "7991e3040d5709c6c33db10dce8f1e78",
+      "version": 2,
       "sponsors": [
        "Jeremy Cooney (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 20 2027-2028 Regular Sessions IN SENATE (Prefiled) January 6, 2027 ___________ Introduced by Sens. COONEY, FAHY, GRIFFO -- read twice and ordered printed, and when printed to be committed to the Committee on Codes AN ACT to amend the penal law, in relation to assaults on medical providers and employees and volunteers of hospitals The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Subdivisions 3 and 11 of section 120.05 of the penal law, 2 subdivision 3 as amended by chapter 267 of the laws of 2016 and subdivi- 3 sion 11 as amended by section 2 of part Z of chapter 55 of the laws of 4 2024, are amended to read as follows: 5 3. With intent to prevent a peace officer, a police officer, prosecu- 6 tor as defined in subdivision thirty-one of section 1.20 of the criminal 7 procedure law, [ registered nurse, licensed practical nurse, ] a physi- 8 cian, a physician assistant, a health care provider, a primary care 9 practitioner or primary care physician, a nurse or nursing professional 10 including a registered nurse, nurse practitioner, certified or licensed 11 nurse practitioner, a certified nursing assistant, or a licensed practi- 12 cal nurse, ambulance personnel, a director of a hospital or a medical 13 director, employee, attendant, agent or volunteer of a hospital as 14 defined in section twenty-eight hundred one of the public he"
+      "text": "AN ACT to amend the penal law, in relation to assaults on medical providers and employees and volunteers of hospitals The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Subdivisions 3 and 11 of section 120.05 of the penal law, 2 subdivision 3 as amended by chapter 267 of the laws of 2016 and subdivi- 3 sion 11 as amended by section 2 of part Z of chapter 55 of the laws of 4 2024, are amended to read as follows: 5 3. With intent to prevent a peace officer, a police officer, prosecu- 6 tor as defined in subdivision thirty-one of section 1.20 of the criminal 7 procedure law, [ registered nurse, licensed practical nurse, ] a physi- 8 cian, a physician assistant, a health care provider, a primary care 9 practitioner or primary care physician, a nurse or nursing professional 10 including a registered nurse, nurse practitioner, certified or licensed 11 nurse practitioner, a certified nursing assistant, or a licensed practi- 12 cal nurse, ambulance personnel, a director of a hospital or a medical 13 director, employee, attendant, agent or volunteer of a hospital as 14 defined in section twenty-eight hundred one of the public health law, a 15 public health sanitarian, New York city public health sanitarian, sani- 16 tation enforcement agent, New York city sanitation worker, a firefight- 17 er, including a firefighter acting as a paramedic or emergency medical 18 technician administering first aid in the course of performance of"
      }
     },
     {
@@ -1005,10 +1017,11 @@
      "details": {
       "bill": "A28",
       "mark": "e98733dee6ef0a4e785ca2c0ccdbad99",
+      "version": 2,
       "sponsors": [
        "Michaelle Solages (D)"
       ],
-      "text": "STATE OF NEW YORK ________________________________________________________________________ 28 2027-2028 Regular Sessions IN ASSEMBLY (Prefiled) January 6, 2027 ___________ Introduced by M. of A. SOLAGES -- read once and referred to the Commit- tee on Consumer Affairs and Protection AN ACT to amend the general business law, in relation to establishing the protecting consumers and jobs from discriminatory pricing act The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Short title. This act shall be known and may be cited as 2 the \"Protecting Consumers and Jobs from Discriminatory Pricing Act\". 3 § 2. Legislative findings. The legislature finds and declares that: 4 1. It is the policy of the state of New York to protect consumers from 5 discriminatory pricing schemes in whatever iteration they appear or 6 evolve. Advancements in algorithms, in artificial intelligence, and in 7 electronic shelving technology have created commercial and retail envi- 8 ronments where it is possible to set pricing for a product or service 9 based on personal or protected data. Currently, there are no prohibi- 10 tions on companies using such data to set prices; this gap in the law 11 presents a distinct potential for companies to violate consumer privacy 12 rights and create discriminatory results. 13 While offering goods at different prices due to customer demand is not 14 new, there are subtle and important differences between price optimiza"
+      "text": "AN ACT to amend the general business law, in relation to establishing the protecting consumers and jobs from discriminatory pricing act The People of the State of New York, represented in Senate and Assem- bly, do enact as follows: 1 Section 1. Short title. This act shall be known and may be cited as 2 the \"Protecting Consumers and Jobs from Discriminatory Pricing Act\". 3 § 2. Legislative findings. The legislature finds and declares that: 4 1. It is the policy of the state of New York to protect consumers from 5 discriminatory pricing schemes in whatever iteration they appear or 6 evolve. Advancements in algorithms, in artificial intelligence, and in 7 electronic shelving technology have created commercial and retail envi- 8 ronments where it is possible to set pricing for a product or service 9 based on personal or protected data. Currently, there are no prohibi- 10 tions on companies using such data to set prices; this gap in the law 11 presents a distinct potential for companies to violate consumer privacy 12 rights and create discriminatory results. 13 While offering goods at different prices due to customer demand is not 14 new, there are subtle and important differences between price optimiza- 15 tion and discriminatory pricing schemes like personalized algorithmic 16 pricing and surveillance pricing, in which companies exploit the 17 personal and protected data of consumers to maximize profits. It is in 18 the interest of the state to regulate any technologies or busin"
      }
     },
     {
@@ -1021,7 +1034,8 @@
      "url": "https://nystateofpolitics.com/state-of-politics/new-york/news/2026/12/17/incoming-senate-majority-leader-shelley-mayer-talks-taxes--childcare-and-utility-bills-"
     }
    ],
-   "completed": []
+   "completed": [],
+   "searched": "2026-12-23"
   },
   "NC": {
    "inProgress": [
