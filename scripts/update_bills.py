@@ -5,7 +5,7 @@ Only bills with a "track" list in data/bills.json are checked. Titles and summar
 are never changed. Signed bills move to "completed"; vetoed and dead ones to "stopped".
 If a site can't be read, its bills keep the last status we confirmed.
 """
-import csv, datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
+import base64, csv, datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -268,6 +268,43 @@ def legiscan(state, ref, api=legiscan_api, lists=LISTS):
     return now, since, bill.get("state_link") or bill["url"]
 
 
+def plain(text):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(style|script|head)\b.*?</\1>", " ", text))).split())
+
+
+def details(row, api=legiscan_api):
+    """What a bill does, for writing about it: LegiScan's description and the lead sponsors.
+    When the description only repeats the title, the opening of the bill's text is kept instead."""
+    bill = api("getBill", id=row["bill_id"])["bill"]
+    about = plain(bill.get("description") or "")
+    out = dict(bill=bill_key(row["number"]), mark=row.get("change_hash"),
+               sponsors=[f"{s['name']} ({s['party']})" for s in bill.get("sponsors", []) if int(s.get("sponsor_type_id") or 0) == 1][:3])
+    same = lambda s: re.sub(r"\W", "", s).lower()
+    if about and same(about) != same(bill.get("title") or ""):
+        return out | {"description": about[:1500]}
+    texts = [x for x in bill.get("texts", []) if "html" in (x.get("mime") or "")]  # PDFs can't be read here
+    if texts:
+        doc = api("getBillText", id=max(texts, key=lambda x: (x.get("date") or "", x["doc_id"]))["doc_id"])["text"]["doc"]
+        out["text"] = plain(base64.b64decode(doc).decode("utf-8", "replace"))[:1500]
+    return out
+
+
+def add_details(state, entry, api=legiscan_api):
+    """Fill in "details" for bills found on LegiScan, again only when LegiScan's mark on the bill changes."""
+    notes = []
+    for b in entry["inProgress"]:
+        if "auto" not in b or not b.get("track"):
+            continue
+        row = LISTS[state, int(SESSION)][1].get(bill_key(b["track"][0].split("/")[1]))
+        if not row or "details" in b and b["details"].get("mark") == row.get("change_hash"):
+            continue
+        try:
+            b["details"] = details(row, api)
+        except Exception as e:  # tried again the next day
+            notes.append(f"  ! {state} {b['bill']} details: {type(e).__name__}")
+    return notes
+
+
 STATES = {
     "CA": (california, "California Legislature", lambda r: f"https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id={r}"),
     "DE": (delaware, "Delaware General Assembly", lambda r: f"https://legis.delaware.gov/BillDetail?legislationId={r}"),
@@ -350,6 +387,7 @@ def update_state(state, entry, today, stories=()):
             session, bills = master_list(state, int(SESSION), legiscan_api, LISTS)
             notes += find_bills.find(state, entry, bills, session, find_bills.mentioned(stories, state, bill_key), legiscan_api, bill_key)
             entry["searched"] = today
+            notes += add_details(state, entry)
         except Exception as e:  # often just that LegiScan hasn't opened the 2027 session yet
             notes.append(f"  ! {state} search: {type(e).__name__}")
     for b in entry["inProgress"]:
@@ -389,7 +427,7 @@ def update_state(state, entry, today, stories=()):
         if now == SIGNED and since < SESSION:
             continue  # only laws from the 2027 sessions are listed
         if now == SIGNED:
-            entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date", "was", "moved", "forward", "parts") if k in b} | {"source": name, "url": link(ref)})
+            entry["completed"].insert(0, {k: b[k] for k in ("issue", "title", "bill", "summary", "date", "was", "moved", "forward", "parts", "details") if k in b} | {"source": name, "url": link(ref)})
         elif now == DIED and "auto" in b:
             continue  # most bills die quietly; only the hand-picked ones are worth reporting
         elif now in FINAL:

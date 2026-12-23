@@ -302,6 +302,33 @@ class Bills(unittest.TestCase):
         finally:
             U.LISTS, U.legiscan = old, before
 
+    def test_details(self):
+        import base64, update_bills as U
+        row = dict(number="S00020", bill_id=5, change_hash="x")
+        old, U.LISTS = U.LISTS, {("NY", 2027): (dict(year_start=2027), {"S20": row})}
+        calls, bill = [], dict(title="Relates to assaults.", description="Relates to assaults", sponsors=[dict(name="Ann Lee", party="D", sponsor_type_id=1), dict(name="Bo Day", party="R", sponsor_type_id=2)],
+                               texts=[dict(doc_id=1, date="2027-01-01", mime="application/pdf"), dict(doc_id=2, date="2027-01-01", mime="text/html")])
+        def api(op, id):
+            calls.append((op, id))
+            return {"getBill": {"bill": bill}, "getBillText": {"text": {"doc": base64.b64encode(b"<head><title>x</title></head><p>AN ACT to amend&nbsp;the <u>penal law</u></p>").decode()}}}[op]
+        try:
+            e = dict(inProgress=[dict(bill="S 20", auto=0, track=["legiscan:2027/S00020"]), dict(bill="S 9", track=["2027/S9"]), dict(bill=None)])
+            U.add_details("NY", e, api)
+            self.assertEqual(e["inProgress"][0]["details"], dict(bill="S20", mark="x", sponsors=["Ann Lee (D)"], text="AN ACT to amend the penal law"))
+            self.assertEqual(calls, [("getBill", 5), ("getBillText", 2)])
+            U.add_details("NY", e, api)
+            self.assertEqual(len(calls), 2)  # nothing changed, so LegiScan isn't asked again
+            row["change_hash"], bill["description"] = "y", "Raises the penalty for assaulting a nurse."
+            U.add_details("NY", e, api)
+            d = e["inProgress"][0]["details"]
+            self.assertEqual((d["description"], "text" in d, len(calls)), ("Raises the penalty for assaulting a nurse.", False, 3))
+            row["change_hash"] = "z"
+            self.assertTrue(U.add_details("NY", e, lambda *a, **k: {}))  # a failure keeps what we had
+            self.assertEqual(e["inProgress"][0]["details"], d)
+            self.assertFalse(any("details" in b for b in e["inProgress"][1:]))
+        finally:
+            U.LISTS = old
+
     def test_status_changes(self):
         old = STATE_READERS["NJ"]
         try:
