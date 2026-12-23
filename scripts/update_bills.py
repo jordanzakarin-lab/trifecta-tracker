@@ -272,20 +272,37 @@ def plain(text):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(style|script|head)\b.*?</\1>", " ", text))).split())
 
 
+def opening(text):
+    """The start of a bill's text that says what it does: California's digest from "This bill would",
+    otherwise from "AN ACT", without the page header."""
+    digest = re.search(r"LEGISLATIVE COUNSEL.S DIGEST", text)
+    if digest:
+        text = text[digest.end():]
+    start = re.search(r"\bThis bill would\b" if digest else r"\bAN ACT\b|\bAn act\b", text)
+    return text[start.start() if start else 0:].strip()[:1500]
+
+
+DETAILS = 2  # raise this when details() changes, so that every bill's are fetched again
+
+
 def details(row, api=legiscan_api):
     """What a bill does, for writing about it: LegiScan's description and the lead sponsors.
-    When the description only repeats the title, the opening of the bill's text is kept instead."""
+    When the description only repeats the title, or only cites the sections changed ("An act to amend
+    Section 1 of..."), the opening of the bill's text is kept instead."""
     bill = api("getBill", id=row["bill_id"])["bill"]
     about = plain(bill.get("description") or "")
-    out = dict(bill=bill_key(row["number"]), mark=row.get("change_hash"),
+    out = dict(bill=bill_key(row["number"]), mark=row.get("change_hash"), version=DETAILS,
                sponsors=[f"{s['name']} ({s['party']})" for s in bill.get("sponsors", []) if int(s.get("sponsor_type_id") or 0) == 1][:3])
     same = lambda s: re.sub(r"\W", "", s).lower()
-    if about and same(about) != same(bill.get("title") or ""):
+    useful = about and same(about) != same(bill.get("title") or "")
+    if useful and not about.startswith("An act "):
         return out | {"description": about[:1500]}
     texts = [x for x in bill.get("texts", []) if "html" in (x.get("mime") or "")]  # PDFs can't be read here
     if texts:
         doc = api("getBillText", id=max(texts, key=lambda x: (x.get("date") or "", x["doc_id"]))["doc_id"])["text"]["doc"]
-        out["text"] = plain(base64.b64decode(doc).decode("utf-8", "replace"))[:1500]
+        out["text"] = opening(plain(base64.b64decode(doc).decode("utf-8", "replace")))
+    elif useful:
+        out["description"] = about[:1500]
     return out
 
 
@@ -296,7 +313,8 @@ def add_details(state, entry, api=legiscan_api):
         if "auto" not in b or not b.get("track"):
             continue
         row = LISTS[state, int(SESSION)][1].get(bill_key(b["track"][0].split("/")[1]))
-        if not row or "details" in b and b["details"].get("mark") == row.get("change_hash"):
+        had = b.get("details", {})
+        if not row or had.get("version") == DETAILS and had.get("mark") == row.get("change_hash"):
             continue
         try:
             b["details"] = details(row, api)

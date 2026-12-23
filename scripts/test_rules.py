@@ -314,7 +314,7 @@ class Bills(unittest.TestCase):
         try:
             e = dict(inProgress=[dict(bill="S 20", auto=0, track=["legiscan:2027/S00020"]), dict(bill="S 9", track=["2027/S9"]), dict(bill=None)])
             U.add_details("NY", e, api)
-            self.assertEqual(e["inProgress"][0]["details"], dict(bill="S20", mark="x", sponsors=["Ann Lee (D)"], text="AN ACT to amend the penal law"))
+            self.assertEqual(e["inProgress"][0]["details"], dict(bill="S20", mark="x", version=U.DETAILS, sponsors=["Ann Lee (D)"], text="AN ACT to amend the penal law"))
             self.assertEqual(calls, [("getBill", 5), ("getBillText", 2)])
             U.add_details("NY", e, api)
             self.assertEqual(len(calls), 2)  # nothing changed, so LegiScan isn't asked again
@@ -326,8 +326,24 @@ class Bills(unittest.TestCase):
             self.assertTrue(U.add_details("NY", e, lambda *a, **k: {}))  # a failure keeps what we had
             self.assertEqual(e["inProgress"][0]["details"], d)
             self.assertFalse(any("details" in b for b in e["inProgress"][1:]))
+            d["version"] = U.DETAILS - 1
+            row["change_hash"] = "y"
+            U.add_details("NY", e, api)  # saved by an older version of the script, so fetched again
+            self.assertEqual(e["inProgress"][0]["details"]["version"], U.DETAILS)
+            # California's descriptions only cite sections of law
+            bill["description"] = "An act to amend Section 1 of the Water Code, relating to water."
+            self.assertNotIn("description", U.details(row, api))
+            bill["texts"] = bill["texts"][:1]  # only a PDF: the citation is better than nothing
+            self.assertEqual(U.details(row, api)["description"], bill["description"])
         finally:
             U.LISTS = old
+
+    def test_opening(self):
+        from update_bills import opening
+        self.assertEqual(opening("STATE OF NEW YORK 20 IN SENATE Introduced by Sen. LEE AN ACT to amend the penal law"), "AN ACT to amend the penal law")
+        self.assertEqual(opening("An act to amend Section 1. LEGISLATIVE COUNSEL\u2019S DIGEST Existing law sets fees. This bill would end them."), "This bill would end them.")
+        self.assertEqual(opening("LEGISLATIVE COUNSEL'S DIGEST AB 1, Water. Other wording."), "AB 1, Water. Other wording.")
+        self.assertEqual(opening("Be it enacted"), "Be it enacted")
 
     def test_status_changes(self):
         old = STATE_READERS["NJ"]
