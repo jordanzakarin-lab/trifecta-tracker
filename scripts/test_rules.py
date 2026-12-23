@@ -106,8 +106,8 @@ class Rules(unittest.TestCase):
         def s(days, loose=False, state="NJ"):
             return dict(state=state, cats=["tech"], date=now - dt.timedelta(days=days), loose=loose)
         ages = lambda found: [(now - s["date"]).days for s in pick(found, now)]
-        self.assertEqual(ages([s(d) for d in (1, 2, 3, 4, 5, 6, 9)]), [1, 2, 3, 4, 5, 6])  # enough from this week
-        self.assertEqual(ages([s(1), s(2, True), s(9), s(10), s(11), s(12)]), [1, 2, 9, 10, 11])  # filled up to five
+        self.assertEqual(ages([s(d / 2) for d in range(1, 13)] + [s(9)]), [int(d / 2) for d in range(1, 13)])  # enough from this week
+        self.assertEqual(ages([s(1), s(2, True)] + [s(d / 2) for d in range(16, 28)]), [1, 2] + [int(d / 2) for d in range(16, 24)])  # filled up to ten
 
     def test_one_per_subject(self):
         def s(title, summary, day):

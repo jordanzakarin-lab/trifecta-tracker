@@ -163,7 +163,7 @@ function statePage(code) {
   draw(`<div class="band hero short"><div><h1>${esc(st.name)}</h1>
     <p>${st.twoThirds ? `<span class="two">2/3 state</span> ${pending(st) ? 'As of January 2027, Democrats will hold' : 'Democrats hold'} the governor’s office and the state House. Republicans hold the state Senate.` : pending(st) ? `<span class="key">New trifecta</span> Won in November 2026, takes effect in January 2027.` : `Democratic trifecta since ${st.since}.`}</p>${laws[code] ? `<a class="jump" href="#${slug(st.name)}/legislation">Legislation</a>` : ''}</div></div>
     <div class="band sections">${TOPICS.map(([id, name], i) => {
-      lists.push([mine.filter(s => s.cats.includes(id)), 5, {}]);
+      lists.push([mine.filter(s => s.cats.includes(id)), 10, {}]);
       return `<section><div class="head"><h2>${esc(name)}</h2><a href="#${id}">All states</a></div><div data-list="${i}"></div></section>`;
     }).join('')}</div>
     ${legislation(code)}
