@@ -334,10 +334,10 @@ def main():
         seen_in.setdefault(key(s["title"]), set()).add(code)
     must = {(c, x["name"]): x.get("must") for c, st in states.items() for x in st["sources"]}
     found, titles, wired = [], set(), set()
-    local = {(code, key(s["title"])) for (code, _), s in pool.items() if not s.get("wire")}
-    for (code, url), s in sorted(pool.items(), key=lambda kv: kv[1]["date"], reverse=True):
+    # Newest first, with AP last: it gives way only to local copies that made it onto the site.
+    for (code, url), s in sorted(pool.items(), key=lambda kv: (not kv[1].get("wire"), kv[1]["date"]), reverse=True):
         k = key(s["title"])
-        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or (not s.get("wire") and len(seen_in[k]) > 1) or (code, k) in titles or s.get("wire") and ((code, k) in local or k in wired):
+        if not CUTOFF <= s["date"] <= now + dt.timedelta(hours=2) or (not s.get("wire") and len(seen_in[k]) > 1) or (code, k) in titles or s.get("wire") and k in wired:
             continue
         st, m, loose = states[code], s.get("wire") or must.get((code, s["outlet"])), s.get("loose", False)
         cats = s.get("kept")
@@ -353,6 +353,7 @@ def main():
                 wired.add(k)
                 cats = cats[:1]
             found.append(dict(s, state=code, url=url, cats=cats, loose=loose))
+    found.sort(key=lambda s: s["date"], reverse=True)
     stories, counts = pick(one_per_subject(found, states), now), {}
     for s in stories:
         for c in s["cats"]:
