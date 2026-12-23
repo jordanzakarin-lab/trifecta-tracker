@@ -11,6 +11,8 @@ a{color:inherit;text-underline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .scroll{overflow-x:auto}
 
+.from{background:#10183a;color:#fff;font-size:15px;line-height:40px}
+.from a{display:inline-block;font-weight:600;color:var(--lemon)}
 header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px;background:var(--blue);color:#fff}
 .logo{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;line-height:44px}
 select,input{font:inherit;height:44px;border:0;border-radius:4px;padding:0 12px;background:#fff;color:#10183a;color-scheme:light}
