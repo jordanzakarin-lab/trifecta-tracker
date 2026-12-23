@@ -349,8 +349,9 @@ def main():
                 cats = wire_politics(s, st)
         if cats:
             titles.add((code, k))
-            if s.get("wire"):
-                wired.add(k)  # an AP story is listed under one state only
+            if s.get("wire"):  # an AP story is listed once: one state, one topic
+                wired.add(k)
+                cats = cats[:1]
             found.append(dict(s, state=code, url=url, cats=cats, loose=loose))
     stories, counts = pick(one_per_subject(found, states), now), {}
     for s in stories:
