@@ -16,7 +16,7 @@
       "2027/SB1001"
      ],
      "official": "https://apps.azleg.gov/BillStatus/BillOverview/85769",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "9bb45c441266ba931eacbd52691bbfcb"
     },
     {
@@ -32,8 +32,35 @@
       "2027/SCM1001"
      ],
      "official": "https://apps.azleg.gov/BillStatus/BillOverview/85773",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "d260a6af761c600bfc50d1febef46c4c"
+    },
+    {
+     "issue": "democracy",
+     "title": "Immigration: law enforcement",
+     "full": "Immigration; law enforcement; repeal",
+     "bill": "SB 1070",
+     "summary": "",
+     "status": "Filed for 2027",
+     "date": "2026-12-16",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/AZ/bill/SB1070/2027",
+     "track": [
+      "legiscan:2027/SB1070"
+     ],
+     "auto": 2,
+     "details": {
+      "bill": "S1070",
+      "mark": "6c9f0957dc2dcda844b5dd23f76689df",
+      "version": 2,
+      "sponsors": [
+       "Catherine Miranda (D)"
+      ],
+      "text": "AN ACT amending title 1, Arizona Revised Statutes, by adding chapter 9; repealing section 11-1051, Arizona Revised Statutes; amending title 11, chapter 7, article 8, Arizona Revised Statutes, by adding a new section 11-1051; amending section 12-116.04, Arizona Revised Statutes; repealing section 13-1509, Arizona Revised Statutes; amending section 13-2319, Arizona Revised Statutes; repealing sections 13-2928 and 13-2929, Arizona Revised Statutes; amending sections 13-3883, 23-212, 23-212.01 and 23-214, Arizona Revised Statutes; amending section 28-3511, Arizona Revised Statutes, as amended by laws 2026, chapter 200, section 3; repealing section 41-1724, Arizona Revised Statutes; relating to immigration. (TEXT OF BILL BEGINS ON NEXT PAGE) Be it enacted by the Legislature of the State of Arizona: Section 1. Title 1, Arizona Revised Statutes, is amended by adding chapter 9, to read: CHAPTER 9 BIRTHRIGHT CITIZENSHIP ARTICLE 1. GENERAL PROVISIONS START_STATUTE 1-901. Birthright citizenship; fourteenth amendment; public benefits; prohibition A. Pursuant to the Fourteenth amendment to the United States Constitution, every individual born in this state and subject to the jurisdiction of the United States is a citizen of the United States and this state. B. This state and any agency, department, board, commission or political subdivision of this state, including any county, city or town, may not deny, abridge, condition or refuse to recognize the citizenship, birth certificate, vital r"
+     },
+     "official": "https://apps.azleg.gov/BillStatus/BillOverview/85877",
+     "checked": "2026-12-26",
+     "mark": "6c9f0957dc2dcda844b5dd23f76689df"
     },
     {
      "issue": "tech",
@@ -46,7 +73,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "CA": {
    "inProgress": [
@@ -64,7 +91,7 @@
       "202720280AB7"
      ],
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB4",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "parts": [
       {
        "bill": "SB 4",
@@ -91,7 +118,7 @@
       "202720280SB27"
      ],
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB27",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -117,7 +144,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB6",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "fd74983663933b07522da9680dc3f762",
      "details": {
       "bill": "AB6",
@@ -146,7 +173,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB33",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "5402ea031189bd5c9fb1934c6de38074",
      "details": {
       "bill": "S33",
@@ -173,7 +200,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB39",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "f70ca60874de8b282e6c721334de4167",
      "details": {
       "bill": "S39",
@@ -200,7 +227,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB3",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "3b483725016934bcdc8de9ffa71bce9e",
      "details": {
       "bill": "AB3",
@@ -227,7 +254,7 @@
      ],
      "auto": 0,
      "official": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB28",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "a169e6207c2db071a90326698732ca6e",
      "details": {
       "bill": "AB28",
@@ -241,7 +268,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "CO": {
    "inProgress": [
@@ -265,7 +292,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "CT": {
    "inProgress": [
@@ -280,7 +307,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "DE": {
    "inProgress": [
@@ -297,7 +324,7 @@
       "143703"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143703",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "democracy",
@@ -312,7 +339,7 @@
       "143698"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143698",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "was": "Filed for 2027",
      "moved": "2026-12-17",
      "forward": true
@@ -330,14 +357,78 @@
       "143711"
      ],
      "official": "https://legis.delaware.gov/BillDetail?legislationId=143711",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "was": "Filed for 2027",
      "moved": "2026-12-17",
      "forward": true
+    },
+    {
+     "issue": "democracy",
+     "title": "Constitutional amendment on equal Rights",
+     "full": "An Act Proposing An Amendment To Article I Of The Delaware Constitution Relating To&#13;&#10;equal Rights.",
+     "bill": "HB 38",
+     "summary": "",
+     "status": "In committee",
+     "date": "2026-12-17",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/DE/bill/HB38/2027",
+     "track": [
+      "legiscan:2027/HB38"
+     ],
+     "auto": 2,
+     "details": {
+      "bill": "H38",
+      "mark": "e71dc425b41e6d92baa65c7287329c86",
+      "version": 2,
+      "sponsors": [
+       "Eric Morrison (D)",
+       "Krista Griffith (D)",
+       "DeShanna Neal (D)"
+      ],
+      "text": "AN ACT PROPOSING AN AMENDMENT TO ARTICLE I OF THE DELAWARE CONSTITUTION RELATING TO EQUAL RIGHTS. BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF DELAWARE (Two-thirds of all members elected to each house thereof concurring therein): Section 1. Amend § 21 of Article I of the Delaware Constitution by making deletions as shown by strike through and insertions as shown by underline as follows: § 21. Equal Rights. Equality of rights under the law shall not be denied or abridged on account of sexual orientation, gender identity, disability, race, color, national origin, or sex. SYNOPSIS In 2019, Delaware amended the state constitution to prohibit the denial or abridgement of equal rights under the law based on sex. In 2020, race, color, and national origin were added. This Act is the first leg of a constitutional amendment to add sexual orientation, gender identity, and disability to Article I, § 21 of the Delaware Constitution to declare explicitly that protection against discrimination based on sexual orientation, gender identity, and disability is one of Delaware's fundamental rights. This Act requires a greater than majority vote for passage because § 1 of Article XVI of the Delaware Constitution requires the affirmative vote of two-thirds of the members elected to each house of the General Assembly to amend the Delaware Constitution. In addition, as the first leg of a constitutional amendment, the next General Assembly must pass an act concurring with this Act for it to "
+     },
+     "was": "Filed for 2027",
+     "moved": "2026-12-17",
+     "forward": true,
+     "official": "https://legis.delaware.gov/BillDetail?LegislationId=143704",
+     "checked": "2026-12-26",
+     "mark": "e71dc425b41e6d92baa65c7287329c86"
+    },
+    {
+     "issue": "democracy",
+     "title": "Constitutional amendment on Elections And Voting",
+     "full": "An Act Concurring In A Proposed Amendment To Article V Of The Delaware Constitution Relating To Elections And Voting.",
+     "bill": "HB 43",
+     "summary": "",
+     "status": "In committee",
+     "date": "2026-12-17",
+     "source": "LegiScan",
+     "url": "https://legiscan.com/DE/bill/HB43/2027",
+     "track": [
+      "legiscan:2027/HB43"
+     ],
+     "auto": 2,
+     "details": {
+      "bill": "H43",
+      "mark": "e50439d1a3b42912a3ee467034a6ce4b",
+      "version": 2,
+      "sponsors": [
+       "Kerri Harris (D)",
+       "Melissa Minor-Brown (D)",
+       "Cyndie Romer (D)"
+      ],
+      "text": "AN ACT CONCURRING IN A PROPOSED AMENDMENT TO ARTICLE V OF THE DELAWARE CONSTITUTION RELATING TO ELECTIONS AND VOTING. WHEREAS, an amendment to the Delaware Constitution was proposed in the 153 rd General Assembly, being Chapter 330 of Volume 85 of the Laws of Delaware (“proposed amendment”); and WHEREAS, the proposed amendment was adopted by two-thirds of all members elected to each house of the 153 rd General Assembly; and WHEREAS, following adoption by the General Assembly, the proposed amendment was publicized in accordance with the Delaware Constitution; and WHEREAS, when the 154 th General Assembly concurs in the proposed amendment, the amendment will become part of the Delaware Constitution. NOW, THEREFORE: BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF DELAWARE (Two-thirds of all members elected to each house thereof concurring therein): Section 1. Amend Article V of the Delaware Constitution by making deletions as shown by strike through and insertions as shown by underline as follows: § 2C. Qualifications for voting; natural persons. Only natural persons may vote in elections occurring in or for this State at any level or political subdivision, including municipal or local elections, county elections, State elections, and federal elections. Corporations and other artificial entities may not be deemed natural persons for purposes of determining voter eligibility. SYNOPSIS This Act is the second leg of a constitutional amendment that would require that only natu"
+     },
+     "was": "Filed for 2027",
+     "moved": "2026-12-17",
+     "forward": true,
+     "official": "https://legis.delaware.gov/BillDetail?LegislationId=143710",
+     "checked": "2026-12-26",
+     "mark": "e50439d1a3b42912a3ee467034a6ce4b"
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "HI": {
    "inProgress": [
@@ -352,7 +443,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "IL": {
    "inProgress": [
@@ -367,7 +458,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "ME": {
    "inProgress": [
@@ -384,7 +475,7 @@
       "2027/LD1"
      ],
      "official": "https://legislature.maine.gov/legis/bills/display_ps.asp?LD=1&snum=133",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "8782b62a808c16814ebf01fee8ac0868"
     },
     {
@@ -407,7 +498,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "MD": {
    "inProgress": [
@@ -422,7 +513,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "MA": {
    "inProgress": [
@@ -437,7 +528,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "MI": {
    "inProgress": [
@@ -452,7 +543,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "MN": {
    "inProgress": [
@@ -476,7 +567,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "NV": {
    "inProgress": [
@@ -493,7 +584,7 @@
       "84th2027/13076"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13076/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "affordability",
@@ -508,7 +599,7 @@
       "84th2027/13313"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13313/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -523,7 +614,7 @@
       "84th2027/13226"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13226/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -538,7 +629,7 @@
       "84th2027/13291"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13291/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "healthcare",
@@ -553,7 +644,7 @@
       "84th2027/13096"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13096/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -568,7 +659,7 @@
       "84th2027/13302"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13302/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "education",
@@ -583,7 +674,7 @@
       "84th2027/13309"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13309/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "democracy",
@@ -598,11 +689,11 @@
       "84th2027/13236"
      ],
      "official": "https://www.leg.state.nv.us/App/NELIS/REL/84th2027/Bill/13236/Overview",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "TX": {
    "inProgress": [
@@ -619,7 +710,7 @@
       "2027/HB101"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "cfeca961d04e00548013d1b00b5d5991"
     },
     {
@@ -635,7 +726,7 @@
       "2027/HB150"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB150",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "8cc4ccbd1ba82bfcee0fb92e6b1501d1"
     },
     {
@@ -651,7 +742,7 @@
       "2027/HB132"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB132",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "43708ec6eadeae5fb1d780496cbf37cf"
     },
     {
@@ -667,7 +758,7 @@
       "2027/HB167"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB167",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "7e0bc900932785147190f92d5e3ae3c0"
     },
     {
@@ -683,7 +774,7 @@
       "2027/HB1436"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1436",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "2a490f43d0af0597fdb3fdaa7ae6dac1"
     },
     {
@@ -699,7 +790,7 @@
       "2027/HB396"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB396",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "a1acd31bd4ccc7474db86ff8c3b3e54a"
     },
     {
@@ -715,7 +806,7 @@
       "2027/HB489"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB489",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "257c7c2d6101e617ea54694210996ec0"
     },
     {
@@ -731,12 +822,12 @@
       "2027/HB510"
      ],
      "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB510",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "631d90bc15237d21473afd58c688ebbd"
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "NJ": {
    "inProgress": [
@@ -753,7 +844,7 @@
      ],
      "bill": "S 4863",
      "official": "https://www.njleg.state.nj.us/bill-search/2026/S4863",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "healthcare",
@@ -768,7 +859,7 @@
      ],
      "bill": "S 4395",
      "official": "https://www.njleg.state.nj.us/bill-search/2026/S4395",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "education",
@@ -783,7 +874,7 @@
       "2026/A5658"
      ],
      "official": "https://www.njleg.state.nj.us/bill-search/2026/A5658",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -798,7 +889,7 @@
       "2026/A5607"
      ],
      "official": "https://www.njleg.state.nj.us/bill-search/2026/A5607",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "was": "In committee",
      "moved": "2026-12-17",
      "forward": true
@@ -814,7 +905,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "NM": {
    "inProgress": [
@@ -838,7 +929,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "NY": {
    "inProgress": [
@@ -857,7 +948,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A48",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "A48",
       "mark": "7f490883a025d0f684eeadd2d0991a38",
@@ -883,7 +974,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S81",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "S81",
       "mark": "82c713487e28b36a83314af449d91b3b",
@@ -909,7 +1000,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S98",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "S98",
       "mark": "cee2a933b523c7710818ebf57e0ceeb5",
@@ -935,7 +1026,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A22",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "A22",
       "mark": "ca3302b4669df5c891edd07aa08c6a08",
@@ -961,7 +1052,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S32",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "S32",
       "mark": "8d5fe2161ab42477ff486fd994712829",
@@ -987,7 +1078,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/S20",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "S20",
       "mark": "7991e3040d5709c6c33db10dce8f1e78",
@@ -1013,7 +1104,7 @@
      ],
      "auto": 0,
      "official": "https://www.nysenate.gov/legislation/bills/2027/A28",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "details": {
       "bill": "A28",
       "mark": "e98733dee6ef0a4e785ca2c0ccdbad99",
@@ -1035,7 +1126,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "NC": {
    "inProgress": [
@@ -1050,7 +1141,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "OR": {
    "inProgress": [
@@ -1065,7 +1156,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "PA": {
    "inProgress": [
@@ -1080,7 +1171,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "RI": {
    "inProgress": [
@@ -1095,7 +1186,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "VA": {
    "inProgress": [
@@ -1112,7 +1203,7 @@
       "20271/SB843"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB843",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "affordability",
@@ -1127,7 +1218,7 @@
       "20271/SB838"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB838",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -1142,7 +1233,7 @@
       "20271/SB878"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB878",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -1157,7 +1248,7 @@
       "20271/SB877"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB877",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -1172,7 +1263,7 @@
       "20271/SB841"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB841",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -1187,7 +1278,7 @@
       "20271/SB875"
      ],
      "official": "https://lis.virginia.gov/bill-details/20271/SB875",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "education",
@@ -1204,7 +1295,7 @@
      ],
      "auto": 0,
      "official": "https://lis.virginia.gov/bill-details/20271/SB857",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "775094b089351ee54c7f2acd672a073b",
      "details": {
       "bill": "S857",
@@ -1227,7 +1318,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "WA": {
    "inProgress": [
@@ -1246,7 +1337,7 @@
      ],
      "companions": true,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1088&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "affordability",
@@ -1263,7 +1354,7 @@
      ],
      "companions": true,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1115&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -1278,7 +1369,7 @@
       "2027-28/5010"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5010&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "tech",
@@ -1293,7 +1384,7 @@
       "2027-28/5004"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5004&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -1308,7 +1399,7 @@
       "2027-28/1097"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1097&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "democracy",
@@ -1323,7 +1414,7 @@
       "2027-28/5013"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5013&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "healthcare",
@@ -1338,7 +1429,7 @@
       "2027-28/5007"
      ],
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=5007&Year=2027",
-     "checked": "2026-12-25"
+     "checked": "2026-12-26"
     },
     {
      "issue": "housing",
@@ -1355,7 +1446,7 @@
      ],
      "auto": 0,
      "official": "https://app.leg.wa.gov/billsummary?BillNumber=1042&Year=2027&Initiative=false",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "mark": "1c747377479d14f981cb44ae95a86879",
      "details": {
       "bill": "H1042",
@@ -1368,7 +1459,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "WI": {
    "inProgress": [
@@ -1401,7 +1492,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   },
   "GA": {
    "inProgress": [
@@ -1416,7 +1507,7 @@
     }
    ],
    "completed": [],
-   "searched": "2026-12-25"
+   "searched": "2026-12-26"
   }
  }
 }
