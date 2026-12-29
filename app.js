@@ -59,8 +59,17 @@ const statusOf = b => b.parts?.length > 1 ? `Package of ${b.parts.length} bills:
 const change = b => b.ahead ? `${b.ahead.join(', ')} moved forward ${dated(b.moved)}` : b.was ? `Was: ${b.was[0].toLowerCase()}${b.was.slice(1)}` : '';
 const signed = date => (date.length > 4 ? 'Signed ' : 'Enacted in ') + dated(date);
 
+// The path of a bill, with the statuses (from scripts/update_bills.py) that count as each step.
+const PATH = [['Planned', 'Planned for 2027'], ['Filed', 'Filed for 2027', 'Awaiting a vote'], ['In committee', 'In committee'], ['Passed one chamber', 'Passed one chamber', 'In conference committee'],
+  ['Passed both chambers', 'Passed both chambers'], ['With the governor', 'Awaiting governor', 'Sent back by governor'], ['Signed', 'Signed']];
+function step(b) {
+  const n = b.status ? PATH.findIndex(p => p.slice(1).includes(b.status)) + 1 : PATH.length; // completed bills have no status
+  return n ? `<span class="step"><span class="bar" aria-hidden="true">${PATH.map((_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>Step ${n} of ${PATH.length}</span>` : ''; // none for vetoed or dead bills
+}
+const pathKey = () => `<ol class="path">${PATH.map(([name]) => `<li>${name}</li>`).join('')}</ol>`;
+
 const law = (b, st) => `<li class="story${fresh(b) ? ' moved' : ''}"><h3><a href="${href(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></h3>
-  ${b.status || b.was || b.parts ? `<p class="status">${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}${esc(statusOf(b))}</p>` : ''}${change(b) ? `<p class="was">${esc(change(b))}</p>` : ''}${b.summary ? `<p>${esc(b.summary)}</p>` : ''}
+  ${b.status || b.was || b.parts ? `<p class="status">${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}${esc(statusOf(b))}</p>` : ''}${step(b)}${change(b) ? `<p class="was">${esc(change(b))}</p>` : ''}${b.summary ? `<p>${esc(b.summary)}</p>` : ''}
   <p class="by">${st ? `<a href="#${slug(st.name)}/legislation">${esc(st.name)}</a> · ` : ''}${b.bill ? `${b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : `<b>${esc(b.bill)}</b>`} · ` : ''}${b.status ? dated(b.date) : signed(b.date)} · ${esc(b.source)}</p></li>`;
 
 const byIssue = bills => `<div class="grid">${TOPICS.filter(([id]) => bills.some(b => b.issue === id)).map(([id, name]) =>
@@ -191,12 +200,12 @@ function issuePage(id) {
 }
 
 // One list for every state, newest first and grouped by day. Each entry is the state's name, then the linked headline.
-function newest(title, intro, entries) {
+function newest(title, intro, entries, key = '') {
   const PAGE = 50;
   const show = n => {
     const days = [];
     entries.slice(0, n).forEach(e => { if (days.at(-1)?.[0] !== e.day) days.push([e.day, []]); days.at(-1)[1].push(e); });
-    draw(`<div class="band hero short"><div><h1>${title}</h1><p>${intro}</p></div></div><div class="band newest">${days.map(([d, es]) =>
+    draw(`<div class="band hero short"><div><h1>${title}</h1><p>${intro}</p>${key}</div></div><div class="band newest">${days.map(([d, es]) =>
       `<section><h2>${esc(d)}</h2><ul>${es.map(e => `<li${e.moved ? ' class="moved"' : ''}><a class="where" href="#${slug(e.st.name)}${e.part || ''}">${esc(e.st.name)}</a><div><h3><a href="${href(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3><p>${e.by}</p></div></li>`).join('')}</ul></section>`).join('')}
       ${entries.length ? '' : '<p class="empty">Nothing to show yet.</p>'}${entries.length > n ? `<button type="button" data-next>Show ${Math.min(PAGE, entries.length - n)} more</button>` : ''}</div>`);
     view.querySelector('[data-next]')?.addEventListener('click', () => { show(n + PAGE); view.querySelectorAll('.newest h3 a')[n].focus({preventScroll: true}); });
@@ -211,9 +220,9 @@ function newestStories() {
 
 function newestBills() {
   const all = Object.entries(laws).flatMap(([c, l]) => [...l.inProgress, ...l.completed, ...l.stopped || []].map(b => [b, states[c]])).filter(([, st]) => st);
-  newest('Newest legislation', 'Bills for the 2027 session from every state, ordered by the date of their latest step: planned, filed, passed or signed.', all.sort(([a], [b]) => b.date.localeCompare(a.date)).map(([b, st]) => (
+  newest('Newest legislation', 'Bills for the 2027 session from every state, ordered by the date of their latest step. The bar on each bill shows how far along it is:', all.sort(([a], [b]) => b.date.localeCompare(a.date)).map(([b, st]) => (
     {st, title: b.title, url: b.url, part: '/legislation', moved: fresh(b), day: dated(b.date),
-      by: [`${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}<b>${esc(statusOf(b))}</b>`, b.bill && (b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : esc(b.bill)), topicName(b.issue)].filter(Boolean).join(' · ')})));
+      by: [`${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}${step(b)}<b>${esc(statusOf(b))}</b>`, b.bill && (b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : esc(b.bill)), topicName(b.issue)].filter(Boolean).join(' · ')})), pathKey());
 }
 
 function results(q) {
