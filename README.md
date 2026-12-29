@@ -4,7 +4,7 @@ Political news from the 22 states with Democratic trifectas. Browse by state or 
 Also covers "2/3 states", where Democrats hold the governor's office and one chamber (`twoThirds` in `data/states.json`).
 
 - `index.html`, `style.css`, `app.js`: the site. No build step.
-- `social.png`: the map shown when the site is linked (1200 by 630). It is a fixed picture, so remake it when the map changes.
+- `social.jpg`: the map shown when the site is linked (1200 by 630), over a [photo of the Wisconsin State Capitol](https://www.loc.gov/pictures/item/2011632202/) by Carol M. Highsmith (Library of Congress, no known restrictions). It is a fixed picture, so remake it when the map changes.
 - `data/states.json`: states and the outlets followed in each. Add or remove outlets here. An outlet that refuses automated reading three updates in a row (or in its robots.txt) is moved to the "Read directly" links and not checked again.
 - `data/news.json`: the collected stories, rewritten by the fetcher.
 - `data/bills.json`: in-progress and completed legislation, by state and issue. Bills are added by hand or by `scripts/find_bills.py` (entries with `auto`). `checked` at the top is the day statuses were last confirmed by hand; `date` can be a day, a month or a year. A bill with a `track` list updates itself (see below).

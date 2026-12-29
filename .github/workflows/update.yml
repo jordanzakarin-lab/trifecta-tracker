@@ -44,7 +44,7 @@ jobs:
           git add data/news.json data/bills.json data/states.json
           git diff --cached --quiet || (git commit -m "Update news and bills" && git pull --rebase -X theirs && git push)
       - name: Collect the site files
-        run: mkdir _site && cp -r index.html style.css app.js social.png data _site/
+        run: mkdir _site && cp -r index.html style.css app.js social.jpg data _site/
       - uses: actions/upload-pages-artifact@v3
       - run: sleep 15 # GitHub can take a moment to list the upload
       - id: deploy
