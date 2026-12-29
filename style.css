@@ -73,6 +73,7 @@ section>h2,footer h2{font-size:24px;line-height:1.15;font-weight:800}
 .where{color:var(--link);font-weight:800;line-height:23px;text-decoration:none}.where:hover{text-decoration:underline}
 .newest h3{font:600 18px/1.28 "Source Serif 4",Georgia,serif;text-wrap:pretty}.newest h3 a{text-decoration:none}.newest h3 a:hover{text-decoration:underline}
 .newest li p{margin-top:4px;font-size:14px;color:var(--soft)}.newest li b{color:var(--ink);font-weight:600}.newest p a{color:var(--link);font-weight:600}
+.cat{font:700 .88em/1.2 Archivo,"Helvetica Neue",Arial,sans-serif}.leg .cat{display:block;color:var(--ink)}
 .step{display:flex;align-items:center;gap:10px;margin-block:6px 2px;font-size:14px;font-weight:600;color:var(--ink)}
 .bar{display:flex;gap:3px}.bar i{width:18px;height:8px;border-radius:2px;background:light-dark(#cdd5f2,#34406f)}.bar .on{background:var(--link)}
 .path{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;counter-reset:n;font-weight:600}.path li{counter-increment:n}.path li::before{content:counter(n);display:inline-grid;place-content:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#fff;color:#1c3fd1;font-size:14px}
