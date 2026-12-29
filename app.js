@@ -152,7 +152,7 @@ function map() {
 function home() {
   const [full, partial] = grouped(), all = full.map(e => e[1]), fresh = all.filter(s => s.since >= TAKES_OFFICE).length;
   const later = all.some(pending);
-  draw(`<div class="band hero"><div><h1>State news from ${all.length} Democratic trifectas</h1>
+  draw(`<div class="band hero"><div><h1>Politics and policy news from states run by Democrats</h1>
     <p>${later ? `Democrats run the governor’s office and both legislative chambers in ${all.length - fresh} states. ` +
       `<span class="key">${fresh} more</span> join in January 2027, won in the November elections.`
       : `States where Democrats run the governor’s office and both legislative chambers. <span class="key">${fresh} are new</span> as of January 2027.`}</p>
