@@ -190,6 +190,32 @@ function issuePage(id) {
     }).join('')}</div>`, lists);
 }
 
+// One list for every state, newest first and grouped by day. Each entry is the state's name, then the linked headline.
+function newest(title, intro, entries) {
+  const PAGE = 50;
+  const show = n => {
+    const days = [];
+    entries.slice(0, n).forEach(e => { if (days.at(-1)?.[0] !== e.day) days.push([e.day, []]); days.at(-1)[1].push(e); });
+    draw(`<div class="band hero short"><div><h1>${title}</h1><p>${intro}</p></div></div><div class="band newest">${days.map(([d, es]) =>
+      `<section><h2>${esc(d)}</h2><ul>${es.map(e => `<li${e.moved ? ' class="moved"' : ''}><a class="where" href="#${slug(e.st.name)}${e.part || ''}">${esc(e.st.name)}</a><div><h3><a href="${href(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3><p>${e.by}</p></div></li>`).join('')}</ul></section>`).join('')}
+      ${entries.length ? '' : '<p class="empty">Nothing to show yet.</p>'}${entries.length > n ? `<button type="button" data-next>Show ${Math.min(PAGE, entries.length - n)} more</button>` : ''}</div>`);
+    view.querySelector('[data-next]')?.addEventListener('click', () => { show(n + PAGE); view.querySelectorAll('.newest h3 a')[n].focus({preventScroll: true}); });
+  };
+  show(PAGE);
+}
+
+function newestStories() {
+  newest('Newest stories', `The latest from all ${Object.keys(states).length} states, newest first.`, [...stories].sort((a, b) => b.date.localeCompare(a.date)).map(s => (
+    {st: states[s.state], title: s.title, url: s.url, by: `<b>${esc(s.outlet)}</b>`, day: new Date(s.date).toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'})})));
+}
+
+function newestBills() {
+  const all = Object.entries(laws).flatMap(([c, l]) => [...l.inProgress, ...l.completed, ...l.stopped || []].map(b => [b, states[c]])).filter(([, st]) => st);
+  newest('Newest legislation', 'Bills for the 2027 session from every state, ordered by the date of their latest step: planned, filed, passed or signed.', all.sort(([a], [b]) => b.date.localeCompare(a.date)).map(([b, st]) => (
+    {st, title: b.title, url: b.url, part: '/legislation', moved: fresh(b), day: dated(b.date),
+      by: [`${fresh(b) ? '<span class="key">Moved forward</span> ' : ''}<b>${esc(statusOf(b))}</b>`, b.bill && (b.official ? `<a href="${href(b.official)}" target="_blank" rel="noopener">${esc(b.bill)}</a>` : esc(b.bill)), topicName(b.issue)].filter(Boolean).join(' · ')})));
+}
+
 function results(q) {
   const words = q.toLowerCase().split(/\s+/);
   const match = text => words.every(w => text.toLowerCase().includes(w));
@@ -209,10 +235,13 @@ function route(scroll = true) {
   const links = onIssues ? TOPICS : grouped().flat().map(([, s]) => [slug(s.name), s.twoThirds ? `${s.name} (2/3)` : s.name]);
   $('strip').setAttribute('aria-label', onIssues ? 'Issues' : 'States');
   $('strip').innerHTML = links.map(([h, n]) => `<a href="#${h}"${h === id ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('');
-  $('by-state').toggleAttribute('aria-current', !onIssues);
+  const latest = {'newest-stories': newestStories, 'newest-legislation': newestBills}[id];
+  $('by-state').toggleAttribute('aria-current', !onIssues && !latest);
+  $('by-newest').toggleAttribute('aria-current', id === 'newest-stories');
+  $('by-bills').toggleAttribute('aria-current', id === 'newest-legislation');
   $('by-issue').toggleAttribute('aria-current', onIssues);
-  document.title = code ? `${states[code].name} | Trifecta Tracker` : issue ? `${TOPICS.find(t => t[0] === id)[1]} | Trifecta Tracker` : 'Trifecta Tracker';
-  if (code) statePage(code); else if (issue) issuePage(id); else if (onIssues) issuesPage(); else home();
+  document.title = code ? `${states[code].name} | Trifecta Tracker` : issue ? `${TOPICS.find(t => t[0] === id)[1]} | Trifecta Tracker` : latest ? `${id === 'newest-stories' ? 'Newest stories' : 'Newest legislation'} | Trifecta Tracker` : 'Trifecta Tracker';
+  if (code) statePage(code); else if (issue) issuePage(id); else if (onIssues) issuesPage(); else if (latest) latest(); else home();
   const tab = document.querySelector('#strip [aria-current]');
   $('strip').scrollLeft = tab ? tab.offsetLeft - $('strip').clientWidth / 2 : 0;
   const target = code && part === 'legislation' && $('legislation');
